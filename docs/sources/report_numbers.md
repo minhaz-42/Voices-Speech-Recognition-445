@@ -37,7 +37,10 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `fsc:w2v2_15ep_noise:unseen:ci` | 86.4–90.4% | `results/all_results.csv` |
 | `fsc:w2v2_15ep_noise:random:accuracy` | 100.0% | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
 | `l2arctic:w2v2_15ep_noise:unseen:ci` | 26.8–35.0% | `results/all_results.csv` |
+| `l2arctic:w2v2_15ep:unseen:accuracy` | 80.0% | `results/M1_tanvir/w2v2_15ep/l2arctic/summary.json` |
+| `l2arctic:w2v2_15ep:unseen:ci` | 76.4–83.4% | `results/all_results.csv` |
 | `l2arctic:w2v2_15ep_noise:final_loss` | 3.01 | `results/M1_tanvir/w2v2_15ep_noise/l2arctic/summary.json` |
+| `l2arctic:w2v2_15ep:final_loss` | 2.65 | `results/M1_tanvir/w2v2_15ep/l2arctic/summary.json` |
 | `fsc:w2v2_15ep_noise:final_loss` | 1.89 | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
 | `h1:fsc:best` | SVM | `results/hypotheses.csv` |
 | `h1:fsc:effect` | +66.2 | `results/hypotheses.csv` |
