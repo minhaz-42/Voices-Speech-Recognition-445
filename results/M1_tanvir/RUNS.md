@@ -2,7 +2,7 @@
 
 Every number on this page is read from the run's files in [results/](../../results/). **Unseen speakers:** speaker-independent 5-fold cross-validation, each fold tests speakers never heard in training (the headline). **Random split:** 80 / 20, the test speakers were also heard in training.
 
-Runs: [Random Forest, TenVoices-FSC](#random-forest--tenvoices-fsc) · [Random Forest, TenVoices-L2](#random-forest--tenvoices-l2) · [wav2vec 2.0, 15 epochs + noise, TenVoices-FSC](#wav2vec-20-15-epochs--noise--tenvoices-fsc) · [wav2vec 2.0, 15 epochs, TenVoices-FSC](#wav2vec-20-15-epochs--tenvoices-fsc) · [Whisper small, zero-shot, TenVoices-FSC](#whisper-small-zero-shot--tenvoices-fsc) · [Whisper small, zero-shot, TenVoices-L2](#whisper-small-zero-shot--tenvoices-l2)
+Runs: [Random Forest, TenVoices-FSC](#random-forest--tenvoices-fsc) · [Random Forest, TenVoices-L2](#random-forest--tenvoices-l2) · [wav2vec 2.0, 15 epochs + noise, TenVoices-FSC](#wav2vec-20-15-epochs--noise--tenvoices-fsc) · [wav2vec 2.0, 15 epochs + noise, TenVoices-L2](#wav2vec-20-15-epochs--noise--tenvoices-l2) · [wav2vec 2.0, 15 epochs, TenVoices-FSC](#wav2vec-20-15-epochs--tenvoices-fsc) · [Whisper small, zero-shot, TenVoices-FSC](#whisper-small-zero-shot--tenvoices-fsc) · [Whisper small, zero-shot, TenVoices-L2](#whisper-small-zero-shot--tenvoices-l2)
 
 ## Random Forest · TenVoices-FSC
 
@@ -117,6 +117,44 @@ Accuracy per test speaker (each speaker scored by the fold that held it out):
 Confusion matrices (unseen-speaker folds · random split):
 
 <img src="../../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_fsc_folds.png" alt="w2v2_15ep_noise_fsc_folds" width="420"> <img src="../../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_fsc_random.png" alt="w2v2_15ep_noise_fsc_random" width="420">
+
+## wav2vec 2.0, 15 epochs + noise · TenVoices-L2
+
+| | |
+|---|---|
+| **Model** | `facebook/wav2vec2-base`, fine-tuned for 15 epochs |
+| **How** | white noise added to 50% of the training clips at 5–30 dB SNR; learning rate 3e-05, batch 4 × 2 accumulation steps, 10% warm-up, feature encoder frozen; the epoch with the best validation accuracy is kept; trained on `mps`. |
+| **Data** | random split 360 / 40 / 100; each fold 350 / 50 / 100 (train / validation / test clips) |
+| **Run folder** | [results/M1_tanvir/w2v2_15ep_noise/l2arctic/](../../results/M1_tanvir/w2v2_15ep_noise/l2arctic/) |
+
+| Split | Test clips | Accuracy | Macro F1 | Kept | Validation accuracy |
+|---|---:|---:|---:|---|---:|
+| Random split (seen speakers) | 100 | 52.0% | 0.435 | epoch 15 | 40.0% |
+| Fold 1 | 100 | 30.0% | 0.232 | epoch 14 | 36.0% |
+| Fold 2 | 100 | 50.0% | 0.420 | epoch 15 | 50.0% |
+| Fold 3 | 100 | 22.0% | 0.154 | epoch 13 | 18.0% |
+| Fold 4 | 100 | 33.0% | 0.243 | epoch 14 | 36.0% |
+| Fold 5 | 100 | 19.0% | 0.111 | epoch 14 | 30.0% |
+| **All folds (unseen speakers)** | 500 | **30.8%** | **0.256** | fold mean 30.8% ± 12.2 | |
+
+Accuracy per test speaker (each speaker scored by the fold that held it out):
+
+| Speaker | Test clips | Correct | Accuracy |
+|---|---:|---:|---:|
+| `ASI` | 50 | 10 | 20.0% |
+| `BWC` | 50 | 23 | 46.0% |
+| `EBVS` | 50 | 11 | 22.0% |
+| `HJK` | 50 | 15 | 30.0% |
+| `HQTV` | 50 | 8 | 16.0% |
+| `LXC` | 50 | 27 | 54.0% |
+| `NJS` | 50 | 11 | 22.0% |
+| `PNV` | 50 | 11 | 22.0% |
+| `TNI` | 50 | 20 | 40.0% |
+| `YKWK` | 50 | 18 | 36.0% |
+
+Confusion matrices (unseen-speaker folds · random split):
+
+<img src="../../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_l2arctic_folds.png" alt="w2v2_15ep_noise_l2arctic_folds" width="420"> <img src="../../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_l2arctic_random.png" alt="w2v2_15ep_noise_l2arctic_random" width="420">
 
 ## wav2vec 2.0, 15 epochs · TenVoices-FSC
 

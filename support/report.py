@@ -25,6 +25,7 @@ Usage::
 
     python -m support.results_table && python -m support.hypotheses   # refresh the inputs first
     python -m support.report [--no-render]
+    python -m support.report --readme     # rewrite the results block of README.md
 """
 
 from __future__ import annotations
@@ -367,6 +368,94 @@ def collect_tables(cfg: dict[str, Any] | None = None) -> Values:
     return tables
 
 
+# ---------------------------------------------------------------- README
+
+README_START = "<!-- results: written by python -m support.report --readme; do not edit by hand -->"
+README_END = "<!-- end of results -->"
+
+
+def _owners(cfg: dict[str, Any]) -> dict[str, str]:
+    """Run name -> slot of the workstream the run belongs to (``team`` in the config), e.g. ``M3``."""
+    return {run: str(member.get("slot", "")) for member in cfg.get("team") or [] for run in member.get("runs") or []}
+
+
+def _md_table(header: list[str], rows: list[list[str]], align: str = "") -> str:
+    marks = [":---"] + [":---:"] * (len(header) - 1) if not align else list(align)
+    lines = ["| " + " | ".join(header) + " |", "| " + " | ".join(marks) + " |"]
+    lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
+    return "\n".join(lines)
+
+
+def readme_results_markdown(cfg: dict[str, Any] | None = None) -> str:
+    """The results section of the README: every model on both datasets, the hypotheses and the noise tests.
+
+    Built from ``results/all_results.csv``, ``results/hypotheses.csv`` and the noise tests, so
+    the README shows exactly the numbers of the report.
+    """
+    from support.visualization import noise_table
+
+    cfg = cfg if cfg is not None else load_config()
+    root = resolve_path(cfg, "results")
+    owners = _owners(cfg)
+    parts = []
+    if (root / "all_results.csv").exists():
+        table = pd.read_csv(root / "all_results.csv")
+        for dataset in dict.fromkeys(table["dataset"]):
+            rows = []
+            for _, r in table[table["dataset"] == dataset].iterrows():
+                unseen = "–" if pd.isna(r["unseen_accuracy"]) else (
+                    f"**{_pct(r['unseen_accuracy'])}** ({100 * r['unseen_ci_low']:.1f}–{100 * r['unseen_ci_high']:.1f})")
+                spread = "–" if pd.isna(r["fold_mean_accuracy"]) else (
+                    f"{100 * r['fold_mean_accuracy']:.1f} ± {100 * r['fold_std_accuracy']:.1f}")
+                rows.append([r["model"], owners.get(r["run"], ""), unseen, _cell(r["unseen_macro_f1"], lambda v: f"{v:.3f}"),
+                             spread, _cell(r["random_accuracy"], _pct), _cell(r["drop"], _points)])
+            parts.append(f"**{DATASET_NAMES.get(dataset, dataset)}**: accuracy on unseen speakers (5 speaker-independent "
+                         f"folds pooled, with the 95% bootstrap interval) and on seen speakers (random split); "
+                         f"chance is 2%.\n\n"
+                         + _md_table(["Model", "Slot", "Unseen speakers (95% CI)", "Macro F1, unseen", "Folds: mean ± SD",
+                                      "Seen speakers", "Drop (points)"], rows))
+    if (root / "hypotheses.csv").exists():
+        rows = []
+        for _, r in pd.read_csv(root / "hypotheses.csv").iterrows():
+            dataset = " vs ".join(DATASET_NAMES.get(d, d) for d in str(r["dataset"]).split(" vs "))
+            statement = r["statement"] if "statement" in r.index and pd.notna(r["statement"]) else ""
+            rows.append([f"**{r['hypothesis']}** {statement}", dataset, MEASURES.get(str(r["hypothesis"]), ""),
+                         _cell(r["effect"], _points), _cell(r["p_value"], lambda p: _p_value(float(p))),
+                         f"**{VERDICTS.get(str(r['verdict']), str(r['verdict']))}**"])
+        parts.append("**Hypotheses** (fixed before any model was trained; decided by `python -m support.hypotheses`):\n\n"
+                     + _md_table(["Hypothesis", "Dataset", "Measure (points)", "Value", "p", "Verdict"], rows))
+    for dataset in cfg["datasets"]:
+        noise = noise_table(root, dataset)
+        if noise.empty:
+            continue
+        levels = [l for l in ["clean", "20", "10", "5"] if l in set(noise["snr_db"].astype(str))]
+        rows = []
+        for model in sorted(dict.fromkeys(noise["model"]), key=lambda m: list(RUN_NAMES).index(m) if m in RUN_NAMES else 99):
+            by = noise[noise["model"] == model].assign(snr_db=lambda t: t["snr_db"].astype(str)).set_index("snr_db")
+            rows.append([run_name(model)] + [_pct(by.loc[l, "accuracy"]) if l in by.index else "–" for l in levels])
+        parts.append(f"**Noise robustness, {DATASET_NAMES.get(dataset, dataset)}** (unseen speakers; white noise added to "
+                     f"the test clips, identical for every model):\n\n"
+                     + _md_table(["Model"] + ["Clean" if l == "clean" else f"{l} dB" for l in levels], rows))
+    return "\n\n".join(parts)
+
+
+def update_readme(path: str | Path, cfg: dict[str, Any] | None = None) -> bool:
+    """Rewrite the block between the results markers of the README; returns whether the file changed.
+
+    Raises:
+        ValueError: If the README has no results markers.
+    """
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    if README_START not in text or README_END not in text:
+        raise ValueError(f"{path} has no results markers ({README_START} … {README_END})")
+    start, end = text.index(README_START) + len(README_START), text.index(README_END)
+    new = text[:start] + "\n\n" + readme_results_markdown(cfg) + "\n\n" + text[end:]
+    if new != text:
+        path.write_text(new, encoding="utf-8", newline="\n")
+    return new != text
+
+
 # ---------------------------------------------------------------- build
 
 def numbers_markdown(used: list[dict[str, Any]]) -> str:
@@ -410,7 +499,13 @@ def main() -> None:
     parser.add_argument("--no-render", action="store_true", help="only write the filled HTML and the numbers checklist")
     parser.add_argument("--chrome", default=None, help="path of Chrome / Edge (default: found automatically)")
     parser.add_argument("--config", default=None, help="config file (default: configs/config.yaml)")
+    parser.add_argument("--readme", action="store_true",
+                        help="only rewrite the results block of README.md from results/")
     args = parser.parse_args()
+    if args.readme:
+        changed = update_readme(PROJECT_ROOT / "README.md", load_config(args.config))
+        print("README.md: results block " + ("updated" if changed else "already up to date"))
+        return
     written, used = build(load_config(args.config), do_render=not args.no_render, chrome=args.chrome)
     for path in written:
         print(f"saved: {_relative(path)}")

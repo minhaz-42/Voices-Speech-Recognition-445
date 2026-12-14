@@ -198,6 +198,27 @@ class TestReport(unittest.TestCase):
         pairs = self.tables["table:pairs:fsc:svm"][0]
         self.assertIn("<td>lamp on</td><td>volume up</td>", pairs)
 
+    def test_readme_results_block(self):
+        cfg = dict(self.cfg, team=[{"slot": "M4", "name": "A One", "short": "Ann", "runs": ["svm"]}])
+        block = rp.readme_results_markdown(cfg)
+        self.assertIn("**TenVoices-FSC**", block)
+        self.assertIn("| MFCC + SVM | M4 | **30.0%** (", block)
+        self.assertIn("| 80.0% | +50.0 |", block)
+        self.assertIn("**H2** ", block)
+        self.assertIn("| **does not hold** |", block)
+        self.assertIn("**Noise robustness, TenVoices-FSC**", block)
+        self.assertIn("| wav2vec 2.0, 15 epochs + noise | 90.0% | 80.0% | 70.0% |", block)
+        readme = self.root / "README.md"
+        readme.write_text(f"# Title\n\n{rp.README_START}\nold numbers\n{rp.README_END}\n\nAfter.\n", encoding="utf-8")
+        self.assertTrue(rp.update_readme(readme, cfg))
+        text = readme.read_text(encoding="utf-8")
+        self.assertNotIn("old numbers", text)
+        self.assertTrue(text.startswith("# Title") and text.rstrip().endswith("After."))
+        self.assertFalse(rp.update_readme(readme, cfg))                 # nothing changes the second time
+        readme.write_text("no markers", encoding="utf-8")
+        with self.assertRaises(ValueError):
+            rp.update_readme(readme, cfg)
+
     def test_build_fills_the_template_and_lists_the_numbers(self):
         others = self.root / "others"
         others.mkdir(exist_ok=True)

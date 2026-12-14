@@ -2,7 +2,7 @@
 
 Every number on this page is read from the run's files in [results/](../../results/). **Unseen speakers:** speaker-independent 5-fold cross-validation, each fold tests speakers never heard in training (the headline). **Random split:** 80 / 20, the test speakers were also heard in training.
 
-Runs: [SVM, TenVoices-FSC](#svm--tenvoices-fsc) · [SVM, TenVoices-L2](#svm--tenvoices-l2) · [wav2vec 2.0, untrained, TenVoices-FSC](#wav2vec-20-untrained--tenvoices-fsc) · [wav2vec 2.0 linear probe, TenVoices-FSC](#wav2vec-20-linear-probe--tenvoices-fsc) · [wav2vec 2.0 linear probe, TenVoices-L2](#wav2vec-20-linear-probe--tenvoices-l2)
+Runs: [SVM, TenVoices-FSC](#svm--tenvoices-fsc) · [SVM, TenVoices-L2](#svm--tenvoices-l2) · [wav2vec 2.0, untrained, TenVoices-FSC](#wav2vec-20-untrained--tenvoices-fsc) · [wav2vec 2.0, untrained, TenVoices-L2](#wav2vec-20-untrained--tenvoices-l2) · [wav2vec 2.0 linear probe, TenVoices-FSC](#wav2vec-20-linear-probe--tenvoices-fsc) · [wav2vec 2.0 linear probe, TenVoices-L2](#wav2vec-20-linear-probe--tenvoices-l2)
 
 ## SVM · TenVoices-FSC
 
@@ -117,6 +117,44 @@ Accuracy per test speaker (each speaker scored by the fold that held it out):
 Confusion matrices (unseen-speaker folds · random split):
 
 <img src="../../results/M4_shafil/figures/confusion/w2v2_untrained_fsc_folds.png" alt="w2v2_untrained_fsc_folds" width="420"> <img src="../../results/M4_shafil/figures/confusion/w2v2_untrained_fsc_random.png" alt="w2v2_untrained_fsc_random" width="420">
+
+## wav2vec 2.0, untrained · TenVoices-L2
+
+| | |
+|---|---|
+| **Model** | `facebook/wav2vec2-base` with a new, untrained classification head (baseline) |
+| **How** | Not trained: the pre-trained model is evaluated as it is. |
+| **Data** | random split 360 / 40 / 100; each fold 350 / 50 / 100 (train / validation / test clips) |
+| **Run folder** | [results/M4_shafil/w2v2_untrained/l2arctic/](../../results/M4_shafil/w2v2_untrained/l2arctic/) |
+
+| Split | Test clips | Accuracy | Macro F1 | Kept | Validation accuracy |
+|---|---:|---:|---:|---|---:|
+| Random split (seen speakers) | 100 | 3.0% | 0.010 | – | 2.5% |
+| Fold 1 | 100 | 2.0% | 0.003 | – | 2.0% |
+| Fold 2 | 100 | 2.0% | 0.002 | – | 2.0% |
+| Fold 3 | 100 | 2.0% | 0.002 | – | 4.0% |
+| Fold 4 | 100 | 5.0% | 0.022 | – | 6.0% |
+| Fold 5 | 100 | 4.0% | 0.009 | – | 4.0% |
+| **All folds (unseen speakers)** | 500 | **3.0%** | **0.009** | fold mean 3.0% ± 1.4 | |
+
+Accuracy per test speaker (each speaker scored by the fold that held it out):
+
+| Speaker | Test clips | Correct | Accuracy |
+|---|---:|---:|---:|
+| `ASI` | 50 | 0 | 0.0% |
+| `BWC` | 50 | 1 | 2.0% |
+| `EBVS` | 50 | 1 | 2.0% |
+| `HJK` | 50 | 2 | 4.0% |
+| `HQTV` | 50 | 3 | 6.0% |
+| `LXC` | 50 | 1 | 2.0% |
+| `NJS` | 50 | 1 | 2.0% |
+| `PNV` | 50 | 1 | 2.0% |
+| `TNI` | 50 | 2 | 4.0% |
+| `YKWK` | 50 | 3 | 6.0% |
+
+Confusion matrices (unseen-speaker folds · random split):
+
+<img src="../../results/M4_shafil/figures/confusion/w2v2_untrained_l2arctic_folds.png" alt="w2v2_untrained_l2arctic_folds" width="420"> <img src="../../results/M4_shafil/figures/confusion/w2v2_untrained_l2arctic_random.png" alt="w2v2_untrained_l2arctic_random" width="420">
 
 ## wav2vec 2.0 linear probe · TenVoices-FSC
 

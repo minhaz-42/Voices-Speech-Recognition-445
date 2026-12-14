@@ -8,19 +8,28 @@
 ![HuggingFace](https://img.shields.io/badge/🤗%20HuggingFace-Transformers-yellow)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-In%20progress-yellow)
+![Status](https://img.shields.io/badge/Status-Final-brightgreen)
 
 | Course | Section | Group | Instructor |
 | :---: | :---: | :---: | :---: |
-| CSE445 | 7 | 6 | *TBD* |
+| CSE445 | 7 | 6 | MSRb |
 
 <p align="center">
-  <img src="images/poster.png" alt="TenVoices project poster" width="850">
+  <img src="images/poster_results.png" alt="TenVoices results poster" width="850">
 </p>
 
 <p align="center">
-  <em>Project poster (planning edition). It still shows the earlier self-recorded dataset plan and is updated in task T39.</em>
+  <em>Results poster. Every number and chart on it is filled in from <code>results/</code> by <code>python -m support.presentation</code>.</em>
 </p>
+
+| Deliverable | File |
+| :--- | :--- |
+| Final report (8 pages) | [others/final_report.pdf](others/final_report.pdf) |
+| Final presentation | [others/final_presentation.pptx](others/final_presentation.pptx) |
+| One-minute demo video | [others/demo_video.mp4](others/demo_video.mp4) |
+| Every model in one table | [results/all_results.csv](results/all_results.csv) · [image](images/all_results_table.png) |
+| Verdicts of the five hypotheses | [results/hypotheses.csv](results/hypotheses.csv) |
+| Each member's work | [contributions/](contributions/) |
 
 ## 📖 Overview
 This project builds a **speech recognition system** that recognises which of **50 phrases or sentences** a person has spoken. We evaluate it on **TenVoices**: two **10-speaker** datasets that we select by script from published speech corpora, one of spoken commands and one of non-native English speakers. On both, we compare traditional machine learning, fine-tuned self-supervised speech models and a general-purpose speech-to-text model.
@@ -37,12 +46,12 @@ Every model is tested on a random 80/20 split (speakers seen in training) and wi
 ## 👥 Team: Who Does What
 Each member owns one traditional model, one or two deep-learning runs, a part of the shared work and a set of files. **Each member's work** (tasks with status, results, the files they wrote and every commit under their name) is on one page per member in [contributions/](contributions/), and each member's runs are in their own folder in [results/](results/), with a `RUNS.md` showing each run in detail (model, how it was trained, every split, accuracy per speaker, confusion matrices), all written from the repository by `python -m support.contributions`. **Each member's working page** has their task cards, weekly faculty update and handoff log.
 
-| Member | Responsible for | Models they run | Done so far | Next | Work · page |
-| :--- | :--- | :--- | :--- | :--- | :---: |
-| **Tanvir Ahmed** (lead) | Data preparation, shared code (pre-processing, splits, training, evaluation, Whisper, inference), merging everyone's work | Random Forest · wav2vec 2.0 15 epochs with / without noise · Whisper | Plan and repository; audio, config, metrics and Whisper code; TenVoices-FSC and TenVoices-L2 selected, checked and split; Random Forest and Whisper on both datasets; wav2vec 2.0 15 epochs with and without noise; noise tests, speed benchmark, inference and figures | wav2vec 2.0 on TenVoices-L2, final results and report | [work](contributions/M1_tanvir.md) · [page](docs/team/M1_tanvir.md) |
-| **Md. Shahriar Rakib Rabbi** | Datasheet, dataset statistics, listen-check, subset release | XGBoost · wav2vec 2.0 8 epochs + noise · WavLM Base+ | Phrase loader `support/phrases.py`; XGBoost (T12); Datasheet, statistics & listen-check (T09); Subset release (T26); wav2vec 2.0 8ep (T16); WavLM Base+ 15ep (T44) | All tasks completed | [work](contributions/M2_rabbi.md) · [page](docs/team/M2_rabbi.md) |
-| **Mahir Ahmed** | Analysis plan, statistics, results table, hypothesis tests, error analysis | k-NN · wav2vec 2.0 3 epochs · HuBERT Base | Not started yet (takes over the metrics module `support/metrics.py`, written by Tanvir) | Analysis plan (T10), statistics (T33), k-NN (T13), literature (T37) | [work](contributions/M3_mahir.md) · [page](docs/team/M3_mahir.md) |
-| **Shafil Ahmed** | Figures, demo app, poster, slides, demo video | SVM · untrained baseline · linear probe | SVM (T14); untrained wav2vec 2.0 baseline (T18); linear probe on frozen wav2vec 2.0 (T46); visualisation module and figures (T35); demo app `app.py`, checked on Shafil's own voice (T36, T23); literature notes (T38); planning poster v2 (T39); results poster and slides generated from `results/` (T27) | 1-minute demo video (T27) | [work](contributions/M4_shafil.md) · [page](docs/team/M4_shafil.md) |
+| Slot | Member | Responsible for | Models | Done | Work · page |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| M1 | **Tanvir Ahmed** (lead) | Data preparation, shared code (pre-processing, splits, training, evaluation, Whisper, inference), merging everyone's work, final aggregation and report | Random Forest · wav2vec 2.0 15 epochs with / without noise · Whisper | Plan and repository; both TenVoices subsets selected, checked and split; shared training and evaluation code; Random Forest, wav2vec 2.0 15 epochs and Whisper on both datasets; noise tests, speed benchmark, inference; every model on TenVoices-L2; the Earshot demo website; final aggregation, report and presentation | [work](contributions/M1_tanvir.md) · [page](docs/team/M1_tanvir.md) |
+| M2 | **Md. Shahriar Rakib Rabbi** | Datasheet, dataset statistics, listen-check, subset release | XGBoost · wav2vec 2.0 8 epochs + noise · WavLM Base+ | Phrase loader `support/phrases.py`; datasheet, statistics and listen-check of 100 clips (T09); subset release (T26); XGBoost (T12); wav2vec 2.0 8 epochs (T16); WavLM Base+ 15 epochs (T44) | [work](contributions/M2_rabbi.md) · [page](docs/team/M2_rabbi.md) |
+| M3 | **Mahir Ahmed** | Analysis plan, statistics, results table, hypothesis tests, error analysis | k-NN · wav2vec 2.0 3 epochs · HuBERT Base | The M3 tasks were completed on `main` by Tanvir in December 2026: analysis plan (T10), statistics (T33), results table (T20), hypothesis tests (T40), error analysis (T34), literature notes (T37), k-NN (T13), wav2vec 2.0 3 epochs (T17), HuBERT Base (T45) | [work](contributions/M3_mahir.md) · [page](docs/team/M3_mahir.md) |
+| M4 | **Shafil Ahmed** | Figures, demo app, poster, slides, demo video | SVM · untrained baseline · linear probe | SVM (T14); untrained wav2vec 2.0 baseline (T18); linear probe on frozen wav2vec 2.0 (T46); visualisation module and figures (T35); first demo app, checked on his own voice (T36, T23); literature notes (T38); posters, slides and the first demo video (T39, T27) | [work](contributions/M4_shafil.md) · [page](docs/team/M4_shafil.md) |
 
 Task board with every task, its owner and status: [docs/STATUS.md](docs/STATUS.md).
 
@@ -93,60 +102,102 @@ Per dataset: random 80/20 split (stratified, seed 42) and 5 speaker-independent 
 ---
 
 ## 🏆 Results
-Measured so far on **TenVoices-FSC** (1,000 clips). Every number comes from the run's `summary.json` in its member's folder ([`results/M1_tanvir/`](results/M1_tanvir/), [`M2_rabbi/`](results/M2_rabbi/), [`M3_mahir/`](results/M3_mahir/), [`M4_shafil/`](results/M4_shafil/); each with a `RUNS.md` showing every run in detail); *TBD* means the run is not merged yet.
+Every number below is written from the files in [`results/`](results/) by `python -m support.report --readme`; the same numbers are in the [report](others/final_report.pdf). Each member's runs are in their own folder ([`M1_tanvir/`](results/M1_tanvir/), [`M2_rabbi/`](results/M2_rabbi/), [`M3_mahir/`](results/M3_mahir/), [`M4_shafil/`](results/M4_shafil/)), each with a `RUNS.md` showing every run in detail.
 
-| Model | Owner | Accuracy, unseen speakers | Macro F1, unseen | Accuracy, random split | Macro F1, random | Purpose |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Baseline wav2vec 2.0 (untrained)** | Shafil | **2.8%** | 0.006 | **2.5%** | 0.004 | Chance level without training |
-| **k-NN** | Mahir | TBD | TBD | TBD | TBD | Distance-based MFCC baseline |
-| **SVM** | Shafil | **22.3%** | 0.219 | **30.5%** | 0.304 | Margin-based MFCC baseline |
-| **Random Forest** | Tanvir | **20.9%** | 0.199 | **31.0%** | 0.299 | Tree ensemble on MFCC features |
-| **XGBoost** | Rabbi | **16.9%** | 0.158 | **22.0%** | 0.208 | Gradient boosting on MFCC features |
-| **wav2vec 2.0, 3 epochs** | Mahir | TBD | TBD | TBD | TBD | Short fine-tuning |
-| **wav2vec 2.0, 8 epochs + noise** | Rabbi | **21.0%** | 0.198 | **40.5%** | 0.287 | Medium fine-tuning with augmentation |
-| **wav2vec 2.0, 15 epochs + noise** | Tanvir | **88.5%** | 0.881 | **100.0%** | 1.000 | Full fine-tuning with augmentation |
-| **wav2vec 2.0, 15 epochs, no noise** | Tanvir | **92.8%** | 0.927 | **85.5%** | 0.824 | Effect of noise augmentation (H3) |
-| **WavLM Base+, 15 epochs + noise** | Rabbi | **33.6%** | 0.354 | **39.0%** | 0.332 | Another self-supervised model |
-| **HuBERT Base, 15 epochs + noise** | Mahir | TBD | TBD | TBD | TBD | Another self-supervised model |
-| **Linear probe (frozen wav2vec 2.0)** | Shafil | **60.5%** | 0.610 | **69.5%** | 0.687 | Pre-trained features without fine-tuning |
-| **Whisper small, zero-shot + phrase matching** | Tanvir | **98.7%** | 0.987 | **99.0%** | 0.990 | General-purpose speech-to-text, no training |
+<!-- results: written by python -m support.report --readme; do not edit by hand -->
 
-* **Random Forest** drops from 31.0% to 20.9% when the test speakers were never heard in training: MFCC statistics depend heavily on the speaker.
-* **XGBoost** (Rabbi) achieves 22.0% on seen speakers and drops to 16.9% on unseen speakers: like Random Forest, gradient boosting on 78 MFCC statistics experiences severe degradation on unseen vocal tract acoustics.
-* **SVM** (Shafil) drops from 30.5% to 22.3% on unseen speakers, close to Random Forest: the MFCC models all depend on knowing the speaker.
-* **Pre-training vs fine-tuning** (Shafil's baseline and linear probe): with an untrained head, wav2vec 2.0 is at chance (2.8% on unseen speakers; chance is 2%). Training only a logistic regression on its frozen features gives 60.5%; fine-tuning the whole model for 15 epochs with noise gives 88.5%.
-* **Whisper** recognises the commands almost perfectly without any training; its word error rate on the unseen-speaker folds is 3.9%.
-* **Fine-tuned wav2vec 2.0** (15 epochs + noise, trained on 7 speakers per fold) reaches 88.5% on unseen speakers (fold mean 88.5% ± 10.4), 67.6 points above Random Forest.
-* **Fine-tuning duration (8 epochs vs 15 epochs, Rabbi):** wav2vec 2.0 at 8 epochs achieves 40.5% on seen speakers (nearly double XGBoost's 22.0%), but loss curve analysis reveals the model was still actively converging (training loss 3.10 vs 0.20 at 15 epochs), explaining why unseen speaker accuracy was 21.0% vs the 15-epoch benchmark's 88.5%.
-* **WavLM Base+ (15 epochs + noise, Rabbi):** Reaches **33.6%** pooled accuracy on unseen speakers, outperforming intermediate wav2vec 2.0 and peaking at **65.5% on fold 3**, confirming that WavLM's denoising and masked speech modeling pre-training objective provides superior speaker-invariant representations.
-* **Dataset Quality & Audit (Rabbi):** TenVoices-FSC was audited with 100 human listen-checks (`data/listen_check_fsc.csv`, 100% transcript match with zero label noise), documented with a full Gebru et al. (2021) datasheet (`data/README.md`), and packaged into a reproducible release (`tenvoices-subsets-v1.zip`).
-* **Noise robustness** (unseen speakers, white noise added to the test clips, `results/M1_tanvir/noise/`):
+**TenVoices-FSC**: accuracy on unseen speakers (5 speaker-independent folds pooled, with the 95% bootstrap interval) and on seen speakers (random split); chance is 2%.
 
-  | Model | Clean | 20 dB | 10 dB | 5 dB |
-  | :--- | :---: | :---: | :---: | :---: |
-  | wav2vec 2.0, 15 epochs + noise | 88.5% | 86.8% | 82.1% | 74.5% |
-  | wav2vec 2.0, 15 epochs, no noise | 92.8% | 92.1% | 65.5% | 30.7% |
-  | Random Forest | 20.9% | 4.9% | 2.3% | 2.2% |
+| Model | Slot | Unseen speakers (95% CI) | Macro F1, unseen | Folds: mean ± SD | Seen speakers | Drop (points) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| MFCC + k-NN | M3 | **7.5%** (5.9–9.2) | 0.067 | 7.5 ± 2.1 | 16.0% | +8.5 |
+| MFCC + SVM | M4 | **22.3%** (19.7–24.8) | 0.219 | 22.3 ± 2.7 | 30.5% | +8.2 |
+| MFCC + Random Forest | M1 | **20.9%** (18.5–23.5) | 0.199 | 20.9 ± 3.8 | 31.0% | +10.1 |
+| MFCC + XGBoost | M2 | **16.9%** (14.6–19.3) | 0.158 | 16.9 ± 1.6 | 22.0% | +5.1 |
+| wav2vec 2.0, untrained head | M4 | **2.8%** (1.8–3.8) | 0.006 | 2.8 ± 0.6 | 2.5% | −0.3 |
+| wav2vec 2.0 frozen + linear probe | M4 | **60.5%** (57.6–63.5) | 0.610 | 60.5 ± 14.6 | 69.5% | +9.0 |
+| wav2vec 2.0, 3 epochs | M3 | **7.9%** (6.3–9.6) | 0.044 | 7.9 ± 3.9 | 2.0% | −5.9 |
+| wav2vec 2.0, 8 epochs + noise | M2 | **21.0%** (18.5–23.5) | 0.198 | 21.0 ± 16.0 | 40.5% | +19.5 |
+| wav2vec 2.0, 15 epochs + noise | M1 | **88.5%** (86.4–90.4) | 0.881 | 88.5 ± 10.4 | 100.0% | +11.5 |
+| wav2vec 2.0, 15 epochs | M1 | **92.8%** (91.2–94.4) | 0.927 | 92.8 ± 6.5 | 85.5% | −7.3 |
+| WavLM Base+, 15 epochs + noise | M2 | **33.6%** (30.7–36.6) | 0.354 | 33.6 ± 28.0 | 39.0% | +5.4 |
+| Whisper small, zero-shot | M1 | **98.7%** (98.0–99.3) | 0.987 | 98.7 ± 0.9 | 99.0% | +0.3 |
 
-  Training with white noise keeps the model usable in heavy noise (74.5% vs 30.7% at 5 dB) but costs 4.3 points on clean audio. H3 allows at most 2, so its strict criterion would fail; the official verdict comes from the hypothesis tests in T24. The MFCC model falls to chance level as soon as noise is added.
-* **Speed** (`results/M1_tanvir/benchmark_fsc.csv`, one clip incl. pre-processing, MacBook): wav2vec 2.0 38.2 ms on the Apple GPU and 74.9 ms on the CPU (378 MB); Random Forest 13.7 ms (76 MB). Both are fast enough for live use.
-* **Confusion matrices:** Tanvir's runs in [results/M1_tanvir/figures/confusion/](results/M1_tanvir/figures/confusion/); Rabbi's runs in [results/M2_rabbi/figures/confusion/](results/M2_rabbi/figures/confusion/); Shafil's runs in [results/M4_shafil/figures/confusion/](results/M4_shafil/figures/confusion/).
-* **Dataset statistics figure:** Distribution of clip durations and phrase categories across the 10 speakers in `images/dataset_fsc.png` (Rabbi, T09).
-* **More figures** (Tanvir's runs, all drawn from the result files by `python -m support.figures --folder M1_tanvir`; gallery with explanations: [results/M1_tanvir/README.md](results/M1_tanvir/README.md)): seen vs unseen speakers, fine-tuning curves, noise robustness, accuracy per speaker, confidence, speed vs accuracy, Whisper's errors.
+**TenVoices-L2**: accuracy on unseen speakers (5 speaker-independent folds pooled, with the 95% bootstrap interval) and on seen speakers (random split); chance is 2%.
 
-  <img src="results/M1_tanvir/figures/seen_vs_unseen.png" alt="Accuracy on seen vs unseen speakers" width="850">
+| Model | Slot | Unseen speakers (95% CI) | Macro F1, unseen | Folds: mean ± SD | Seen speakers | Drop (points) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| MFCC + k-NN | M3 | **8.2%** (5.8–10.6) | 0.072 | 8.2 ± 2.5 | 1.0% | −7.2 |
+| MFCC + SVM | M4 | **15.4%** (12.4–18.6) | 0.149 | 15.4 ± 5.3 | 11.0% | −4.4 |
+| MFCC + Random Forest | M1 | **17.0%** (13.8–20.4) | 0.149 | 17.0 ± 2.5 | 9.0% | −8.0 |
+| MFCC + XGBoost | M2 | **11.0%** (8.4–13.8) | 0.103 | 11.0 ± 3.2 | 11.0% | +0.0 |
+| wav2vec 2.0, untrained head | M4 | **3.0%** (1.6–4.6) | 0.009 | 3.0 ± 1.4 | 3.0% | +0.0 |
+| wav2vec 2.0 frozen + linear probe | M4 | **62.0%** (57.8–66.2) | 0.619 | 62.0 ± 1.2 | 60.0% | −2.0 |
+| wav2vec 2.0, 3 epochs | M3 | **4.4%** (2.8–6.2) | 0.020 | 4.4 ± 1.1 | 3.0% | −1.4 |
+| wav2vec 2.0, 8 epochs + noise | M2 | **13.4%** (10.4–16.4) | 0.088 | 13.4 ± 3.1 | 14.0% | +0.6 |
+| wav2vec 2.0, 15 epochs + noise | M1 | **30.8%** (26.8–35.0) | 0.256 | 30.8 ± 12.2 | 52.0% | +21.2 |
+| Whisper small, zero-shot | M1 | **99.6%** (99.0–100.0) | 0.996 | 99.6 ± 0.5 | 100.0% | +0.4 |
 
-  <img src="results/M1_tanvir/figures/noise_robustness_fsc.png" alt="Accuracy vs noise level" width="850">
+**Hypotheses** (fixed before any model was trained; decided by `python -m support.hypotheses`):
 
-Measured so far on **TenVoices-L2** (500 clips, 10 non-native speakers; every fold tests a first language never heard in training). Numbers from `results/M1_tanvir/<run>/l2arctic/summary.json`.
+| Hypothesis | Dataset | Measure (points) | Value | p | Verdict |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **H1** Fine-tuned wav2vec 2.0 beats the best traditional model on unseen speakers | TenVoices-FSC | accuracy: fine-tuned − MFCC | +66.2 | < 0.001 | **holds** |
+| **H1** Fine-tuned wav2vec 2.0 beats the best traditional model on unseen speakers | TenVoices-L2 | accuracy: fine-tuned − MFCC | +13.8 | < 0.001 | **does not hold** |
+| **H2** Traditional models depend more on knowing the speaker | TenVoices-FSC | drop: MFCC − fine-tuned | −3.3 | – | **does not hold** |
+| **H2** Traditional models depend more on knowing the speaker | TenVoices-L2 | drop: MFCC − fine-tuned | −29.2 | – | **does not hold** |
+| **H3** White-noise augmentation improves robustness | TenVoices-FSC | smaller gain at 10, 5 dB | +16.6 | – | **does not hold** |
+| **H3** White-noise augmentation improves robustness | TenVoices-L2 | smaller gain at 10, 5 dB | – | – | **not yet computable** |
+| **H4** Longer fine-tuning has diminishing returns | TenVoices-FSC | gain 3→8 − gain 8→15 | −54.4 | – | **does not hold** |
+| **H4** Longer fine-tuning has diminishing returns | TenVoices-L2 | gain 3→8 − gain 8→15 | −8.4 | – | **does not hold** |
+| **H5** A general-purpose speech-to-text model struggles more with non-native speech | TenVoices-L2 vs TenVoices-FSC | median WER: L2 − FSC | +4.2 | 0.003 | **holds** |
 
-| Model | Owner | Accuracy, unseen speakers | Macro F1, unseen | Accuracy, random split | Macro F1, random |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| **Random Forest** | Tanvir | **17.0%** | 0.149 | **9.0%** | 0.070 |
-| **Whisper small, zero-shot + phrase matching** | Tanvir | **99.6%** | 0.996 | **100%** | 1.000 |
+**Noise robustness, TenVoices-FSC** (unseen speakers; white noise added to the test clips, identical for every model):
 
-* **Random Forest** scores *lower* on seen speakers here: each speaker reads each sentence once, so the speaker's voice pulls the MFCC model towards that speaker's other sentences.
-* **Whisper** still finds the right sentence, but makes more transcription errors on non-native speech: word error rate 10.0% on TenVoices-L2 vs 3.9% on TenVoices-FSC; per first language from 4.0% (Hindi) to 16.8% (Vietnamese) (`results/M1_tanvir/whisper_small/l2arctic/wer_per_l1.csv`). Hypothesis H5 is tested formally in T24.
+| Model | Clean | 20 dB | 10 dB | 5 dB |
+| :--- | :---: | :---: | :---: | :---: |
+| MFCC + Random Forest | 20.9% | 4.9% | 2.3% | 2.2% |
+| wav2vec 2.0, 15 epochs + noise | 88.5% | 86.8% | 82.1% | 74.5% |
+| wav2vec 2.0, 15 epochs | 92.8% | 92.1% | 65.5% | 30.7% |
+
+**Noise robustness, TenVoices-L2** (unseen speakers; white noise added to the test clips, identical for every model):
+
+| Model | Clean | 20 dB | 10 dB | 5 dB |
+| :--- | :---: | :---: | :---: | :---: |
+| MFCC + Random Forest | 17.0% | 2.8% | 2.0% | 2.2% |
+
+<!-- end of results -->
+
+<p align="center">
+  <img src="images/report/overview.png" alt="Accuracy of every model on seen and unseen speakers" width="850">
+</p>
+
+**What the results show**
+
+* **Pre-training decides the ranking.** Zero-shot Whisper is the most accurate system on both datasets without any training on our clips; frozen wav2vec 2.0 features with a logistic regression beat every MFCC model by a wide margin; MFCC statistics with classical classifiers stay far below both on speakers they have not heard.
+* **Fine-tuning needs data and time.** On TenVoices-FSC (700 training clips per fold) fine-tuned wav2vec 2.0 clearly beats the linear probe; on TenVoices-L2 (350 clips per fold) the same recipe stays below it. The model starts to learn only after about three epochs, so the 3- and 8-epoch runs stop too early, and the other self-supervised models are still early on their learning curves after 15 epochs.
+* **Noise training buys robustness at a price.** The model trained with white noise stays usable at 5 dB where the model trained without it collapses, but it loses more accuracy on clean audio than hypothesis H3 allowed. MFCC models fall close to chance level as soon as noise is added.
+* **Accents raise Whisper's word errors, not its phrase errors.** Its word error rate is higher on the non-native speakers of TenVoices-L2, mainly for three of the five first languages, yet matching the transcript to the nearest sentence still finds the right one almost every time.
+* **Failed hypotheses are reported as they are.** The hypotheses and their pass criteria were fixed before any model was trained; the report discusses why some of them did not hold in the form we stated them.
+
+<p align="center">
+  <img src="images/report/learning_curves.png" alt="Validation accuracy per epoch of the fine-tuned models" width="850">
+</p>
+<p align="center">
+  <img src="images/report/noise.png" alt="Accuracy against the noise added to the test clips" width="850">
+</p>
+
+* **Errors:** which commands each model confuses, and accuracy per kind of request, speaker and first language: [results/errors/](results/errors/).
+* **Speed** (`results/M1_tanvir/benchmark_fsc.csv`): time per clip and model size of fine-tuned wav2vec 2.0 and Random Forest; both are fast enough for live use.
+* **Confusion matrices and more figures** per member: [M1](results/M1_tanvir/README.md) · [M2](results/M2_rabbi/README.md) · [M3](results/M3_mahir/README.md) · [M4](results/M4_shafil/README.md).
+* **Dataset quality:** datasheet [data/README.md](data/README.md), statistics figure `images/dataset_fsc.png`, and a listen-check of 100 clips (`data/listen_check_fsc.csv`).
+
+### Demo: Earshot
+`python app.py` starts **Earshot**, a local website: speak or upload a command and see the detected command, Whisper's transcript and the answer of each model side by side. The one-minute video [others/demo_video.mp4](others/demo_video.mp4) shows it running.
+
+<p align="center">
+  <img src="images/earshot.png" alt="The Earshot demo website" width="850">
+</p>
 
 ---
 
@@ -166,10 +217,10 @@ Voices-Speech-Recognition-445/
 |-- results/                ONE FOLDER PER MEMBER: their runs, figures, README and RUNS.md (every run in detail)
 |   |-- M1_tanvir/          Tanvir's runs, noise tests, benchmark and figures
 |   |-- M2_rabbi/           Rabbi's runs and figures
-|   |-- M3_mahir/           Mahir's runs (not merged yet)
+|   |-- M3_mahir/           The M3 runs (k-NN, wav2vec 2.0 3 epochs, HuBERT)
 |   `-- M4_shafil/          Shafil's runs and figures
-|-- images/                 poster, confusion matrices, figures
-|-- others/                 poster source, report, slides, demo video
+|-- images/                 posters, figures of the report (images/report/), other figures
+|-- others/                 final report (PDF), final presentation (PPTX), demo video, poster and slide sources
 `-- docs/
     |-- team/               ONE PAGE PER MEMBER: role, files, tasks, faculty update, task cards
     |-- STATUS.md           task board and merge log
@@ -227,15 +278,20 @@ Run every command from the repository root; scripts in `support/` run as modules
 | `python -m support.noise_test --run w2v2_15ep_noise --dataset fsc` | Accuracy with white noise at 20 / 10 / 5 dB |
 | `python main.py --audio clip.wav --model <saved model>` | Top-5 phrases for an audio file (also `--video`, `--mic`, `--asr whisper`, `--benchmark N`) |
 | `python app.py` | Earshot, the live demo website (microphone or file; `--no-whisper`, `--device cpu`, `--port`) |
+| `python -m support.results_table` | Every run in `results/` → `results/all_results.csv`, per-speaker tables and `images/all_results_table.png` |
+| `python -m support.hypotheses` | Verdicts of H1–H5, exactly as fixed in advance → `results/hypotheses.csv` |
+| `python -m support.error_analysis --all` | Most-confused phrases, accuracy per category, speaker and first language → `results/errors/` |
+| `python -m support.report_figures` · `python -m support.report` | Figures of the report (`images/report/`) and the report itself (`others/final_report.pdf`); `--readme` rewrites the results block of this page |
+| `python -m support.presentation` · `python -m support.slides_pptx` | Poster and slides filled from `results/`, then `others/final_presentation.pptx` |
 | `python -m support.contributions` | One page per member in `contributions/`: tasks, results, files and commits, from the repository (T50) |
 
 ---
 
 ## 🔮 Future Work
-* **Fine-tuned speech-to-text:** fine-tune Whisper (or wav2vec 2.0 with CTC) on non-native speech to reduce its word errors, and move from 50 known phrases to free speech-to-text.
-* **Stronger models:** compare with XLS-R, which is pre-trained on many more languages.
-* **Bangladeshi speakers:** test the trained models on Bangladeshi speakers reading the same commands.
-* **More speakers:** use the full Fluent Speech Commands corpus (97 speakers) and measure how results scale with the number of training speakers.
+* **Longer and repeated training:** more epochs or a higher learning rate, with several seeds, since even the 15-epoch runs had not finished learning.
+* **Milder and realistic noise:** a narrower noise range that costs less clean accuracy, and noise other than white noise.
+* **More speakers:** all 97 speakers of Fluent Speech Commands, to measure how accuracy grows with the number of training speakers.
+* **Non-native speech:** fine-tune Whisper or a CTC model on accented speech, and record the same commands with Bangladeshi speakers.
 
 ---
 

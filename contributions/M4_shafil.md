@@ -37,6 +37,7 @@ Unseen speakers: speaker-independent 5-fold cross-validation (the headline). Ran
 | SVM | TenVoices-FSC | 22.3% | 0.219 | 30.5% | 0.304 | [summary.json](../results/M4_shafil/svm/fsc/summary.json) |
 | SVM | TenVoices-L2 | 15.4% | 0.149 | 11.0% | 0.108 | [summary.json](../results/M4_shafil/svm/l2arctic/summary.json) |
 | wav2vec 2.0, untrained | TenVoices-FSC | 2.8% | 0.006 | 2.5% | 0.004 | [summary.json](../results/M4_shafil/w2v2_untrained/fsc/summary.json) |
+| wav2vec 2.0, untrained | TenVoices-L2 | 3.0% | 0.009 | 3.0% | 0.010 | [summary.json](../results/M4_shafil/w2v2_untrained/l2arctic/summary.json) |
 | wav2vec 2.0 linear probe | TenVoices-FSC | 60.5% | 0.610 | 69.5% | 0.687 | [summary.json](../results/M4_shafil/w2v2_probe/fsc/summary.json) |
 | wav2vec 2.0 linear probe | TenVoices-L2 | 62.0% | 0.619 | 60.0% | 0.547 | [summary.json](../results/M4_shafil/w2v2_probe/l2arctic/summary.json) |
 
