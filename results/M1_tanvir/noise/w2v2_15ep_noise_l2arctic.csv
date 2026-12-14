@@ -1,0 +1,9 @@
+run,dataset,protocol,snr_db,n,accuracy,macro_f1
+w2v2_15ep_noise,l2arctic,random,clean,100,0.52,0.43549494949494943
+w2v2_15ep_noise,l2arctic,folds,clean,500,0.308,0.2556572584939501
+w2v2_15ep_noise,l2arctic,random,20,100,0.5,0.41817116217116207
+w2v2_15ep_noise,l2arctic,folds,20,500,0.304,0.2506219051779408
+w2v2_15ep_noise,l2arctic,random,10,100,0.49,0.4300880230880231
+w2v2_15ep_noise,l2arctic,folds,10,500,0.278,0.22570314645315548
+w2v2_15ep_noise,l2arctic,random,5,100,0.47,0.3962409812409813
+w2v2_15ep_noise,l2arctic,folds,5,500,0.208,0.15257604822158033
