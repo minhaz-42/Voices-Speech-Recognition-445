@@ -5,7 +5,7 @@
 <title>TenVoices Slides</title>
 <!--
   Presentation slides (16:9, 1280x720 per slide), tasks T27 and T28: a 9-minute talk, four 2-minute parts
-  (one per member) and a 1-minute demo video. Light theme in the greens of the results poster.
+  (one per member) and a 1-minute demo video. Light theme: the navy and blue of the university logo, one amber accent, green and red only for right and wrong.
   This is the TEMPLATE: every number is a placeholder (for example fsc:svm:unseen:accuracy in double
   braces), filled from results/ and configs/config.yaml by
       python -m support.presentation       (writes others/slides.html and others/slides.pdf)
@@ -15,9 +15,10 @@
 <style>
   @page{size:1280px 720px;margin:0}
   :root{
-    --paper:#fbfaf5; --ink:#17231c; --mut:#5b675f; --dim:#8a958c; --line:#dfe6dc;
-    --green:#1f6b45; --green-dk:#174a33; --leaf:#8fb04a; --mint:#e6f0e2; --clay:#d9822b; --clay-bg:#fbeedd;
-    --red:#c0392b; --grey:#a9b5a4;
+    --paper:#f6f8fc; --ink:#0f1b2d; --mut:#55627a; --dim:#8591a6; --line:#d9e2ef;
+    --pri:#1d5fd1; --pri-dk:#12305e; --sky:#57a6e8; --tint:#e6effc;      /* blues: structure, our approach */
+    --warm:#f0a020; --warm-bg:#fdf3df; --warm-dk:#8a5a00;                /* amber: one accent (Whisper, the video) */
+    --good:#0f9d76; --bad:#d6453d; --grey:#9aa6b8;                       /* right / wrong / the MFCC baseline */
     --mono:"SF Mono",Menlo,Consolas,monospace;
     --display:"Avenir Next","Helvetica Neue",-apple-system,"Segoe UI",Arial,sans-serif;
   }
@@ -29,124 +30,129 @@
   section:last-child{page-break-after:auto}
   /* design: a green spine on the left, a soft leaf-green circle top right, a clay arc bottom right */
   section::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;
-    background:linear-gradient(180deg,var(--green) 0%,var(--green) 62%,var(--leaf) 62%,var(--leaf) 84%,var(--clay) 84%)}
+    background:linear-gradient(180deg,var(--pri-dk) 0%,var(--pri-dk) 62%,var(--pri) 62%,var(--pri) 84%,var(--warm) 84%)}
   .deco{position:absolute;pointer-events:none}
-  .deco.a{right:-130px;top:-150px;width:380px;height:380px;border-radius:50%;background:var(--mint)}
-  .deco.b{right:-70px;bottom:-110px;width:230px;height:230px;border-radius:50%;border:26px solid var(--clay-bg)}
+  .deco.a{right:-130px;top:-150px;width:380px;height:380px;border-radius:50%;background:var(--tint)}
+  .deco.b{right:-70px;bottom:-110px;width:230px;height:230px;border-radius:50%;border:26px solid var(--warm-bg)}
   .deco.dots{left:44px;bottom:70px;width:110px;height:66px;opacity:.55;
-    background-image:radial-gradient(var(--leaf) 2.2px,transparent 2.4px);background-size:16px 16px}
+    background-image:radial-gradient(var(--sky) 2.2px,transparent 2.4px);background-size:16px 16px}
   section > *{position:relative}
-  .kicker{font:700 14px var(--mono);letter-spacing:.24em;color:var(--green)}
-  h1{font:700 50px/1.1 var(--display);color:var(--green-dk);margin-top:14px;letter-spacing:-.01em}
-  h2{font:700 40px/1.14 var(--display);color:var(--green-dk);margin:8px 0 24px;letter-spacing:-.01em}
-  h2 em,h1 em{font-style:normal;color:var(--clay)}
+  .kicker{font:700 14px var(--mono);letter-spacing:.24em;color:var(--pri);display:inline-block;padding-bottom:7px;
+    border-bottom:3px solid var(--warm)}
+  h1{font:700 50px/1.1 var(--display);color:var(--pri-dk);margin-top:16px;letter-spacing:-.01em}
+  h2{font:700 40px/1.14 var(--display);color:var(--pri-dk);margin:12px 0 24px;letter-spacing:-.01em}
+  h2 em,h1 em{font-style:normal;color:var(--pri)}
   p,li{font-size:25px;line-height:1.42;color:var(--ink)}
-  em{font-style:normal;color:var(--green);font-weight:600}
+  em{font-style:normal;color:var(--pri);font-weight:600}
   .mut{color:var(--mut)}
   ul{list-style:none;display:grid;gap:14px}
   ul li{padding-left:30px;position:relative}
-  ul li::before{content:"";position:absolute;left:2px;top:.52em;width:12px;height:12px;border-radius:3px;background:var(--leaf);transform:rotate(45deg)}
+  ul li::before{content:"";position:absolute;left:2px;top:.52em;width:12px;height:12px;border-radius:3px;background:var(--sky);transform:rotate(45deg)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
   .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;
-    box-shadow:0 8px 22px rgba(23,74,51,.08);position:relative;overflow:hidden}
-  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--green)}
-  .card.clay::before{background:var(--clay)}
-  .card.leaf::before{background:var(--leaf)}
-  .card h3{font:700 14px var(--mono);letter-spacing:.18em;color:var(--green);margin-bottom:12px}
-  .card.clay h3{color:var(--clay)}
+    box-shadow:0 8px 22px rgba(18,48,94,.10);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--pri)}
+  .card.clay::before{background:var(--warm)}
+  .card.leaf::before{background:var(--sky)}
+  .card h3{font:700 14px var(--mono);letter-spacing:.18em;color:var(--pri);margin-bottom:12px}
+  .card.clay h3{color:var(--warm)}
   .card p,.card li{font-size:21px}
   table{border-collapse:collapse;width:100%;font-size:21px}
-  th{font:700 13px var(--mono);letter-spacing:.08em;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:2px solid var(--green)}
+  th{font:700 13px var(--mono);letter-spacing:.08em;color:var(--mut);text-align:right;padding:8px 10px;border-bottom:2px solid var(--pri)}
   th:first-child,td:first-child{text-align:left}
   td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
   tr:last-child td{border-bottom:none}
-  td.hi{color:var(--green);font-weight:700}
-  td.lo{color:var(--red);font-weight:600}
+  td.hi{color:var(--good);font-weight:700}
+  td.lo{color:var(--bad);font-weight:600}
   img.fig{display:block;max-width:100%;border-radius:12px;background:#fff;border:1px solid var(--line);
-    box-shadow:0 8px 22px rgba(23,74,51,.08)}
+    box-shadow:0 8px 22px rgba(18,48,94,.10)}
   .src{position:absolute;left:92px;bottom:34px;font:12px var(--mono);color:var(--dim)}
-  .num{position:absolute;right:40px;bottom:14px;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
+  .num{position:absolute;right:40px;bottom:14px;width:30px;height:30px;border-radius:50%;background:var(--pri-dk);color:#fff;
     font:700 13px var(--mono);display:flex;align-items:center;justify-content:center}
   /* who is speaking, and where we are: 4 parts + the video */
   .who{position:absolute;right:76px;top:50px;display:flex;align-items:center;gap:14px}
-  .who b{font:700 13px var(--mono);letter-spacing:.14em;color:#fff;background:var(--green);padding:7px 14px;border-radius:999px}
+  .who b{font:700 13px var(--mono);letter-spacing:.14em;color:#fff;background:var(--pri-dk);padding:7px 14px;border-radius:999px}
   .bar{display:flex;gap:6px}
-  .bar i{display:block;width:34px;height:7px;border-radius:4px;background:#d5ddd2}
-  .bar i.on{background:var(--green)}
+  .bar i{display:block;width:34px;height:7px;border-radius:4px;background:#cfd9e8}
+  .bar i.on{background:var(--pri)}
   .bar i.vid{width:18px}
-  .bar i.vid.on{background:var(--clay)}
+  .bar i.vid.on{background:var(--warm)}
   /* the four stages */
   .stage{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .stage .card{padding:20px 20px 22px}
-  .stage .card b{display:block;font:700 14px var(--mono);letter-spacing:.06em;color:var(--green);margin-bottom:10px}
-  .stage .card .n{display:flex;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green-dk);
+  .stage .card b{display:block;font:700 14px var(--mono);letter-spacing:.06em;color:var(--pri);margin-bottom:10px}
+  .stage .card .n{display:flex;width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--pri-dk);
     font:700 18px var(--display);align-items:center;justify-content:center;margin-bottom:12px}
-  .stage .card.clay b{color:var(--clay)} .stage .card.clay .n{background:var(--clay-bg);color:#8a4a0d}
+  .stage .card.clay b{color:var(--warm)} .stage .card.clay .n{background:var(--warm-bg);color:var(--warm-dk)}
   .stage .card p{font-size:19px;line-height:1.35}
   /* horizontal accuracy bars, widths straight from results/ */
   .bars{display:grid;gap:13px}
   .brow{display:grid;grid-template-columns:320px 1fr 112px;align-items:center;gap:16px;font-size:22px}
-  .brow .track{height:30px;border-radius:8px;background:#e9eee6;overflow:hidden}
-  .brow .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--green),#3f9a63)}
+  .brow .track{height:30px;border-radius:8px;background:#e5ebf4;overflow:hidden}
+  .brow .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--pri),#4f8ff0)}
   .brow .fill.old{background:var(--grey)}
-  .brow .fill.clay{background:linear-gradient(90deg,#e79a45,var(--clay))}
-  .brow b{font:700 27px var(--display);text-align:right;font-variant-numeric:tabular-nums;color:var(--green-dk)}
+  .brow .fill.clay{background:linear-gradient(90deg,#f6bb55,var(--warm))}
+  .brow b{font:700 27px var(--display);text-align:right;font-variant-numeric:tabular-nums;color:var(--pri-dk)}
   .sub{font:700 13px var(--mono);letter-spacing:.2em;color:var(--mut);margin:0 0 12px}
   .stat{text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 10px 20px;
-    box-shadow:0 8px 22px rgba(23,74,51,.08)}
-  .stat b{display:block;font:700 62px/1 var(--display);color:var(--green)}
-  .stat b.warm{color:var(--clay)}
+    box-shadow:0 8px 22px rgba(18,48,94,.10)}
+  .stat b{display:block;font:700 62px/1 var(--display);color:var(--pri)}
+  .stat b.warm{color:var(--sky)}
   .stat b.cold{color:var(--grey)}
   .stat span{display:block;font-size:19px;color:var(--mut);margin-top:10px;line-height:1.3}
+  .take{display:grid;grid-template-columns:190px 1fr;align-items:center;gap:18px}
+  .take b{font:700 50px/1 var(--display);color:var(--pri);text-align:right}
+  .take b.warm{color:var(--warm)} .take b.sky{color:var(--sky)}
+  .take span{font-size:20px;line-height:1.32;color:var(--ink)}
   .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
-  .row .arrow{color:var(--leaf);font:700 40px var(--display)}
+  .row .arrow{color:var(--sky);font:700 40px var(--display)}
   /* title slide */
   .names{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
   .names .card{padding:20px 20px 18px}
-  .names b{display:block;font:700 22px/1.2 var(--display);color:var(--green-dk)}
+  .names b{display:block;font:700 22px/1.2 var(--display);color:var(--pri-dk)}
   .names span{display:block;font-size:17px;color:var(--mut);margin-top:6px;line-height:1.3}
-  .names i{display:block;font:700 12px var(--mono);letter-spacing:.2em;color:var(--clay);font-style:normal;margin-bottom:8px}
+  .names i{display:block;font:700 12px var(--mono);letter-spacing:.2em;color:var(--warm);font-style:normal;margin-bottom:8px}
   .logo{position:absolute;right:70px;top:44px;height:92px}
   .wave{position:absolute;right:36px;top:176px;opacity:.9}
   /* the 5 speaker-independent folds as a picture */
   .folds{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;font:700 13px var(--mono)}
-  .folds span{height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#e3ecdf;color:var(--mut)}
-  .folds span.t{background:var(--green);color:#fff}
-  .folds span.v{background:var(--clay);color:#fff}
+  .folds span{height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#e3eaf5;color:var(--mut)}
+  .folds span.t{background:var(--pri);color:#fff}
+  .folds span.v{background:var(--warm);color:#fff}
   .legend{display:flex;gap:22px;font-size:17px;color:var(--mut);margin-top:12px}
   .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
   /* hypothesis verdicts, coloured by their value */
   td.v{font-weight:700;text-align:center;white-space:nowrap;width:215px}
   td.v[colspan]{width:auto}
-  td.v[data-v="holds"]{color:var(--green)}
-  td.v[data-v="does not hold"]{color:var(--red)}
+  td.v[data-v="holds"]{color:var(--good)}
+  td.v[data-v="does not hold"]{color:var(--bad)}
   td.v[data-v="not yet computable"],td.v[data-v="TBD"]{color:var(--dim);font-weight:500}
   th.c,td.c{text-align:center}
-  .hx{display:inline-block;min-width:44px;font:700 15px var(--mono);color:#fff;background:var(--green);border-radius:6px;
+  .hx{display:inline-block;min-width:44px;font:700 15px var(--mono);color:#fff;background:var(--pri-dk);border-radius:6px;
     padding:3px 0;text-align:center;margin-right:12px}
-  .quote{font-size:22px;color:var(--ink);background:var(--clay-bg);border-left:6px solid var(--clay);border-radius:0 12px 12px 0;
+  .quote{font-size:22px;color:var(--ink);background:var(--warm-bg);border-left:6px solid var(--warm);border-radius:0 12px 12px 0;
     padding:14px 20px;margin-top:22px}
-  .quote em{color:#8a4a0d}
+  .quote em{color:var(--warm-dk)}
   /* the video slide is deliberately the one dark slide, so nobody misses the cue */
-  section.vid{background:linear-gradient(135deg,var(--green-dk),var(--green))}
-  section.vid::before{background:var(--clay)}
+  section.vid{background:linear-gradient(135deg,var(--pri-dk),var(--pri))}
+  section.vid::before{background:var(--warm)}
   .video{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
   .play{width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:64px;color:var(--clay);padding-left:14px;margin-bottom:30px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
-  section.vid h1{color:#fff} section.vid .kicker{color:#f6c58d} section.vid p{color:#d6e6da}
-  section.vid .num{background:#fff;color:var(--green-dk)}
+    font-size:64px;color:var(--warm);padding-left:14px;margin-bottom:30px;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+  section.vid h1{color:#fff} section.vid .kicker{color:#ffd68a;border-bottom-color:rgba(255,255,255,.35)} section.vid p{color:#d7e3f7}
+  section.vid .num{background:#fff;color:var(--pri-dk)}
   /* Footer of every slide: group number and the names of all members (course manual) */
   section::after{content:"Group {{course:group}}  \00B7  Tanvir Ahmed  \00B7  Md. Shahriar Rakib Rabbi  \00B7  Mahir Ahmed  \00B7  Shafil Ahmed";
     position:absolute;left:92px;right:92px;bottom:0;height:28px;border-top:1px solid var(--line);padding-top:6px;
     text-align:center;font:600 12px var(--mono);color:var(--mut);letter-spacing:.04em}
-  section.vid::after{color:#d6e6da;border-top-color:rgba(255,255,255,.25)}
+  section.vid::after{color:#d7e3f7;border-top-color:rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
 
 <section>
   <div class="deco a" style="right:-90px;top:-190px;width:640px;height:640px"></div><div class="deco dots" style="left:auto;right:96px;bottom:250px"></div>
-  <div class="wave"><svg viewBox="0 0 520 300" width="420" height="242" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="141.7" width="4.6" height="16.7" rx="2.3" fill="#8fb04a" opacity="0.42"/><rect x="8.1" y="134.5" width="4.6" height="31.0" rx="2.3" fill="#1f6b45" opacity="0.43"/><rect x="16.2" y="138.6" width="4.6" height="22.8" rx="2.3" fill="#1f6b45" opacity="0.44"/><rect x="24.4" y="135.2" width="4.6" height="29.6" rx="2.3" fill="#8fb04a" opacity="0.46"/><rect x="32.5" y="130.9" width="4.6" height="38.2" rx="2.3" fill="#1f6b45" opacity="0.48"/><rect x="40.6" y="121.3" width="4.6" height="57.5" rx="2.3" fill="#1f6b45" opacity="0.50"/><rect x="48.8" y="118.8" width="4.6" height="62.4" rx="2.3" fill="#8fb04a" opacity="0.53"/><rect x="56.9" y="119.7" width="4.6" height="60.6" rx="2.3" fill="#1f6b45" opacity="0.56"/><rect x="65.0" y="116.9" width="4.6" height="66.2" rx="2.3" fill="#1f6b45" opacity="0.60"/><rect x="73.1" y="107.0" width="4.6" height="85.9" rx="2.3" fill="#8fb04a" opacity="0.65"/><rect x="81.2" y="77.5" width="4.6" height="145.0" rx="2.3" fill="#1f6b45" opacity="0.70"/><rect x="89.4" y="97.6" width="4.6" height="104.7" rx="2.3" fill="#1f6b45" opacity="0.75"/><rect x="97.5" y="74.1" width="4.6" height="151.8" rx="2.3" fill="#8fb04a" opacity="0.81"/><rect x="105.6" y="89.6" width="4.6" height="120.7" rx="2.3" fill="#1f6b45" opacity="0.86"/><rect x="113.8" y="50.8" width="4.6" height="198.5" rx="2.3" fill="#1f6b45" opacity="0.92"/><rect x="121.9" y="58.4" width="4.6" height="183.2" rx="2.3" fill="#8fb04a" opacity="0.96"/><rect x="130.0" y="22.5" width="4.6" height="255.1" rx="2.3" fill="#1f6b45" opacity="1.00"/><rect x="138.1" y="48.4" width="4.6" height="203.2" rx="2.3" fill="#1f6b45" opacity="1.00"/><rect x="146.2" y="67.9" width="4.6" height="164.3" rx="2.3" fill="#8fb04a" opacity="1.00"/><rect x="154.4" y="39.0" width="4.6" height="222.0" rx="2.3" fill="#1f6b45" opacity="1.00"/><rect x="162.5" y="36.2" width="4.6" height="227.7" rx="2.3" fill="#1f6b45" opacity="1.00"/><rect x="170.6" y="14.4" width="4.6" height="271.3" rx="2.3" fill="#8fb04a" opacity="1.00"/><rect x="178.8" y="63.0" width="4.6" height="174.1" rx="2.3" fill="#1f6b45" opacity="0.99"/><rect x="186.9" y="73.5" width="4.6" height="153.0" rx="2.3" fill="#1f6b45" opacity="0.95"/><rect x="195.0" y="84.1" width="4.6" height="131.9" rx="2.3" fill="#8fb04a" opacity="0.91"/><rect x="203.1" y="48.2" width="4.6" height="203.6" rx="2.3" fill="#1f6b45" opacity="0.85"/><rect x="211.2" y="88.3" width="4.6" height="123.3" rx="2.3" fill="#1f6b45" opacity="0.80"/><rect x="219.4" y="78.0" width="4.6" height="144.0" rx="2.3" fill="#8fb04a" opacity="0.75"/><rect x="227.5" y="106.7" width="4.6" height="86.6" rx="2.3" fill="#1f6b45" opacity="0.70"/><rect x="235.6" y="105.7" width="4.6" height="88.7" rx="2.3" fill="#1f6b45" opacity="0.65"/><rect x="243.8" y="105.5" width="4.6" height="89.0" rx="2.3" fill="#8fb04a" opacity="0.61"/><rect x="251.9" y="109.2" width="4.6" height="81.6" rx="2.3" fill="#1f6b45" opacity="0.58"/><rect x="260.0" y="113.0" width="4.6" height="74.0" rx="2.3" fill="#1f6b45" opacity="0.56"/><rect x="268.1" y="125.1" width="4.6" height="49.9" rx="2.3" fill="#8fb04a" opacity="0.54"/><rect x="276.2" y="122.1" width="4.6" height="55.8" rx="2.3" fill="#1f6b45" opacity="0.54"/><rect x="284.4" y="123.6" width="4.6" height="52.8" rx="2.3" fill="#1f6b45" opacity="0.55"/><rect x="292.5" y="103.2" width="4.6" height="93.6" rx="2.3" fill="#8fb04a" opacity="0.57"/><rect x="300.6" y="119.5" width="4.6" height="61.1" rx="2.3" fill="#1f6b45" opacity="0.60"/><rect x="308.8" y="106.4" width="4.6" height="87.2" rx="2.3" fill="#1f6b45" opacity="0.64"/><rect x="316.9" y="109.1" width="4.6" height="81.9" rx="2.3" fill="#8fb04a" opacity="0.68"/><rect x="325.0" y="81.8" width="4.6" height="136.4" rx="2.3" fill="#1f6b45" opacity="0.73"/><rect x="333.1" y="78.2" width="4.6" height="143.6" rx="2.3" fill="#1f6b45" opacity="0.77"/><rect x="341.2" y="65.6" width="4.6" height="168.8" rx="2.3" fill="#8fb04a" opacity="0.82"/><rect x="349.4" y="74.9" width="4.6" height="150.1" rx="2.3" fill="#1f6b45" opacity="0.85"/><rect x="357.5" y="84.5" width="4.6" height="130.9" rx="2.3" fill="#1f6b45" opacity="0.88"/><rect x="365.6" y="55.8" width="4.6" height="188.4" rx="2.3" fill="#8fb04a" opacity="0.89"/><rect x="373.8" y="70.6" width="4.6" height="158.8" rx="2.3" fill="#1f6b45" opacity="0.89"/><rect x="381.9" y="44.3" width="4.6" height="211.3" rx="2.3" fill="#1f6b45" opacity="0.87"/><rect x="390.0" y="90.6" width="4.6" height="118.9" rx="2.3" fill="#8fb04a" opacity="0.84"/><rect x="398.1" y="95.3" width="4.6" height="109.5" rx="2.3" fill="#1f6b45" opacity="0.80"/><rect x="406.2" y="98.5" width="4.6" height="103.1" rx="2.3" fill="#1f6b45" opacity="0.76"/><rect x="414.4" y="77.6" width="4.6" height="144.8" rx="2.3" fill="#8fb04a" opacity="0.71"/><rect x="422.5" y="102.7" width="4.6" height="94.6" rx="2.3" fill="#1f6b45" opacity="0.65"/><rect x="430.6" y="107.5" width="4.6" height="85.1" rx="2.3" fill="#1f6b45" opacity="0.61"/><rect x="438.8" y="124.6" width="4.6" height="50.8" rx="2.3" fill="#8fb04a" opacity="0.56"/><rect x="446.9" y="123.6" width="4.6" height="52.7" rx="2.3" fill="#1f6b45" opacity="0.52"/><rect x="455.0" y="123.2" width="4.6" height="53.6" rx="2.3" fill="#1f6b45" opacity="0.49"/><rect x="463.1" y="131.3" width="4.6" height="37.5" rx="2.3" fill="#8fb04a" opacity="0.47"/><rect x="471.2" y="132.8" width="4.6" height="34.5" rx="2.3" fill="#1f6b45" opacity="0.45"/><rect x="479.4" y="140.1" width="4.6" height="19.7" rx="2.3" fill="#1f6b45" opacity="0.43"/><rect x="487.5" y="138.5" width="4.6" height="23.0" rx="2.3" fill="#8fb04a" opacity="0.42"/><rect x="495.6" y="142.3" width="4.6" height="15.4" rx="2.3" fill="#1f6b45" opacity="0.41"/><rect x="503.8" y="137.4" width="4.6" height="25.2" rx="2.3" fill="#1f6b45" opacity="0.41"/><rect x="511.9" y="142.2" width="4.6" height="15.5" rx="2.3" fill="#8fb04a" opacity="0.41"/></svg></div>
+  <div class="wave"><svg viewBox="0 0 520 300" width="420" height="242" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="141.7" width="4.6" height="16.7" rx="2.3" fill="#57a6e8" opacity="0.42"/><rect x="8.1" y="134.5" width="4.6" height="31.0" rx="2.3" fill="#1d5fd1" opacity="0.43"/><rect x="16.2" y="138.6" width="4.6" height="22.8" rx="2.3" fill="#1d5fd1" opacity="0.44"/><rect x="24.4" y="135.2" width="4.6" height="29.6" rx="2.3" fill="#57a6e8" opacity="0.46"/><rect x="32.5" y="130.9" width="4.6" height="38.2" rx="2.3" fill="#1d5fd1" opacity="0.48"/><rect x="40.6" y="121.3" width="4.6" height="57.5" rx="2.3" fill="#1d5fd1" opacity="0.50"/><rect x="48.8" y="118.8" width="4.6" height="62.4" rx="2.3" fill="#57a6e8" opacity="0.53"/><rect x="56.9" y="119.7" width="4.6" height="60.6" rx="2.3" fill="#1d5fd1" opacity="0.56"/><rect x="65.0" y="116.9" width="4.6" height="66.2" rx="2.3" fill="#1d5fd1" opacity="0.60"/><rect x="73.1" y="107.0" width="4.6" height="85.9" rx="2.3" fill="#57a6e8" opacity="0.65"/><rect x="81.2" y="77.5" width="4.6" height="145.0" rx="2.3" fill="#1d5fd1" opacity="0.70"/><rect x="89.4" y="97.6" width="4.6" height="104.7" rx="2.3" fill="#1d5fd1" opacity="0.75"/><rect x="97.5" y="74.1" width="4.6" height="151.8" rx="2.3" fill="#57a6e8" opacity="0.81"/><rect x="105.6" y="89.6" width="4.6" height="120.7" rx="2.3" fill="#1d5fd1" opacity="0.86"/><rect x="113.8" y="50.8" width="4.6" height="198.5" rx="2.3" fill="#1d5fd1" opacity="0.92"/><rect x="121.9" y="58.4" width="4.6" height="183.2" rx="2.3" fill="#57a6e8" opacity="0.96"/><rect x="130.0" y="22.5" width="4.6" height="255.1" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="138.1" y="48.4" width="4.6" height="203.2" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="146.2" y="67.9" width="4.6" height="164.3" rx="2.3" fill="#57a6e8" opacity="1.00"/><rect x="154.4" y="39.0" width="4.6" height="222.0" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="162.5" y="36.2" width="4.6" height="227.7" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="170.6" y="14.4" width="4.6" height="271.3" rx="2.3" fill="#57a6e8" opacity="1.00"/><rect x="178.8" y="63.0" width="4.6" height="174.1" rx="2.3" fill="#1d5fd1" opacity="0.99"/><rect x="186.9" y="73.5" width="4.6" height="153.0" rx="2.3" fill="#1d5fd1" opacity="0.95"/><rect x="195.0" y="84.1" width="4.6" height="131.9" rx="2.3" fill="#57a6e8" opacity="0.91"/><rect x="203.1" y="48.2" width="4.6" height="203.6" rx="2.3" fill="#1d5fd1" opacity="0.85"/><rect x="211.2" y="88.3" width="4.6" height="123.3" rx="2.3" fill="#1d5fd1" opacity="0.80"/><rect x="219.4" y="78.0" width="4.6" height="144.0" rx="2.3" fill="#57a6e8" opacity="0.75"/><rect x="227.5" y="106.7" width="4.6" height="86.6" rx="2.3" fill="#1d5fd1" opacity="0.70"/><rect x="235.6" y="105.7" width="4.6" height="88.7" rx="2.3" fill="#1d5fd1" opacity="0.65"/><rect x="243.8" y="105.5" width="4.6" height="89.0" rx="2.3" fill="#57a6e8" opacity="0.61"/><rect x="251.9" y="109.2" width="4.6" height="81.6" rx="2.3" fill="#1d5fd1" opacity="0.58"/><rect x="260.0" y="113.0" width="4.6" height="74.0" rx="2.3" fill="#1d5fd1" opacity="0.56"/><rect x="268.1" y="125.1" width="4.6" height="49.9" rx="2.3" fill="#57a6e8" opacity="0.54"/><rect x="276.2" y="122.1" width="4.6" height="55.8" rx="2.3" fill="#1d5fd1" opacity="0.54"/><rect x="284.4" y="123.6" width="4.6" height="52.8" rx="2.3" fill="#1d5fd1" opacity="0.55"/><rect x="292.5" y="103.2" width="4.6" height="93.6" rx="2.3" fill="#57a6e8" opacity="0.57"/><rect x="300.6" y="119.5" width="4.6" height="61.1" rx="2.3" fill="#1d5fd1" opacity="0.60"/><rect x="308.8" y="106.4" width="4.6" height="87.2" rx="2.3" fill="#1d5fd1" opacity="0.64"/><rect x="316.9" y="109.1" width="4.6" height="81.9" rx="2.3" fill="#57a6e8" opacity="0.68"/><rect x="325.0" y="81.8" width="4.6" height="136.4" rx="2.3" fill="#1d5fd1" opacity="0.73"/><rect x="333.1" y="78.2" width="4.6" height="143.6" rx="2.3" fill="#1d5fd1" opacity="0.77"/><rect x="341.2" y="65.6" width="4.6" height="168.8" rx="2.3" fill="#57a6e8" opacity="0.82"/><rect x="349.4" y="74.9" width="4.6" height="150.1" rx="2.3" fill="#1d5fd1" opacity="0.85"/><rect x="357.5" y="84.5" width="4.6" height="130.9" rx="2.3" fill="#1d5fd1" opacity="0.88"/><rect x="365.6" y="55.8" width="4.6" height="188.4" rx="2.3" fill="#57a6e8" opacity="0.89"/><rect x="373.8" y="70.6" width="4.6" height="158.8" rx="2.3" fill="#1d5fd1" opacity="0.89"/><rect x="381.9" y="44.3" width="4.6" height="211.3" rx="2.3" fill="#1d5fd1" opacity="0.87"/><rect x="390.0" y="90.6" width="4.6" height="118.9" rx="2.3" fill="#57a6e8" opacity="0.84"/><rect x="398.1" y="95.3" width="4.6" height="109.5" rx="2.3" fill="#1d5fd1" opacity="0.80"/><rect x="406.2" y="98.5" width="4.6" height="103.1" rx="2.3" fill="#1d5fd1" opacity="0.76"/><rect x="414.4" y="77.6" width="4.6" height="144.8" rx="2.3" fill="#57a6e8" opacity="0.71"/><rect x="422.5" y="102.7" width="4.6" height="94.6" rx="2.3" fill="#1d5fd1" opacity="0.65"/><rect x="430.6" y="107.5" width="4.6" height="85.1" rx="2.3" fill="#1d5fd1" opacity="0.61"/><rect x="438.8" y="124.6" width="4.6" height="50.8" rx="2.3" fill="#57a6e8" opacity="0.56"/><rect x="446.9" y="123.6" width="4.6" height="52.7" rx="2.3" fill="#1d5fd1" opacity="0.52"/><rect x="455.0" y="123.2" width="4.6" height="53.6" rx="2.3" fill="#1d5fd1" opacity="0.49"/><rect x="463.1" y="131.3" width="4.6" height="37.5" rx="2.3" fill="#57a6e8" opacity="0.47"/><rect x="471.2" y="132.8" width="4.6" height="34.5" rx="2.3" fill="#1d5fd1" opacity="0.45"/><rect x="479.4" y="140.1" width="4.6" height="19.7" rx="2.3" fill="#1d5fd1" opacity="0.43"/><rect x="487.5" y="138.5" width="4.6" height="23.0" rx="2.3" fill="#57a6e8" opacity="0.42"/><rect x="495.6" y="142.3" width="4.6" height="15.4" rx="2.3" fill="#1d5fd1" opacity="0.41"/><rect x="503.8" y="137.4" width="4.6" height="25.2" rx="2.3" fill="#1d5fd1" opacity="0.41"/><rect x="511.9" y="142.2" width="4.6" height="15.5" rx="2.3" fill="#57a6e8" opacity="0.41"/></svg></div>
   <img class="logo" src="../images/nsu_logo.jpg" alt="North South University">
   <div style="margin-top:64px;max-width:700px">
     <div class="kicker">{{course:code}} &middot; SECTION {{course:section}} &middot; GROUP {{course:group}} &middot; NORTH SOUTH UNIVERSITY</div>
@@ -249,7 +255,14 @@
     <div class="stat" style="width:27%"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>15 epochs + noise</span></div>
   </div>
   <div class="cols" style="margin-top:30px;grid-template-columns:1.25fr 1fr">
-    <!--SLIDE5-TEXT-->
+    <div class="card clay">
+      <h3>H4 &middot; DIMINISHING RETURNS?</h3>
+      <table>
+        <tr><td>TenVoices-FSC</td><td class="v" data-v="{{h4:fsc:verdict}}">{{h4:fsc:verdict}}</td></tr>
+        <tr><td>TenVoices-L2</td><td class="v" data-v="{{h4:l2arctic:verdict}}">{{h4:l2arctic:verdict}}</td></tr>
+      </table>
+      <p class="mut" style="margin-top:10px;font-size:19px">The model only starts to learn after about 3 epochs, so short runs stop too early.</p>
+    </div>
     <div class="card leaf">
       <h3>ALSO MEASURED &middot; UNSEEN SPEAKERS</h3>
       <table>
@@ -275,7 +288,7 @@
       <div class="folds" style="margin-bottom:6px"><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span></div>
       <div class="folds" style="margin-bottom:6px"><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span></div>
       <div class="folds" style="margin-bottom:6px"><span class="v">val</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span></div>
-      <div class="legend"><span><i style="background:var(--green)"></i>2 test speakers</span><span><i style="background:var(--clay)"></i>1 validation</span><span><i style="background:#e3ecdf"></i>7 training</span></div>
+      <div class="legend"><span><i style="background:var(--pri)"></i>2 test speakers</span><span><i style="background:var(--warm)"></i>1 validation</span><span><i style="background:#e3eaf5"></i>7 training</span></div>
       <p class="mut" style="margin-top:20px;font-size:21px">Headline = all 5 folds pooled: every clip predicted once. A random 80/20 split shows the &ldquo;seen speakers&rdquo; case.</p>
     </div>
     <div class="card">
@@ -370,8 +383,14 @@
   <div class="deco a"></div><div class="deco b"></div><div class="deco dots"></div>
   <div class="kicker">TAKEAWAYS</div>
   <h2>What we learned</h2>
-  <!--SLIDE11-TEXT-->
-  <p class="mut" style="margin-top:28px;font-size:21px">Code, subset lists, results and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>
+  <div class="cols" style="gap:20px 24px">
+    <div class="card"><div class="take"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned wav2vec 2.0 on unseen speakers; the best MFCC model reaches {{fsc:svm:unseen:accuracy}}</span></div></div>
+    <div class="card clay"><div class="take"><b class="warm">{{fsc:whisper_small:unseen:accuracy}}</b><span>zero-shot Whisper, with no training at all; its word errors rise from {{fsc:wer:whisper_small}} to {{l2arctic:wer:whisper_small}} on non-native speech</span></div></div>
+    <div class="card"><div class="take"><b>{{fsc:noise:w2v2_15ep_noise:5}}</b><span>at 5 dB with noise training, {{fsc:noise:w2v2_15ep:5}} without; it costs accuracy on clean audio</span></div></div>
+    <div class="card leaf"><div class="take"><b class="sky">{{fsc:w2v2_probe:unseen:accuracy}}</b><span>from frozen pre-trained features alone: pre-training does most of the work</span></div></div>
+  </div>
+  <p style="margin-top:22px;font-size:22px">Hypotheses were fixed before training and are reported <em>whether they hold or not</em>.</p>
+  <p class="mut" style="margin-top:10px;font-size:20px">Code, subset lists, results and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>
   <div class="num">11</div>
 </section>
 

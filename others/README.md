@@ -97,6 +97,8 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `fsc:noise:random_forest:5` | 2.2% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
 | `fsc:w2v2_3ep:unseen:accuracy` | 7.9% | `results/M3_mahir/w2v2_3ep/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
+| `h4:fsc:verdict` | does not hold | `results/hypotheses.csv` |
+| `h4:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
 | `fsc:hubert_15ep_noise:unseen:accuracy` | TBD | not merged yet |
@@ -115,8 +117,6 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `h2:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `h3:fsc:verdict` | does not hold | `results/hypotheses.csv` |
 | `h3:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
-| `h4:fsc:verdict` | does not hold | `results/hypotheses.csv` |
-| `h4:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `h5:verdict` | holds | `results/hypotheses.csv` |
 | `h5:p` | 0.003 | `results/hypotheses.csv` |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
@@ -129,5 +129,7 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `voices:any:whisper_small` | 6/8 | `results/demo_voices/system_voices.csv` |
 | `voices:any:w2v2_15ep` | 1/8 | `results/demo_voices/system_voices.csv` |
 | `voices:any:random_forest` | 0/8 | `results/demo_voices/system_voices.csv` |
+| `fsc:wer:whisper_small` | 3.9% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
+| `l2arctic:wer:whisper_small` | 10.0% | `results/M1_tanvir/whisper_small/l2arctic/summary.json` |
 
 <!-- end of numbers checklist -->
