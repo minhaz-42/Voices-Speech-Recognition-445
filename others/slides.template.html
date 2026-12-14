@@ -333,26 +333,25 @@
 <section>
   <div class="deco a"></div><div class="deco b"></div><div class="who"><b>SHAFIL AHMED</b><div class="bar"><i></i><i></i><i></i><i class="on"></i><i class="vid"></i></div></div>
   <div class="kicker">PART 4 &middot; THE DEMO</div>
-  <h2>Speak a command, <em>see what the model hears</em></h2>
-  <div class="cols" style="grid-template-columns:1fr 1.05fr;align-items:start">
+  <h2>Earshot: say a command, <em>see what each model heard</em></h2>
+  <div class="cols" style="grid-template-columns:1.62fr 1fr;gap:26px;align-items:start">
+    <img class="fig" src="../images/earshot.png" style="width:100%">
     <div>
-      <ul>
-        <li>Record or upload a command</li>
-        <li>Waveform, spectrogram and MFCCs of the clip</li>
-        <li>Top-5 phrases with confidence, and the Whisper transcript</li>
-      </ul>
-      <div class="card clay" style="margin-top:24px;padding:14px 22px 8px">
-      <table>
-        <tr><th>a new voice, 3 commands</th><th>correct</th></tr>
-        <tr><td>MFCC + SVM</td><td class="lo">{{demo:svm}}</td></tr>
-        <tr><td>Linear probe</td><td class="lo">{{demo:w2v2_probe}}</td></tr>
-        <tr><td>Whisper, zero-shot</td><td class="hi">{{demo:whisper_small}}</td></tr>
-      </table>
+      <div class="card clay" style="padding:14px 20px 8px">
+        <h3>NEW VOICES &middot; CORRECT</h3>
+        <table style="font-size:19px">
+          <tr><th></th><th>Whisper</th><th>wav2vec</th><th>MFCC+RF</th></tr>
+          <tr><td>{{voices:english:n}} English</td><td class="hi">{{voices:english:whisper_small}}</td><td class="hi">{{voices:english:w2v2_15ep}}</td><td class="lo">{{voices:english:random_forest}}</td></tr>
+          <tr><td>{{voices:any:n}} other</td><td class="hi">{{voices:any:whisper_small}}</td><td class="lo">{{voices:any:w2v2_15ep}}</td><td class="lo">{{voices:any:random_forest}}</td></tr>
+        </table>
       </div>
+      <ul style="margin-top:18px">
+        <li style="font-size:20px">6 English accents, 8 other languages (text-to-speech voices)</li>
+        <li style="font-size:20px">&ldquo;Any language&rdquo;: Whisper translates, then matches</li>
+      </ul>
     </div>
-    <img class="fig" src="../images/example_lights_overview.png" style="height:480px;margin:-24px auto 0">
   </div>
-  <div class="src">source: results/demo_check/shafil_voice_fsc.csv (3 clips: an illustration, not a test)</div>
+  <div class="src">source: results/demo_voices/system_voices.csv (14 text-to-speech clips: a demonstration, not a test)</div>
   <div class="num">9</div>
 </section>
 
@@ -361,8 +360,8 @@
   <div class="video">
     <div class="play">&#9654;</div>
     <div class="kicker">DEMO VIDEO &middot; 1 MINUTE</div>
-    <h1 style="margin-top:16px">The system running</h1>
-    <p style="margin-top:18px;font-size:24px">others/demo_video.mp4</p>
+    <h1 style="margin-top:16px">Earshot, running</h1>
+    <p style="margin-top:18px;font-size:24px">7 voices, 5 languages &middot; others/demo_video.mp4</p>
   </div>
   <div class="num">10</div>
 </section>

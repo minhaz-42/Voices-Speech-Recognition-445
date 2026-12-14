@@ -226,7 +226,7 @@ Run every command from the repository root; scripts in `support/` run as modules
 | `python -m support.evaluate --dataset fsc --run random_forest` | Rebuild a run's metrics, reports and confusion matrices |
 | `python -m support.noise_test --run w2v2_15ep_noise --dataset fsc` | Accuracy with white noise at 20 / 10 / 5 dB |
 | `python main.py --audio clip.wav --model <saved model>` | Top-5 phrases for an audio file (also `--video`, `--mic`, `--asr whisper`, `--benchmark N`) |
-| `python app.py` | Live microphone demo (Gradio), task T36 |
+| `python app.py` | Earshot, the live demo website (microphone or file; `--no-whisper`, `--device cpu`, `--port`) |
 | `python -m support.contributions` | One page per member in `contributions/`: tasks, results, files and commits, from the repository (T50) |
 
 ---

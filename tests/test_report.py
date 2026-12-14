@@ -99,6 +99,21 @@ class TestReport(unittest.TestCase):
         self.assertNotIn("course:group", values)        # not filled in yet: the report shows TBD
         self.assertNotIn("member:m2:id", values)
 
+    def test_voice_check_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "demo_voices"
+            folder.mkdir()
+            pd.DataFrame({"file": ["a.wav", "a.wav", "b.wav", "b.wav", "c.wav", "c.wav"],
+                          "mode": ["english"] * 4 + ["any"] * 2,
+                          "recognizer": ["whisper_small", "random_forest"] * 3,
+                          "correct": [True, False, True, True, False, False]}).to_csv(folder / "voices.csv", index=False)
+            values = rp.voice_check_values(Path(tmp))
+            self.assertEqual(values["voices:english:whisper_small"][0], "2/2")
+            self.assertEqual(values["voices:english:random_forest"][0], "1/2")
+            self.assertEqual(values["voices:any:whisper_small"][0], "0/1")
+            self.assertEqual((values["voices:english:n"][0], values["voices:any:n"][0]), ("2", "1"))
+            self.assertEqual(rp.voice_check_values(Path(tmp) / "nothing"), {})
+
     def test_formatting(self):
         self.assertEqual(rp._points(-0.073), "−7.3")
         self.assertEqual(rp._points(0.115), "+11.5")

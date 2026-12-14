@@ -25,8 +25,10 @@ transformers==5.18.0
 datasets==5.0.1
 accelerate==1.15.0
 
-# Demo app
-gradio==6.29.1
+# Demo website (app.py)
+fastapi==0.142.2
+uvicorn==0.54.0
+httpx==0.28.1        # FastAPI's test client (tests/test_app.py)
 
 # Final presentation as a PowerPoint file (support/slides_pptx.py)
 python-pptx==1.0.2

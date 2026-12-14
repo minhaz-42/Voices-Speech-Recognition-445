@@ -50,6 +50,14 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:svm` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:w2v2_probe` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
+| `voices:english:n` | 6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:whisper_small` | 6/6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:w2v2_15ep` | 6/6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:random_forest` | 0/6 | `results/demo_voices/system_voices.csv` |
+| `voices:any:n` | 8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:whisper_small` | 6/8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:w2v2_15ep` | 1/8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:random_forest` | 0/8 | `results/demo_voices/system_voices.csv` |
 | `fsc:ms:w2v2_15ep_noise:mps` | 38.2 | `results/M1_tanvir/benchmark_fsc.csv` |
 | `fsc:ms:w2v2_15ep_noise:cpu` | 74.9 | `results/M1_tanvir/benchmark_fsc.csv` |
 | `fsc:size_mb:w2v2_15ep_noise` | 378 | `results/M1_tanvir/benchmark_fsc.csv` |

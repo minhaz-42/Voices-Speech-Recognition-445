@@ -92,13 +92,13 @@ def analysis_values(results: str | Path | None = None) -> dict[str, tuple[str, s
     ``{{fsc:svm:unseen:ci}}`` (``results/all_results.csv``) and ``{{h1:fsc:verdict}}``,
     ``{{h5:p}}`` (``results/hypotheses.csv``), formatted as in the report (``support/report.py``).
     """
-    from support.report import hypothesis_values, results_values
+    from support.report import hypothesis_values, results_values, voice_check_values
 
     cfg = load_config()
     if results is not None:
         cfg["paths"]["results"] = str(Path(results).resolve())
     root = resolve_path(cfg, "results")
-    values: dict[str, tuple[str, str]] = {}
+    values: dict[str, tuple[str, str]] = voice_check_values(root)
     if (root / "all_results.csv").exists():
         values.update(results_values(pd.read_csv(root / "all_results.csv"), _relative(root / "all_results.csv")))
     if (root / "hypotheses.csv").exists():

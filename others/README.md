@@ -6,7 +6,7 @@ Final deliverables that are not code. The course manual asks for these five file
 |---|---|
 | `final_report.pdf` | The 8-page final report (T25): `python -m support.report` |
 | `final_presentation.pptx` | The final presentation (T27, T28): `python -m support.slides_pptx` |
-| `demo_video.mp4` | The one-minute demo video (T27); committed here because the course asks for it (1.3 MB, the one exception to the 1 MB rule) |
+| `demo_video.mp4` | The one-minute demo video of Earshot (T27); committed here because the course asks for it (1.2 MB) |
 | `update_report.pdf` | The two-page project update report (12th class) |
 | `update_presentation.pptx` | The project update presentation (12th class) |
 
@@ -26,9 +26,9 @@ python -m support.presentation                                    # poster_resul
                                                                   # slides.html -> slides.pdf, and the checklist below
 ```
 
-Edit the templates, never `poster_results.html` or `slides.html`. A run that is not merged yet shows `TBD`; rerun both commands after every merge (T28). The 1-minute demo video (`tenvoices_demo.mp4`, on the GitHub Release, not in git) is recorded from the running app by the scripts in `demo_video/`; `demo_video_script.md` explains how to re-record it, or how to film a narrated version.
+Edit the templates, never `poster_results.html` or `slides.html`. A run that is not merged yet shows `TBD`; rerun both commands after every merge (T28). The 1-minute demo video `demo_video.mp4` (58.5 s, with sound) is recorded from the running demo website, Earshot, by the scripts in `demo_video/`; `demo_video_script.md` explains how it is made.
 
-Large media (the video, high-resolution exports) are attached to the GitHub Release instead of being committed.
+Larger media (high-resolution exports) are attached to the GitHub Release instead of being committed.
 
 <!-- numbers checklist: written by python -m support.presentation -->
 
@@ -46,7 +46,7 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
 | `fsc:knn:unseen:accuracy` | 7.5% | `results/M3_mahir/knn/fsc/summary.json` |
 | `fsc:random_forest:unseen:accuracy` | 20.9% | `results/M1_tanvir/random_forest/fsc/summary.json` |
-| `fsc:w2v2_3ep:unseen:accuracy` | TBD | not merged yet |
+| `fsc:w2v2_3ep:unseen:accuracy` | 7.9% | `results/M3_mahir/w2v2_3ep/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
 | `fsc:hubert_15ep_noise:unseen:accuracy` | TBD | not merged yet |
@@ -95,7 +95,7 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | `fsc:noise:w2v2_15ep:5` | 30.7% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
 | `fsc:noise:random_forest:clean` | 20.9% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
 | `fsc:noise:random_forest:5` | 2.2% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
-| `fsc:w2v2_3ep:unseen:accuracy` | TBD | not merged yet |
+| `fsc:w2v2_3ep:unseen:accuracy` | 7.9% | `results/M3_mahir/w2v2_3ep/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
@@ -115,14 +115,19 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | `h2:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `h3:fsc:verdict` | does not hold | `results/hypotheses.csv` |
 | `h3:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
-| `h4:fsc:verdict` | not yet computable | `results/hypotheses.csv` |
+| `h4:fsc:verdict` | does not hold | `results/hypotheses.csv` |
 | `h4:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `h5:verdict` | holds | `results/hypotheses.csv` |
 | `h5:p` | 0.003 | `results/hypotheses.csv` |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
 | `fsc:w2v2_probe:unseen:accuracy` | 60.5% | `results/M4_shafil/w2v2_probe/fsc/summary.json` |
-| `demo:svm` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
-| `demo:w2v2_probe` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
-| `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
+| `voices:english:n` | 6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:whisper_small` | 6/6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:w2v2_15ep` | 6/6 | `results/demo_voices/system_voices.csv` |
+| `voices:english:random_forest` | 0/6 | `results/demo_voices/system_voices.csv` |
+| `voices:any:n` | 8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:whisper_small` | 6/8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:w2v2_15ep` | 1/8 | `results/demo_voices/system_voices.csv` |
+| `voices:any:random_forest` | 0/8 | `results/demo_voices/system_voices.csv` |
 
 <!-- end of numbers checklist -->

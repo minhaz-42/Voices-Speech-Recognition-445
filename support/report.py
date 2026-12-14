@@ -11,7 +11,7 @@ numbers and tables; this module fills them from the result files and renders the
 - from ``results/hypotheses.csv``: ``{{h1:fsc:verdict}}``, ``{{h1:fsc:p}}``, ``{{h1:fsc:effect}}``
   (points), ``{{h1:fsc:best}}`` (the best MFCC model), ``{{h5:verdict}}``, ``{{h5:p}}``;
 - Whisper: ``{{l2arctic:wer_l1:hindi}}``, ``{{fsc:wer_median}}``; speed: ``{{fsc:ms:w2v2_15ep_noise:mps}}``,
-  ``{{fsc:size_mb:w2v2_15ep_noise}}``; errors: ``{{errors:fsc:knn:same_category}}``, ``{{errors:fsc:knn:n}}``;
+  ``{{fsc:size_mb:w2v2_15ep_noise}}``; demo clips: ``{{voices:english:whisper_small}}``; errors: ``{{errors:fsc:knn:same_category}}``, ``{{errors:fsc:knn:n}}``;
 - whole tables: ``{{table:results:fsc}}``, ``{{table:hypotheses}}``, ``{{table:noise:fsc}}``,
   ``{{table:wer_l1}}``, ``{{table:pairs:fsc:w2v2_15ep_noise}}``.
 
@@ -89,6 +89,23 @@ def course_values(cfg: dict[str, Any], source: str = "configs/config.yaml") -> V
     return values
 
 
+def voice_check_values(root: Path) -> Values:
+    """The demo's clip checks (``results/demo_voices/*.csv``): correct / total per mode and recogniser.
+
+    Keys ``voices:english:whisper_small`` or ``voices:any:w2v2_15ep`` give ``6/8``;
+    ``voices:english:n`` and ``voices:any:n`` the number of clips of that mode.
+    """
+    values: Values = {}
+    for path in sorted((Path(root) / "demo_voices").glob("*.csv")) if (Path(root) / "demo_voices").exists() else []:
+        table = pd.read_csv(path)
+        correct = table["correct"].astype(str).str.lower().eq("true")
+        for (mode, recognizer), rows in table.assign(_ok=correct).groupby(["mode", "recognizer"]):
+            values[f"voices:{mode}:{recognizer}"] = (f"{int(rows['_ok'].sum())}/{len(rows)}", _relative(path))
+        for mode, rows in table.groupby("mode"):
+            values[f"voices:{mode}:n"] = (str(rows["file"].nunique()), _relative(path))
+    return values
+
+
 def results_values(table: pd.DataFrame, source: str) -> Values:
     """Intervals, drops and fold spread of every run, from ``all_results.csv``."""
     values: Values = {}
@@ -134,6 +151,7 @@ def collect_values(cfg: dict[str, Any] | None = None) -> Values:
     root = resolve_path(cfg, "results")
     values = presentation_values(root)
     values.update(course_values(cfg))
+    values.update(voice_check_values(root))
 
     if (root / "all_results.csv").exists():
         values.update(results_values(pd.read_csv(root / "all_results.csv"), _relative(root / "all_results.csv")))

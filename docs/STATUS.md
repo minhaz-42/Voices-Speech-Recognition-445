@@ -123,6 +123,15 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 
 ## 📝 Handoff Log (newest first)
 
+### 2026-12-14 · Tanvir Ahmed (M1) · course manual: report, presentation and demo brought in line (T25, T27, T36, T23)
+
+- **Course manual applied.** `others/` now holds what the course asks for: `final_report.pdf` (IEEE two-column, header with course, section, group, names and IDs above the first page's top margin; in progress until the last runs finish), `final_presentation.pptx` (9-minute talk: four 2-minute parts, one per member, and a marked 1-minute video; footer with group number and all names on every slide; light theme) and `demo_video.mp4`. Still missing there: the update report (PDF) and update presentation (PPTX) of the 12th class.
+- **Course details** (code, section, group, student IDs) are in `configs/config.yaml` (`course`, `team[].student_id`); the report header and the slide footer read them.
+- **Demo rebuilt as the Earshot website** (T36, T23 redesigned on top of Shafil's demo): `python app.py` serves a local site (FastAPI, pages in `support/web/`) that shows the detected command, Whisper's transcript and each recogniser's answer side by side, the signal panels and the results read from `results/`; an "any language" mode translates with Whisper before matching (demo only). `requirements.txt`: `gradio` replaced by `fastapi`, `uvicorn`, `httpx`.
+- **Demo video re-recorded** (T27): 58.5 s, with sound, seven text-to-speech voices in five languages. Check of 14 such clips in `results/demo_voices/system_voices.csv`: six English accents: Whisper 6/6, fine-tuned wav2vec 2.0 6/6, Random Forest 0/6; eight other languages with translation: Whisper 6/8, wav2vec 2.0 1/8, Random Forest 0/8. Synthetic voices: a demonstration, not an evaluation. Shafil's own-voice check (`results/demo_check/`) is unchanged.
+- **New code for the deliverables:** `support/report.py` (fills `others/report.template.html` from `results/`, numbers listed in `others/report_numbers.md`), `support/report_figures.py` (`images/report/`), `support/slides_pptx.py`; tests for each.
+- **Runs finished since the last entry:** wav2vec 2.0 3 epochs on FSC (T17): random split 0.020, unseen speakers 0.079, so **H4 does not hold on FSC** (gain +13.1 points from 3 to 8 epochs, +67.5 from 8 to 15); untrained baseline on L2: 0.030 / 0.030; Random Forest noise test on L2.
+
 ### 2026-12-14 · Tanvir Ahmed (M1) · M3 tasks T10, T33, T37, T13, T20, T34, T40 (for Mahir, who is unavailable) · first TenVoices-L2 runs (T47)
 
 - **Done (M3 tasks, by Tanvir on `main`):**
