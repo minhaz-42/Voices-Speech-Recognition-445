@@ -39,6 +39,16 @@ l2arctic,xgboost,MFCC + XGBoost,NJS,50,3,0.06
 l2arctic,xgboost,MFCC + XGBoost,PNV,50,9,0.18
 l2arctic,xgboost,MFCC + XGBoost,TNI,50,3,0.06
 l2arctic,xgboost,MFCC + XGBoost,YKWK,50,4,0.08
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",ASI,50,0,0.0
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",BWC,50,1,0.02
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",EBVS,50,1,0.02
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",HJK,50,2,0.04
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",HQTV,50,3,0.06
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",LXC,50,1,0.02
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",NJS,50,1,0.02
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",PNV,50,1,0.02
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",TNI,50,2,0.04
+l2arctic,w2v2_untrained,"wav2vec 2.0, untrained head",YKWK,50,3,0.06
 l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,ASI,50,33,0.66
 l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,BWC,50,30,0.6
 l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,EBVS,50,30,0.6
