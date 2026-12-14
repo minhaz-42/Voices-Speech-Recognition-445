@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0008,Gad your letter came just in time,arctic_a0079,It was a large canoe,7.0,10.0,0.7,0.0,True,7.0,,,,
+confused_pair,2.0,arctic_a0110,Much replied Jeanne as tersely,arctic_a0079,It was a large canoe,7.0,10.0,0.7,0.0,True,5.0,,,,
+confused_pair,3.0,arctic_a0015,It's the aurora borealis,arctic_a0079,It was a large canoe,6.0,10.0,0.6,0.0,True,5.0,,,,
+confused_pair,4.0,arctic_a0048,He looked at the handkerchief more closely,arctic_a0079,It was a large canoe,6.0,10.0,0.6,0.0,True,7.0,,,,
+confused_pair,5.0,arctic_a0082,His face was streaming with blood,arctic_a0079,It was a large canoe,6.0,10.0,0.6,0.0,True,5.0,,,,
+confused_pair,6.0,arctic_a0102,He will follow us soon,arctic_a0079,It was a large canoe,6.0,10.0,0.6,3.0,True,5.0,,,,
+confused_pair,7.0,arctic_a0118,Pierre obeys me when we are together,arctic_a0079,It was a large canoe,6.0,10.0,0.6,0.0,True,7.0,,,,
+confused_pair,8.0,arctic_a0059,His immaculate appearance was gone,arctic_a0079,It was a large canoe,5.0,10.0,0.5,0.0,True,5.0,,,,
+confused_pair,9.0,arctic_a0062,The men stared into each other's face,arctic_a0079,It was a large canoe,5.0,10.0,0.5,0.0,True,7.0,,,,
+confused_pair,10.0,arctic_a0083,A shadow was creeping over Pierre's eyes,arctic_a0079,It was a large canoe,5.0,10.0,0.5,0.0,True,6.0,,,,
+category,,,,,,,,,,,,sentence,500.0,22.0,0.044
+speaker,,,,,,,,,,,,ASI,50.0,1.0,0.02
+speaker,,,,,,,,,,,,BWC,50.0,4.0,0.08
+speaker,,,,,,,,,,,,EBVS,50.0,2.0,0.04
+speaker,,,,,,,,,,,,HJK,50.0,2.0,0.04
+speaker,,,,,,,,,,,,HQTV,50.0,2.0,0.04
+speaker,,,,,,,,,,,,LXC,50.0,2.0,0.04
+speaker,,,,,,,,,,,,NJS,50.0,1.0,0.02
+speaker,,,,,,,,,,,,PNV,50.0,3.0,0.06
+speaker,,,,,,,,,,,,TNI,50.0,3.0,0.06
+speaker,,,,,,,,,,,,YKWK,50.0,2.0,0.04
+l1,,,,,,,,,,,,Hindi,100.0,4.0,0.04
+l1,,,,,,,,,,,,Korean,100.0,4.0,0.04
+l1,,,,,,,,,,,,Mandarin,100.0,6.0,0.06
+l1,,,,,,,,,,,,Spanish,100.0,3.0,0.03
+l1,,,,,,,,,,,,Vietnamese,100.0,5.0,0.05

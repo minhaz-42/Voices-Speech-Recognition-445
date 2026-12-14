@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0062,The men stared into each other's face,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,10.0,10.0,1.0,0.0,True,8.0,,,,
+confused_pair,2.0,arctic_a0129,Her face was against his breast,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,10.0,10.0,1.0,0.0,True,8.0,,,,
+confused_pair,3.0,arctic_a0079,It was a large canoe,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,9.0,10.0,0.9,0.0,True,8.0,,,,
+confused_pair,4.0,arctic_a0090,The singing voice approached rapidly,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,9.0,10.0,0.9,0.0,True,8.0,,,,
+confused_pair,5.0,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,arctic_a0021,It fairly clubbed me into recognizing it,8.0,10.0,0.8,0.0,True,10.0,,,,
+confused_pair,6.0,arctic_a0102,He will follow us soon,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,8.0,10.0,0.8,0.0,True,8.0,,,,
+confused_pair,7.0,arctic_a0130,She was his now forever,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,8.0,10.0,0.8,0.0,True,8.0,,,,
+confused_pair,8.0,arctic_a0011,If I ever needed a fighter in my life I need one now,arctic_a0021,It fairly clubbed me into recognizing it,7.0,10.0,0.7,0.0,True,13.0,,,,
+confused_pair,9.0,arctic_a0021,It fairly clubbed me into recognizing it,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,7.0,10.0,0.7,1.0,True,8.0,,,,
+confused_pair,10.0,arctic_a0059,His immaculate appearance was gone,arctic_a0056,Pearce's little eyes were fixed on him shrewdly,7.0,10.0,0.7,0.0,True,8.0,,,,
+category,,,,,,,,,,,,sentence,500.0,15.0,0.03
+speaker,,,,,,,,,,,,ASI,50.0,0.0,0.0
+speaker,,,,,,,,,,,,BWC,50.0,1.0,0.02
+speaker,,,,,,,,,,,,EBVS,50.0,1.0,0.02
+speaker,,,,,,,,,,,,HJK,50.0,2.0,0.04
+speaker,,,,,,,,,,,,HQTV,50.0,3.0,0.06
+speaker,,,,,,,,,,,,LXC,50.0,1.0,0.02
+speaker,,,,,,,,,,,,NJS,50.0,1.0,0.02
+speaker,,,,,,,,,,,,PNV,50.0,1.0,0.02
+speaker,,,,,,,,,,,,TNI,50.0,2.0,0.04
+speaker,,,,,,,,,,,,YKWK,50.0,3.0,0.06
+l1,,,,,,,,,,,,Hindi,100.0,2.0,0.02
+l1,,,,,,,,,,,,Korean,100.0,5.0,0.05
+l1,,,,,,,,,,,,Mandarin,100.0,2.0,0.02
+l1,,,,,,,,,,,,Spanish,100.0,2.0,0.02
+l1,,,,,,,,,,,,Vietnamese,100.0,4.0,0.04

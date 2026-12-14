@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0079,It was a large canoe,arctic_a0102,He will follow us soon,10.0,10.0,1.0,0.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0130,She was his now forever,arctic_a0102,He will follow us soon,10.0,10.0,1.0,0.0,True,5.0,,,,
+confused_pair,3.0,arctic_a0015,It's the aurora borealis,arctic_a0102,He will follow us soon,9.0,10.0,0.9,0.0,True,5.0,,,,
+confused_pair,4.0,arctic_a0150,Goodbye Pierre he shouted,arctic_a0102,He will follow us soon,9.0,10.0,0.9,0.0,True,5.0,,,,
+confused_pair,5.0,arctic_a0083,A shadow was creeping over Pierre's eyes,arctic_a0110,Much replied Jeanne as tersely,6.0,10.0,0.6,0.0,True,7.0,,,,
+confused_pair,6.0,arctic_a0093,For a full minute he crouched and listened,arctic_a0086,Death had come with terrible suddenness,6.0,10.0,0.6,0.0,True,8.0,,,,
+confused_pair,7.0,arctic_a0028,Robbery bribery fraud,arctic_a0102,He will follow us soon,5.0,10.0,0.5,0.0,True,5.0,,,,
+confused_pair,8.0,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,arctic_a0058,I came for information more out of curiosity than anything else,5.0,10.0,0.5,0.0,True,11.0,,,,
+confused_pair,9.0,arctic_a0057,I have no idea replied Philip,arctic_a0101,You you would not keep the truth from me,5.0,10.0,0.5,0.0,True,9.0,,,,
+confused_pair,10.0,arctic_a0062,The men stared into each other's face,arctic_a0101,You you would not keep the truth from me,5.0,10.0,0.5,0.0,True,9.0,,,,
+category,,,,,,,,,,,,sentence,500.0,154.0,0.308
+speaker,,,,,,,,,,,,ASI,50.0,10.0,0.2
+speaker,,,,,,,,,,,,BWC,50.0,23.0,0.46
+speaker,,,,,,,,,,,,EBVS,50.0,11.0,0.22
+speaker,,,,,,,,,,,,HJK,50.0,15.0,0.3
+speaker,,,,,,,,,,,,HQTV,50.0,8.0,0.16
+speaker,,,,,,,,,,,,LXC,50.0,27.0,0.54
+speaker,,,,,,,,,,,,NJS,50.0,11.0,0.22
+speaker,,,,,,,,,,,,PNV,50.0,11.0,0.22
+speaker,,,,,,,,,,,,TNI,50.0,20.0,0.4
+speaker,,,,,,,,,,,,YKWK,50.0,18.0,0.36
+l1,,,,,,,,,,,,Hindi,100.0,30.0,0.3
+l1,,,,,,,,,,,,Korean,100.0,33.0,0.33
+l1,,,,,,,,,,,,Mandarin,100.0,50.0,0.5
+l1,,,,,,,,,,,,Spanish,100.0,22.0,0.22
+l1,,,,,,,,,,,,Vietnamese,100.0,19.0,0.19

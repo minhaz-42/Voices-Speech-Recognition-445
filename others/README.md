@@ -87,7 +87,7 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `fsc:w2v2_15ep_noise:unseen:accuracy` | 88.5% | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
 | `fsc:whisper_small:unseen:accuracy` | 98.7% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
 | `l2arctic:random_forest:unseen:accuracy` | 17.0% | `results/M1_tanvir/random_forest/l2arctic/summary.json` |
-| `l2arctic:w2v2_15ep_noise:unseen:accuracy` | TBD | not merged yet |
+| `l2arctic:w2v2_15ep_noise:unseen:accuracy` | 30.8% | `results/M1_tanvir/w2v2_15ep_noise/l2arctic/summary.json` |
 | `l2arctic:whisper_small:unseen:accuracy` | 99.6% | `results/M1_tanvir/whisper_small/l2arctic/summary.json` |
 | `fsc:noise:w2v2_15ep_noise:clean` | 88.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
 | `fsc:noise:w2v2_15ep_noise:5` | 74.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
@@ -112,9 +112,9 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `fsc:whisper_small:random:accuracy` | 99.0% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
 | `fsc:whisper_small:drop` | +0.3 | `results/all_results.csv` |
 | `h1:fsc:verdict` | holds | `results/hypotheses.csv` |
-| `h1:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
+| `h1:l2arctic:verdict` | does not hold | `results/hypotheses.csv` |
 | `h2:fsc:verdict` | does not hold | `results/hypotheses.csv` |
-| `h2:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
+| `h2:l2arctic:verdict` | does not hold | `results/hypotheses.csv` |
 | `h3:fsc:verdict` | does not hold | `results/hypotheses.csv` |
 | `h3:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
 | `h5:verdict` | holds | `results/hypotheses.csv` |
