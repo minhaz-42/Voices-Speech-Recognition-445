@@ -1,0 +1,61 @@
+dataset,run,model,speaker_id,n,correct,accuracy
+l2arctic,knn,MFCC + k-NN,ASI,50,6,0.12
+l2arctic,knn,MFCC + k-NN,BWC,50,3,0.06
+l2arctic,knn,MFCC + k-NN,EBVS,50,4,0.08
+l2arctic,knn,MFCC + k-NN,HJK,50,2,0.04
+l2arctic,knn,MFCC + k-NN,HQTV,50,5,0.1
+l2arctic,knn,MFCC + k-NN,LXC,50,7,0.14
+l2arctic,knn,MFCC + k-NN,NJS,50,6,0.12
+l2arctic,knn,MFCC + k-NN,PNV,50,4,0.08
+l2arctic,knn,MFCC + k-NN,TNI,50,2,0.04
+l2arctic,knn,MFCC + k-NN,YKWK,50,2,0.04
+l2arctic,svm,MFCC + SVM,ASI,50,12,0.24
+l2arctic,svm,MFCC + SVM,BWC,50,3,0.06
+l2arctic,svm,MFCC + SVM,EBVS,50,9,0.18
+l2arctic,svm,MFCC + SVM,HJK,50,5,0.1
+l2arctic,svm,MFCC + SVM,HQTV,50,10,0.2
+l2arctic,svm,MFCC + SVM,LXC,50,6,0.12
+l2arctic,svm,MFCC + SVM,NJS,50,7,0.14
+l2arctic,svm,MFCC + SVM,PNV,50,13,0.26
+l2arctic,svm,MFCC + SVM,TNI,50,5,0.1
+l2arctic,svm,MFCC + SVM,YKWK,50,7,0.14
+l2arctic,random_forest,MFCC + Random Forest,ASI,50,10,0.2
+l2arctic,random_forest,MFCC + Random Forest,BWC,50,5,0.1
+l2arctic,random_forest,MFCC + Random Forest,EBVS,50,10,0.2
+l2arctic,random_forest,MFCC + Random Forest,HJK,50,8,0.16
+l2arctic,random_forest,MFCC + Random Forest,HQTV,50,10,0.2
+l2arctic,random_forest,MFCC + Random Forest,LXC,50,9,0.18
+l2arctic,random_forest,MFCC + Random Forest,NJS,50,11,0.22
+l2arctic,random_forest,MFCC + Random Forest,PNV,50,7,0.14
+l2arctic,random_forest,MFCC + Random Forest,TNI,50,6,0.12
+l2arctic,random_forest,MFCC + Random Forest,YKWK,50,9,0.18
+l2arctic,xgboost,MFCC + XGBoost,ASI,50,9,0.18
+l2arctic,xgboost,MFCC + XGBoost,BWC,50,3,0.06
+l2arctic,xgboost,MFCC + XGBoost,EBVS,50,6,0.12
+l2arctic,xgboost,MFCC + XGBoost,HJK,50,6,0.12
+l2arctic,xgboost,MFCC + XGBoost,HQTV,50,7,0.14
+l2arctic,xgboost,MFCC + XGBoost,LXC,50,5,0.1
+l2arctic,xgboost,MFCC + XGBoost,NJS,50,3,0.06
+l2arctic,xgboost,MFCC + XGBoost,PNV,50,9,0.18
+l2arctic,xgboost,MFCC + XGBoost,TNI,50,3,0.06
+l2arctic,xgboost,MFCC + XGBoost,YKWK,50,4,0.08
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,ASI,50,33,0.66
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,BWC,50,30,0.6
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,EBVS,50,30,0.6
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,HJK,50,28,0.56
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,HQTV,50,30,0.6
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,LXC,50,32,0.64
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,NJS,50,30,0.6
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,PNV,50,33,0.66
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,TNI,50,29,0.58
+l2arctic,w2v2_probe,wav2vec 2.0 frozen + linear probe,YKWK,50,35,0.7
+l2arctic,whisper_small,"Whisper small, zero-shot",ASI,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",BWC,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",EBVS,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",HJK,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",HQTV,50,49,0.98
+l2arctic,whisper_small,"Whisper small, zero-shot",LXC,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",NJS,50,49,0.98
+l2arctic,whisper_small,"Whisper small, zero-shot",PNV,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",TNI,50,50,1.0
+l2arctic,whisper_small,"Whisper small, zero-shot",YKWK,50,50,1.0

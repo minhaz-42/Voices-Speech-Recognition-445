@@ -1,0 +1,111 @@
+dataset,run,model,speaker_id,n,correct,accuracy
+fsc,knn,MFCC + k-NN,2ojo7YRL7Gck83Z3,100,8,0.08
+fsc,knn,MFCC + k-NN,7B4XmNppyrCK977p,100,1,0.01
+fsc,knn,MFCC + k-NN,7NqqnAOPVVSKnxyv,100,9,0.09
+fsc,knn,MFCC + k-NN,9EWlVBQo9rtqRYdy,100,6,0.06
+fsc,knn,MFCC + k-NN,M4ybygBlWqImBn9oZ,100,11,0.11
+fsc,knn,MFCC + k-NN,NgXwdx5KkZI5GRWa,100,10,0.1
+fsc,knn,MFCC + k-NN,R3mexpM2YAtdPbL7,100,10,0.1
+fsc,knn,MFCC + k-NN,W4XOzzNEbrtZz4dW,100,7,0.07
+fsc,knn,MFCC + k-NN,k5bqyxx2lzIbrlg9,100,10,0.1
+fsc,knn,MFCC + k-NN,zZezMeg5XvcbRdg3,100,3,0.03
+fsc,svm,MFCC + SVM,2ojo7YRL7Gck83Z3,100,18,0.18
+fsc,svm,MFCC + SVM,7B4XmNppyrCK977p,100,23,0.23
+fsc,svm,MFCC + SVM,7NqqnAOPVVSKnxyv,100,28,0.28
+fsc,svm,MFCC + SVM,9EWlVBQo9rtqRYdy,100,26,0.26
+fsc,svm,MFCC + SVM,M4ybygBlWqImBn9oZ,100,16,0.16
+fsc,svm,MFCC + SVM,NgXwdx5KkZI5GRWa,100,31,0.31
+fsc,svm,MFCC + SVM,R3mexpM2YAtdPbL7,100,16,0.16
+fsc,svm,MFCC + SVM,W4XOzzNEbrtZz4dW,100,30,0.3
+fsc,svm,MFCC + SVM,k5bqyxx2lzIbrlg9,100,24,0.24
+fsc,svm,MFCC + SVM,zZezMeg5XvcbRdg3,100,11,0.11
+fsc,random_forest,MFCC + Random Forest,2ojo7YRL7Gck83Z3,100,22,0.22
+fsc,random_forest,MFCC + Random Forest,7B4XmNppyrCK977p,100,17,0.17
+fsc,random_forest,MFCC + Random Forest,7NqqnAOPVVSKnxyv,100,23,0.23
+fsc,random_forest,MFCC + Random Forest,9EWlVBQo9rtqRYdy,100,24,0.24
+fsc,random_forest,MFCC + Random Forest,M4ybygBlWqImBn9oZ,100,17,0.17
+fsc,random_forest,MFCC + Random Forest,NgXwdx5KkZI5GRWa,100,30,0.3
+fsc,random_forest,MFCC + Random Forest,R3mexpM2YAtdPbL7,100,24,0.24
+fsc,random_forest,MFCC + Random Forest,W4XOzzNEbrtZz4dW,100,22,0.22
+fsc,random_forest,MFCC + Random Forest,k5bqyxx2lzIbrlg9,100,23,0.23
+fsc,random_forest,MFCC + Random Forest,zZezMeg5XvcbRdg3,100,7,0.07
+fsc,xgboost,MFCC + XGBoost,2ojo7YRL7Gck83Z3,100,15,0.15
+fsc,xgboost,MFCC + XGBoost,7B4XmNppyrCK977p,100,10,0.1
+fsc,xgboost,MFCC + XGBoost,7NqqnAOPVVSKnxyv,100,13,0.13
+fsc,xgboost,MFCC + XGBoost,9EWlVBQo9rtqRYdy,100,24,0.24
+fsc,xgboost,MFCC + XGBoost,M4ybygBlWqImBn9oZ,100,12,0.12
+fsc,xgboost,MFCC + XGBoost,NgXwdx5KkZI5GRWa,100,27,0.27
+fsc,xgboost,MFCC + XGBoost,R3mexpM2YAtdPbL7,100,17,0.17
+fsc,xgboost,MFCC + XGBoost,W4XOzzNEbrtZz4dW,100,19,0.19
+fsc,xgboost,MFCC + XGBoost,k5bqyxx2lzIbrlg9,100,20,0.2
+fsc,xgboost,MFCC + XGBoost,zZezMeg5XvcbRdg3,100,12,0.12
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",2ojo7YRL7Gck83Z3,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",7B4XmNppyrCK977p,100,2,0.02
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",7NqqnAOPVVSKnxyv,100,2,0.02
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",9EWlVBQo9rtqRYdy,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",M4ybygBlWqImBn9oZ,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",NgXwdx5KkZI5GRWa,100,2,0.02
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",R3mexpM2YAtdPbL7,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",W4XOzzNEbrtZz4dW,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",k5bqyxx2lzIbrlg9,100,3,0.03
+fsc,w2v2_untrained,"wav2vec 2.0, untrained head",zZezMeg5XvcbRdg3,100,4,0.04
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,2ojo7YRL7Gck83Z3,100,34,0.34
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,7B4XmNppyrCK977p,100,78,0.78
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,7NqqnAOPVVSKnxyv,100,70,0.7
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,9EWlVBQo9rtqRYdy,100,79,0.79
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,M4ybygBlWqImBn9oZ,100,65,0.65
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,NgXwdx5KkZI5GRWa,100,75,0.75
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,R3mexpM2YAtdPbL7,100,54,0.54
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,W4XOzzNEbrtZz4dW,100,46,0.46
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,k5bqyxx2lzIbrlg9,100,67,0.67
+fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,zZezMeg5XvcbRdg3,100,37,0.37
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",2ojo7YRL7Gck83Z3,100,25,0.25
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",7B4XmNppyrCK977p,100,26,0.26
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",7NqqnAOPVVSKnxyv,100,4,0.04
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",9EWlVBQo9rtqRYdy,100,40,0.4
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",M4ybygBlWqImBn9oZ,100,40,0.4
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",NgXwdx5KkZI5GRWa,100,20,0.2
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",R3mexpM2YAtdPbL7,100,4,0.04
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",W4XOzzNEbrtZz4dW,100,5,0.05
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",k5bqyxx2lzIbrlg9,100,40,0.4
+fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",zZezMeg5XvcbRdg3,100,6,0.06
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",2ojo7YRL7Gck83Z3,100,96,0.96
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",7B4XmNppyrCK977p,100,95,0.95
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",7NqqnAOPVVSKnxyv,100,89,0.89
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",9EWlVBQo9rtqRYdy,100,94,0.94
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",M4ybygBlWqImBn9oZ,100,92,0.92
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",NgXwdx5KkZI5GRWa,100,93,0.93
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",R3mexpM2YAtdPbL7,100,89,0.89
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",W4XOzzNEbrtZz4dW,100,70,0.7
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",k5bqyxx2lzIbrlg9,100,96,0.96
+fsc,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",zZezMeg5XvcbRdg3,100,71,0.71
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",2ojo7YRL7Gck83Z3,100,93,0.93
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",7B4XmNppyrCK977p,100,98,0.98
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",7NqqnAOPVVSKnxyv,100,98,0.98
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",9EWlVBQo9rtqRYdy,100,86,0.86
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",M4ybygBlWqImBn9oZ,100,86,0.86
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",NgXwdx5KkZI5GRWa,100,100,1.0
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",R3mexpM2YAtdPbL7,100,100,1.0
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",W4XOzzNEbrtZz4dW,100,95,0.95
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",k5bqyxx2lzIbrlg9,100,95,0.95
+fsc,w2v2_15ep,"wav2vec 2.0, 15 epochs",zZezMeg5XvcbRdg3,100,77,0.77
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",2ojo7YRL7Gck83Z3,100,17,0.17
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",7B4XmNppyrCK977p,100,63,0.63
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",7NqqnAOPVVSKnxyv,100,65,0.65
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",9EWlVBQo9rtqRYdy,100,18,0.18
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",M4ybygBlWqImBn9oZ,100,18,0.18
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",NgXwdx5KkZI5GRWa,100,61,0.61
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",R3mexpM2YAtdPbL7,100,66,0.66
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",W4XOzzNEbrtZz4dW,100,4,0.04
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",k5bqyxx2lzIbrlg9,100,17,0.17
+fsc,wavlm_15ep_noise,"WavLM Base+, 15 epochs + noise",zZezMeg5XvcbRdg3,100,7,0.07
+fsc,whisper_small,"Whisper small, zero-shot",2ojo7YRL7Gck83Z3,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",7B4XmNppyrCK977p,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",7NqqnAOPVVSKnxyv,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",9EWlVBQo9rtqRYdy,100,100,1.0
+fsc,whisper_small,"Whisper small, zero-shot",M4ybygBlWqImBn9oZ,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",NgXwdx5KkZI5GRWa,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",R3mexpM2YAtdPbL7,100,97,0.97
+fsc,whisper_small,"Whisper small, zero-shot",W4XOzzNEbrtZz4dW,100,99,0.99
+fsc,whisper_small,"Whisper small, zero-shot",k5bqyxx2lzIbrlg9,100,96,0.96
+fsc,whisper_small,"Whisper small, zero-shot",zZezMeg5XvcbRdg3,100,100,1.0
