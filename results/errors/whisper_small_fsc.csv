@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC03,decrease the temperature in the bedroom,FSC11,increase the temperature in the bedroom,3.0,20.0,0.15,0.0,False,1.0,,,,
+confused_pair,2.0,FSC19,put on the music,FSC18,play the music,2.0,20.0,0.1,0.0,True,2.0,,,,
+confused_pair,3.0,FSC01,bring my shoes,FSC26,switch off the washroom lights,1.0,20.0,0.05,0.0,False,5.0,,,,
+confused_pair,4.0,FSC13,kitchen lights on,FSC15,lamp on,1.0,20.0,0.05,0.0,True,2.0,,,,
+confused_pair,5.0,FSC14,lamp off,FSC15,lamp on,1.0,20.0,0.05,0.0,False,1.0,,,,
+confused_pair,6.0,FSC19,put on the music,FSC22,start the music,1.0,20.0,0.05,0.0,True,2.0,,,,
+confused_pair,7.0,FSC25,switch off the lights,FSC20,quieter,1.0,20.0,0.05,0.0,False,4.0,,,,
+confused_pair,8.0,FSC49,volume mute,FSC18,play the music,1.0,20.0,0.05,0.0,False,3.0,,,,
+confused_pair,9.0,FSC49,volume mute,FSC32,thats too quiet,1.0,20.0,0.05,0.0,False,3.0,,,,
+confused_pair,10.0,FSC50,volume up,FSC39,turn the heat up,1.0,20.0,0.05,0.0,True,3.0,,,,
+category,,,,,,,,,,,,activate,260.0,256.0,0.9846153846153847
+category,,,,,,,,,,,,bring,20.0,19.0,0.95
+category,,,,,,,,,,,,change language,20.0,20.0,1.0
+category,,,,,,,,,,,,deactivate,180.0,178.0,0.9888888888888889
+category,,,,,,,,,,,,decrease,180.0,175.0,0.9722222222222222
+category,,,,,,,,,,,,increase,340.0,339.0,0.9970588235294118
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,99.0,0.99
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,99.0,0.99
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,99.0,0.99
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,100.0,1.0
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,99.0,0.99
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,99.0,0.99
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,97.0,0.97
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,99.0,0.99
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,96.0,0.96
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,100.0,1.0

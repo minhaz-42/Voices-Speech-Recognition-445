@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0008,Gad your letter came just in time,arctic_a0061,Philip snatched at the letter which Gregson held out to him,5.0,10.0,0.5,0.0,True,10.0,,,,
+confused_pair,2.0,arctic_a0009,He turned sharply and faced Gregson across the table,arctic_a0061,Philip snatched at the letter which Gregson held out to him,4.0,10.0,0.4,2.0,True,10.0,,,,
+confused_pair,3.0,arctic_a0010,I'm playing a single hand in what looks like a losing game,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,3.0,10.0,0.3,1.0,True,11.0,,,,
+confused_pair,4.0,arctic_a0048,He looked at the handkerchief more closely,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,3.0,10.0,0.3,0.0,True,10.0,,,,
+confused_pair,5.0,arctic_a0057,I have no idea replied Philip,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,3.0,10.0,0.3,0.0,True,11.0,,,,
+confused_pair,6.0,arctic_a0058,I came for information more out of curiosity than anything else,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,3.0,10.0,0.3,0.0,True,11.0,,,,
+confused_pair,7.0,arctic_a0095,A big canvas tent was the first thing to come within his vision,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,3.0,10.0,0.3,0.0,True,13.0,,,,
+confused_pair,8.0,arctic_a0101,You you would not keep the truth from me,arctic_a0095,A big canvas tent was the first thing to come within his vision,3.0,10.0,0.3,0.0,True,12.0,,,,
+confused_pair,9.0,arctic_a0122,Two years ago I gave up civilization for this,arctic_a0058,I came for information more out of curiosity than anything else,3.0,10.0,0.3,0.0,True,11.0,,,,
+confused_pair,10.0,arctic_a0010,I'm playing a single hand in what looks like a losing game,arctic_a0115,He had no excuse for the feelings which were aroused in him,2.0,10.0,0.2,1.0,True,12.0,,,,
+category,,,,,,,,,,,,sentence,500.0,41.0,0.082
+speaker,,,,,,,,,,,,ASI,50.0,6.0,0.12
+speaker,,,,,,,,,,,,BWC,50.0,3.0,0.06
+speaker,,,,,,,,,,,,EBVS,50.0,4.0,0.08
+speaker,,,,,,,,,,,,HJK,50.0,2.0,0.04
+speaker,,,,,,,,,,,,HQTV,50.0,5.0,0.1
+speaker,,,,,,,,,,,,LXC,50.0,7.0,0.14
+speaker,,,,,,,,,,,,NJS,50.0,6.0,0.12
+speaker,,,,,,,,,,,,PNV,50.0,4.0,0.08
+speaker,,,,,,,,,,,,TNI,50.0,2.0,0.04
+speaker,,,,,,,,,,,,YKWK,50.0,2.0,0.04
+l1,,,,,,,,,,,,Hindi,100.0,8.0,0.08
+l1,,,,,,,,,,,,Korean,100.0,4.0,0.04
+l1,,,,,,,,,,,,Mandarin,100.0,10.0,0.1
+l1,,,,,,,,,,,,Spanish,100.0,10.0,0.1
+l1,,,,,,,,,,,,Vietnamese,100.0,9.0,0.09

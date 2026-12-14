@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0082,His face was streaming with blood,arctic_a0124,It was Jeanne singing softly over beyond the rocks,3.0,10.0,0.3,2.0,True,9.0,,,,
+confused_pair,2.0,arctic_a0008,Gad your letter came just in time,arctic_a0110,Much replied Jeanne as tersely,2.0,10.0,0.2,2.0,True,7.0,,,,
+confused_pair,3.0,arctic_a0069,It was his intention to return to Eileen and her father,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,2.0,10.0,0.2,0.0,True,11.0,,,,
+confused_pair,4.0,arctic_a0077,It is the fire partly she said,arctic_a0110,Much replied Jeanne as tersely,2.0,10.0,0.2,0.0,True,7.0,,,,
+confused_pair,5.0,arctic_a0079,It was a large canoe,arctic_a0130,She was his now forever,2.0,10.0,0.2,0.0,True,4.0,,,,
+confused_pair,6.0,arctic_a0086,Death had come with terrible suddenness,arctic_a0110,Much replied Jeanne as tersely,2.0,10.0,0.2,0.0,True,6.0,,,,
+confused_pair,7.0,arctic_a0102,He will follow us soon,arctic_a0079,It was a large canoe,2.0,10.0,0.2,0.0,True,5.0,,,,
+confused_pair,8.0,arctic_a0110,Much replied Jeanne as tersely,arctic_a0008,Gad your letter came just in time,2.0,10.0,0.2,2.0,True,7.0,,,,
+confused_pair,9.0,arctic_a0124,It was Jeanne singing softly over beyond the rocks,arctic_a0082,His face was streaming with blood,2.0,10.0,0.2,3.0,True,9.0,,,,
+confused_pair,10.0,arctic_a0129,Her face was against his breast,arctic_a0063,Yes it was a man who asked a stranger,2.0,10.0,0.2,1.0,True,8.0,,,,
+category,,,,,,,,,,,,sentence,500.0,310.0,0.62
+speaker,,,,,,,,,,,,ASI,50.0,33.0,0.66
+speaker,,,,,,,,,,,,BWC,50.0,30.0,0.6
+speaker,,,,,,,,,,,,EBVS,50.0,30.0,0.6
+speaker,,,,,,,,,,,,HJK,50.0,28.0,0.56
+speaker,,,,,,,,,,,,HQTV,50.0,30.0,0.6
+speaker,,,,,,,,,,,,LXC,50.0,32.0,0.64
+speaker,,,,,,,,,,,,NJS,50.0,30.0,0.6
+speaker,,,,,,,,,,,,PNV,50.0,33.0,0.66
+speaker,,,,,,,,,,,,TNI,50.0,29.0,0.58
+speaker,,,,,,,,,,,,YKWK,50.0,35.0,0.7
+l1,,,,,,,,,,,,Hindi,100.0,62.0,0.62
+l1,,,,,,,,,,,,Korean,100.0,63.0,0.63
+l1,,,,,,,,,,,,Mandarin,100.0,62.0,0.62
+l1,,,,,,,,,,,,Spanish,100.0,60.0,0.6
+l1,,,,,,,,,,,,Vietnamese,100.0,63.0,0.63

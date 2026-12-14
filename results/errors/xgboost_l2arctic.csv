@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0102,He will follow us soon,arctic_a0130,She was his now forever,5.0,10.0,0.5,1.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0109,Do you know that you are shaking my confidence in you,arctic_a0021,It fairly clubbed me into recognizing it,4.0,10.0,0.4,0.0,True,11.0,,,,
+confused_pair,3.0,arctic_a0011,If I ever needed a fighter in my life I need one now,arctic_a0057,I have no idea replied Philip,3.0,10.0,0.3,0.0,True,12.0,,,,
+confused_pair,4.0,arctic_a0057,I have no idea replied Philip,arctic_a0008,Gad your letter came just in time,3.0,10.0,0.3,2.0,True,7.0,,,,
+confused_pair,5.0,arctic_a0075,There has been a change she interrupted him,arctic_a0077,It is the fire partly she said,3.0,10.0,0.3,0.0,True,7.0,,,,
+confused_pair,6.0,arctic_a0110,Much replied Jeanne as tersely,arctic_a0062,The men stared into each other's face,3.0,10.0,0.3,1.0,True,7.0,,,,
+confused_pair,7.0,arctic_a0008,Gad your letter came just in time,arctic_a0057,I have no idea replied Philip,2.0,10.0,0.2,3.0,True,7.0,,,,
+confused_pair,8.0,arctic_a0010,I'm playing a single hand in what looks like a losing game,arctic_a0058,I came for information more out of curiosity than anything else,2.0,10.0,0.2,0.0,True,12.0,,,,
+confused_pair,9.0,arctic_a0010,I'm playing a single hand in what looks like a losing game,arctic_a0107,If you only could know how I thank you,2.0,10.0,0.2,1.0,True,12.0,,,,
+confused_pair,10.0,arctic_a0011,If I ever needed a fighter in my life I need one now,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,2.0,10.0,0.2,0.0,True,12.0,,,,
+category,,,,,,,,,,,,sentence,500.0,55.0,0.11
+speaker,,,,,,,,,,,,ASI,50.0,9.0,0.18
+speaker,,,,,,,,,,,,BWC,50.0,3.0,0.06
+speaker,,,,,,,,,,,,EBVS,50.0,6.0,0.12
+speaker,,,,,,,,,,,,HJK,50.0,6.0,0.12
+speaker,,,,,,,,,,,,HQTV,50.0,7.0,0.14
+speaker,,,,,,,,,,,,LXC,50.0,5.0,0.1
+speaker,,,,,,,,,,,,NJS,50.0,3.0,0.06
+speaker,,,,,,,,,,,,PNV,50.0,9.0,0.18
+speaker,,,,,,,,,,,,TNI,50.0,3.0,0.06
+speaker,,,,,,,,,,,,YKWK,50.0,4.0,0.08
+l1,,,,,,,,,,,,Hindi,100.0,12.0,0.12
+l1,,,,,,,,,,,,Korean,100.0,10.0,0.1
+l1,,,,,,,,,,,,Mandarin,100.0,8.0,0.08
+l1,,,,,,,,,,,,Spanish,100.0,9.0,0.09
+l1,,,,,,,,,,,,Vietnamese,100.0,16.0,0.16

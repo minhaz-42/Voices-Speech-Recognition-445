@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC14,lamp off,FSC15,lamp on,15.0,20.0,0.75,0.0,False,1.0,,,,
+confused_pair,2.0,FSC11,increase the temperature in the bedroom,FSC03,decrease the temperature in the bedroom,9.0,20.0,0.45,8.0,False,1.0,,,,
+confused_pair,3.0,FSC03,decrease the temperature in the bedroom,FSC11,increase the temperature in the bedroom,8.0,20.0,0.4,9.0,False,1.0,,,,
+confused_pair,4.0,FSC06,increase the heating in the bathroom,FSC10,increase the temperature in the bathroom,8.0,20.0,0.4,0.0,True,1.0,,,,
+confused_pair,5.0,FSC42,turn the lights on in the kitchen,FSC28,switch on the kitchen lights,8.0,20.0,0.4,0.0,True,5.0,,,,
+confused_pair,6.0,FSC19,put on the music,FSC35,turn off the music,4.0,20.0,0.2,0.0,False,2.0,,,,
+confused_pair,7.0,FSC23,stop the music,FSC22,start the music,4.0,20.0,0.2,3.0,False,1.0,,,,
+confused_pair,8.0,FSC25,switch off the lights,FSC30,switch the lights on,4.0,20.0,0.2,0.0,False,2.0,,,,
+confused_pair,9.0,FSC13,kitchen lights on,FSC16,lights off in the bedroom,3.0,20.0,0.15,0.0,False,5.0,,,,
+confused_pair,10.0,FSC22,start the music,FSC23,stop the music,3.0,20.0,0.15,4.0,False,1.0,,,,
+category,,,,,,,,,,,,activate,260.0,226.0,0.8692307692307693
+category,,,,,,,,,,,,bring,20.0,18.0,0.9
+category,,,,,,,,,,,,change language,20.0,20.0,1.0
+category,,,,,,,,,,,,deactivate,180.0,147.0,0.8166666666666667
+category,,,,,,,,,,,,decrease,180.0,169.0,0.9388888888888889
+category,,,,,,,,,,,,increase,340.0,305.0,0.8970588235294118
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,96.0,0.96
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,95.0,0.95
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,89.0,0.89
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,94.0,0.94
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,92.0,0.92
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,93.0,0.93
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,89.0,0.89
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,70.0,0.7
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,96.0,0.96
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,71.0,0.71

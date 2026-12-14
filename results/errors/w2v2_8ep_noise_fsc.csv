@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC11,increase the temperature in the bedroom,FSC12,increase the temperature in the washroom,10.0,20.0,0.5,0.0,True,1.0,,,,
+confused_pair,2.0,FSC14,lamp off,FSC15,lamp on,10.0,20.0,0.5,0.0,False,1.0,,,,
+confused_pair,3.0,FSC08,increase the heating in the washroom,FSC12,increase the temperature in the washroom,9.0,20.0,0.45,0.0,True,1.0,,,,
+confused_pair,4.0,FSC31,thats too loud,FSC15,lamp on,9.0,20.0,0.45,0.0,False,3.0,,,,
+confused_pair,5.0,FSC03,decrease the temperature in the bedroom,FSC12,increase the temperature in the washroom,8.0,20.0,0.4,0.0,False,2.0,,,,
+confused_pair,6.0,FSC06,increase the heating in the bathroom,FSC10,increase the temperature in the bathroom,8.0,20.0,0.4,1.0,True,1.0,,,,
+confused_pair,7.0,FSC21,resume,FSC20,quieter,8.0,20.0,0.4,2.0,False,1.0,,,,
+confused_pair,8.0,FSC23,stop the music,FSC32,thats too quiet,8.0,20.0,0.4,0.0,False,3.0,,,,
+confused_pair,9.0,FSC39,turn the heat up,FSC32,thats too quiet,8.0,20.0,0.4,0.0,True,4.0,,,,
+confused_pair,10.0,FSC42,turn the lights on in the kitchen,FSC12,increase the temperature in the washroom,8.0,20.0,0.4,0.0,False,4.0,,,,
+category,,,,,,,,,,,,activate,260.0,42.0,0.16153846153846155
+category,,,,,,,,,,,,bring,20.0,4.0,0.2
+category,,,,,,,,,,,,change language,20.0,3.0,0.15
+category,,,,,,,,,,,,deactivate,180.0,40.0,0.2222222222222222
+category,,,,,,,,,,,,decrease,180.0,43.0,0.2388888888888889
+category,,,,,,,,,,,,increase,340.0,78.0,0.22941176470588234
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,25.0,0.25
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,26.0,0.26
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,4.0,0.04
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,40.0,0.4
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,40.0,0.4
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,20.0,0.2
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,4.0,0.04
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,5.0,0.05
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,40.0,0.4
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,6.0,0.06

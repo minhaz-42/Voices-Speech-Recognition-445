@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC03,decrease the temperature in the bedroom,FSC11,increase the temperature in the bedroom,10.0,20.0,0.5,0.0,False,1.0,,,,
+confused_pair,2.0,FSC14,lamp off,FSC15,lamp on,10.0,20.0,0.5,0.0,False,1.0,,,,
+confused_pair,3.0,FSC08,increase the heating in the washroom,FSC40,turn the heat up in the washroom,4.0,20.0,0.2,0.0,True,3.0,,,,
+confused_pair,4.0,FSC31,thats too loud,FSC32,thats too quiet,4.0,20.0,0.2,0.0,False,1.0,,,,
+confused_pair,5.0,FSC46,turn up the temperature,FSC43,turn the temperature down,4.0,20.0,0.2,0.0,False,2.0,,,,
+confused_pair,6.0,FSC20,quieter,FSC04,heat down,3.0,20.0,0.15,0.0,True,2.0,,,,
+confused_pair,7.0,FSC39,turn the heat up,FSC38,turn the heat down,3.0,20.0,0.15,0.0,False,1.0,,,,
+confused_pair,8.0,FSC05,increase the heating,FSC09,increase the temperature,2.0,20.0,0.1,0.0,True,1.0,,,,
+confused_pair,9.0,FSC21,resume,FSC04,heat down,2.0,20.0,0.1,0.0,False,2.0,,,,
+confused_pair,10.0,FSC25,switch off the lights,FSC24,switch off the lamp,2.0,20.0,0.1,0.0,True,1.0,,,,
+category,,,,,,,,,,,,activate,260.0,248.0,0.9538461538461539
+category,,,,,,,,,,,,bring,20.0,20.0,1.0
+category,,,,,,,,,,,,change language,20.0,20.0,1.0
+category,,,,,,,,,,,,deactivate,180.0,160.0,0.8888888888888888
+category,,,,,,,,,,,,decrease,180.0,161.0,0.8944444444444445
+category,,,,,,,,,,,,increase,340.0,319.0,0.9382352941176471
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,93.0,0.93
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,98.0,0.98
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,98.0,0.98
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,86.0,0.86
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,86.0,0.86
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,100.0,1.0
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,100.0,1.0
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,95.0,0.95
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,95.0,0.95
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,77.0,0.77

@@ -1,0 +1,19 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0015,It's the aurora borealis,arctic_a0077,It is the fire partly she said,1.0,10.0,0.1,0.0,True,6.0,,,,
+confused_pair,2.0,arctic_a0079,It was a large canoe,arctic_a0077,It is the fire partly she said,1.0,10.0,0.1,0.0,True,6.0,,,,
+category,,,,,,,,,,,,sentence,500.0,498.0,0.996
+speaker,,,,,,,,,,,,ASI,50.0,50.0,1.0
+speaker,,,,,,,,,,,,BWC,50.0,50.0,1.0
+speaker,,,,,,,,,,,,EBVS,50.0,50.0,1.0
+speaker,,,,,,,,,,,,HJK,50.0,50.0,1.0
+speaker,,,,,,,,,,,,HQTV,50.0,49.0,0.98
+speaker,,,,,,,,,,,,LXC,50.0,50.0,1.0
+speaker,,,,,,,,,,,,NJS,50.0,49.0,0.98
+speaker,,,,,,,,,,,,PNV,50.0,50.0,1.0
+speaker,,,,,,,,,,,,TNI,50.0,50.0,1.0
+speaker,,,,,,,,,,,,YKWK,50.0,50.0,1.0
+l1,,,,,,,,,,,,Hindi,100.0,100.0,1.0
+l1,,,,,,,,,,,,Korean,100.0,100.0,1.0
+l1,,,,,,,,,,,,Mandarin,100.0,100.0,1.0
+l1,,,,,,,,,,,,Spanish,100.0,99.0,0.99
+l1,,,,,,,,,,,,Vietnamese,100.0,99.0,0.99

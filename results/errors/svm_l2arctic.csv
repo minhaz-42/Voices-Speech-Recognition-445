@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0015,It's the aurora borealis,arctic_a0079,It was a large canoe,3.0,10.0,0.3,1.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,arctic_a0095,A big canvas tent was the first thing to come within his vision,3.0,10.0,0.3,1.0,True,13.0,,,,
+confused_pair,3.0,arctic_a0042,How could he explain his possession of the sketch,arctic_a0129,Her face was against his breast,3.0,10.0,0.3,2.0,True,8.0,,,,
+confused_pair,4.0,arctic_a0077,It is the fire partly she said,arctic_a0075,There has been a change she interrupted him,3.0,10.0,0.3,0.0,True,7.0,,,,
+confused_pair,5.0,arctic_a0102,He will follow us soon,arctic_a0079,It was a large canoe,3.0,10.0,0.3,1.0,True,5.0,,,,
+confused_pair,6.0,arctic_a0115,He had no excuse for the feelings which were aroused in him,arctic_a0010,I'm playing a single hand in what looks like a losing game,3.0,10.0,0.3,0.0,True,12.0,,,,
+confused_pair,7.0,arctic_a0150,Goodbye Pierre he shouted,arctic_a0015,It's the aurora borealis,3.0,10.0,0.3,0.0,True,4.0,,,,
+confused_pair,8.0,arctic_a0009,He turned sharply and faced Gregson across the table,arctic_a0061,Philip snatched at the letter which Gregson held out to him,2.0,10.0,0.2,0.0,True,10.0,,,,
+confused_pair,9.0,arctic_a0015,It's the aurora borealis,arctic_a0130,She was his now forever,2.0,10.0,0.2,0.0,True,5.0,,,,
+confused_pair,10.0,arctic_a0028,Robbery bribery fraud,arctic_a0015,It's the aurora borealis,2.0,10.0,0.2,0.0,True,4.0,,,,
+category,,,,,,,,,,,,sentence,500.0,77.0,0.154
+speaker,,,,,,,,,,,,ASI,50.0,12.0,0.24
+speaker,,,,,,,,,,,,BWC,50.0,3.0,0.06
+speaker,,,,,,,,,,,,EBVS,50.0,9.0,0.18
+speaker,,,,,,,,,,,,HJK,50.0,5.0,0.1
+speaker,,,,,,,,,,,,HQTV,50.0,10.0,0.2
+speaker,,,,,,,,,,,,LXC,50.0,6.0,0.12
+speaker,,,,,,,,,,,,NJS,50.0,7.0,0.14
+speaker,,,,,,,,,,,,PNV,50.0,13.0,0.26
+speaker,,,,,,,,,,,,TNI,50.0,5.0,0.1
+speaker,,,,,,,,,,,,YKWK,50.0,7.0,0.14
+l1,,,,,,,,,,,,Hindi,100.0,17.0,0.17
+l1,,,,,,,,,,,,Korean,100.0,12.0,0.12
+l1,,,,,,,,,,,,Mandarin,100.0,9.0,0.09
+l1,,,,,,,,,,,,Spanish,100.0,16.0,0.16
+l1,,,,,,,,,,,,Vietnamese,100.0,23.0,0.23
