@@ -1,0 +1,286 @@
+{
+  "run": "w2v2_probe",
+  "dataset": "l2arctic",
+  "random": {
+    "n": 100,
+    "accuracy": 0.6,
+    "macro_f1": 0.5468571428571428,
+    "weighted_f1": 0.5468571428571428,
+    "n_speakers": 10
+  },
+  "folds": {
+    "pooled": {
+      "n": 500,
+      "accuracy": 0.62,
+      "macro_f1": 0.6192405306066661,
+      "weighted_f1": 0.6192405306066662
+    },
+    "per_fold": {
+      "fold1": {
+        "n": 100,
+        "accuracy": 0.62,
+        "macro_f1": 0.5860952380952381,
+        "weighted_f1": 0.5860952380952381
+      },
+      "fold2": {
+        "n": 100,
+        "accuracy": 0.62,
+        "macro_f1": 0.5799047619047619,
+        "weighted_f1": 0.5799047619047619
+      },
+      "fold3": {
+        "n": 100,
+        "accuracy": 0.6,
+        "macro_f1": 0.5887012987012986,
+        "weighted_f1": 0.5887012987012986
+      },
+      "fold4": {
+        "n": 100,
+        "accuracy": 0.63,
+        "macro_f1": 0.6044761904761904,
+        "weighted_f1": 0.6044761904761904
+      },
+      "fold5": {
+        "n": 100,
+        "accuracy": 0.63,
+        "macro_f1": 0.5994126984126984,
+        "weighted_f1": 0.5994126984126984
+      }
+    },
+    "mean": {
+      "accuracy": 0.6199999999999999,
+      "macro_f1": 0.5917180375180375,
+      "weighted_f1": 0.5917180375180375
+    },
+    "std": {
+      "accuracy": 0.012247448713915901,
+      "macro_f1": 0.010028064872398271,
+      "weighted_f1": 0.010028064872398271
+    },
+    "folds_run": [
+      "fold1",
+      "fold2",
+      "fold3",
+      "fold4",
+      "fold5"
+    ]
+  },
+  "model": "logreg",
+  "feature_kind": "w2v2",
+  "features": "w2v2",
+  "selection": "best validation accuracy",
+  "splits": {
+    "random": {
+      "params": {
+        "C": 1
+      },
+      "val_accuracy": 0.475,
+      "n_train": 360,
+      "n_val": 40,
+      "n_test": 100
+    },
+    "fold1": {
+      "params": {
+        "C": 1
+      },
+      "val_accuracy": 0.7,
+      "n_train": 350,
+      "n_val": 50,
+      "n_test": 100
+    },
+    "fold2": {
+      "params": {
+        "C": 0.1
+      },
+      "val_accuracy": 0.52,
+      "n_train": 350,
+      "n_val": 50,
+      "n_test": 100
+    },
+    "fold3": {
+      "params": {
+        "C": 1
+      },
+      "val_accuracy": 0.52,
+      "n_train": 350,
+      "n_val": 50,
+      "n_test": 100
+    },
+    "fold4": {
+      "params": {
+        "C": 0.1
+      },
+      "val_accuracy": 0.58,
+      "n_train": 350,
+      "n_val": 50,
+      "n_test": 100
+    },
+    "fold5": {
+      "params": {
+        "C": 0.01
+      },
+      "val_accuracy": 0.56,
+      "n_train": 350,
+      "n_val": 50,
+      "n_test": 100
+    }
+  },
+  "grids": {
+    "random": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.4
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.45
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.475
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.425
+      }
+    ],
+    "fold1": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.62
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.64
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.7
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.66
+      }
+    ],
+    "fold2": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.5
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.52
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.52
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.46
+      }
+    ],
+    "fold3": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.5
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.5
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.52
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.5
+      }
+    ],
+    "fold4": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.54
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.58
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.54
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.54
+      }
+    ],
+    "fold5": [
+      {
+        "params": {
+          "C": 0.01
+        },
+        "val_accuracy": 0.56
+      },
+      {
+        "params": {
+          "C": 0.1
+        },
+        "val_accuracy": 0.56
+      },
+      {
+        "params": {
+          "C": 1
+        },
+        "val_accuracy": 0.56
+      },
+      {
+        "params": {
+          "C": 10
+        },
+        "val_accuracy": 0.52
+      }
+    ]
+  }
+}

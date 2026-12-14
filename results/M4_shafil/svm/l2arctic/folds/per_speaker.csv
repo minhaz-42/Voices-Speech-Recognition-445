@@ -1,0 +1,11 @@
+speaker_id,n,correct,accuracy
+ASI,50,12,0.24
+BWC,50,3,0.06
+EBVS,50,9,0.18
+HJK,50,5,0.1
+HQTV,50,10,0.2
+LXC,50,6,0.12
+NJS,50,7,0.14
+PNV,50,13,0.26
+TNI,50,5,0.1
+YKWK,50,7,0.14
