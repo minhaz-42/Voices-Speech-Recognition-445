@@ -34,11 +34,31 @@
   ul { margin: 0.6mm 0 0.6mm 0; padding-left: 1.5em; }
   li { margin: 0; }
   code { font-family: "Courier New", monospace; font-size: 8.3pt; }
-  math { font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif; }
-  .eq { display: flex; align-items: center; margin: 1.4mm 0; text-indent: 0; }
-  .eq math { flex: 1; text-align: center; font-size: 9.6pt; }
-  .eq .no { width: 2.2em; text-align: right; }
-  table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 0.8mm 0 0 0; text-align: center;
+  /* Equations, typeset in HTML: italic variables, real fraction bars, sums with limits */
+  .eq { display: flex; align-items: center; margin: 1.5mm 0 1.5mm 0; text-indent: 0; hyphens: none; text-align: center;
+        break-inside: avoid; }
+  .eq .m { flex: 1; font-size: 9.6pt; white-space: nowrap; }
+  .eq .no { width: 2.4em; text-align: right; }
+  .m i, .m .v { font-style: italic; }
+  .m .rm { font-style: normal; }
+  .m .sp { display: inline-block; width: 1.1em; }
+  .m .thin { display: inline-block; width: 0.22em; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1;
+          margin: 0 0.12em; }
+  .frac > span:first-child { border-bottom: 0.55pt solid #000; padding: 0 0.2em 0.05em 0.2em; }
+  .frac > span:last-child { padding: 0.05em 0.2em 0 0.2em; }
+  .binom { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05;
+           font-size: 0.86em; margin: 0 0.05em; }
+  .big { font-size: 1.9em; vertical-align: middle; line-height: 0.8; font-weight: 100; position: relative; top: -0.04em; }
+  .op { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1;
+        margin: 0 0.18em; }
+  .op .lim { font-size: 0.68em; line-height: 1.05; }
+  .op .sym { font-size: 1.55em; line-height: 0.95; }
+  .op .word { font-style: normal; }
+  .tilde, .hat { position: relative; display: inline-block; }
+  .tilde::after { content: "~"; position: absolute; left: 0; right: 0; top: -0.62em; text-align: center; font-style: normal; }
+  .hat::after { content: "^"; position: absolute; left: 0; right: 0; top: -0.50em; text-align: center; font-style: normal; }
+  table { break-inside: avoid; border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 0.8mm 0 0 0; text-align: center;
           line-height: 1.18; hyphens: none; }
   th { border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; padding: 0.7mm 1mm; font-weight: bold; }
   td { padding: 0.45mm 1mm; }
@@ -60,12 +80,12 @@
 </head>
 <body>
 
-<div class="coursehead"><div>TBD, Section TBD &nbsp;·&nbsp; Project Group TBD<br>
-Tanvir Ahmed (TBD) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (TBD) &nbsp;·&nbsp; Mahir Ahmed (TBD) &nbsp;·&nbsp; Shafil Ahmed (TBD)</div></div>
+<div class="coursehead"><div>CSE445, Section TBD &nbsp;·&nbsp; Project Group TBD<br>
+Tanvir Ahmed (TBD) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (TBD) &nbsp;·&nbsp; Shafil Ahmed (TBD) &nbsp;·&nbsp; Mahir Ahmed (TBD)</div></div>
 
 <header class="title">
   <h1>TenVoices: Spoken Phrase Recognition on Two 10-Speaker Datasets with Traditional, Self-Supervised and Zero-Shot Models</h1>
-  <div class="authors">Tanvir Ahmed, Md. Shahriar Rakib Rabbi, Mahir Ahmed and Shafil Ahmed</div>
+  <div class="authors">Tanvir Ahmed, Md. Shahriar Rakib Rabbi, Shafil Ahmed and Mahir Ahmed</div>
   <div class="affil">Department of Electrical and Computer Engineering, North South University, Dhaka, Bangladesh</div>
   <div class="links">Code, subset lists and results: https://github.com/minhaz-42/Voices-Speech-Recognition-445</div>
 </header>
@@ -115,15 +135,26 @@ Tanvir Ahmed (TBD) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (TBD) &nbsp;·&nbsp; 
 <h3>A. Pre-processing</h3>
 <p>Every clip is converted to mono 16 kHz, trimmed of leading and trailing silence (30 dB below the peak, keeping a 0.1 s margin), and peak-normalised to −1 dBFS. No speech is ever cut: clips are padded to 6 s for the neural models, and clips longer than 6 s after trimming are excluded at selection.</p>
 <h3>B. Traditional models</h3>
-<p>From each clip we compute 13 MFCCs with their first and second differences (32 ms window, 10 ms hop, 40 mel bands) and summarise each of the 39 tracks by its mean and standard deviation, giving 78 values that are standardised on the training part. Four classifiers are trained on them: k-NN (k ∈ {1, 3, 5, 7}, uniform or distance weights), an RBF support vector machine (C ∈ {1, 10, 100}, two kernel widths), Random Forest (300 trees, two depths, two leaf sizes) and XGBoost (300 trees, two depths, two learning rates). Every combination is scored on the validation part and the best is tested once.</p>
+<p>From each clip we compute 13 MFCCs with their first and second differences (32 ms window, 10 ms hop, 40 mel bands). With <i>c<sub>j</sub></i>(<i>t</i>) the <i>j</i>-th of these 39 tracks at frame <i>t</i>, a clip of <i>T</i> frames is summarised by the mean and standard deviation of every track,</p>
+<div class="eq"><span class="m"><b class="rm">x</b> = [<i>μ</i><sub>1</sub>, …, <i>μ</i><sub>39</sub>, <i>σ</i><sub>1</sub>, …, <i>σ</i><sub>39</sub>],<span class="sp"></span><i>μ<sub>j</sub></i> = <span class="frac"><span>1</span><span><i>T</i></span></span><span class="op"><span class="lim"><i>T</i></span><span class="sym">∑</span><span class="lim"><i>t</i> = 1</span></span><i>c<sub>j</sub></i>(<i>t</i>),</span><span class="no">(1)</span></div>
+<p style="text-indent:0">giving 78 values per clip, which are standardised with statistics of the training part. The summary is independent of the clip length, but it discards the order of the sounds. Four classifiers are trained on them: k-NN (k ∈ {1, 3, 5, 7}, uniform or distance weights), an RBF support vector machine (C ∈ {1, 10, 100}, two kernel widths), Random Forest (300 trees, two depths, two leaf sizes) and XGBoost (300 trees, two depths, two learning rates). Every combination is scored on the validation part and the best is tested once.</p>
 <h3>C. Untrained baseline and fine-tuning</h3>
-<p>The baseline is <code>facebook/wav2vec2-base</code> with a new, untrained 50-class head, evaluated without training. For our approach the same model is fine-tuned end to end, with the convolutional feature encoder frozen: AdamW, learning rate 3·10<sup>−5</sup> with 10% linear warm-up and linear decay, batch size 4 accumulated to 8, and no weight decay. We run 3 epochs (no augmentation), 8 and 15 epochs with white-noise augmentation, and 15 epochs without it as an ablation. With augmentation, white noise at a signal-to-noise ratio drawn uniformly from 5–30 dB is added to half of the training clips; validation and test clips are never augmented. After every epoch the model is scored on the validation part, and the epoch with the best validation accuracy is kept.</p>
+<p>The baseline is <code>facebook/wav2vec2-base</code> with a new, untrained 50-class head, evaluated without training. For our approach the same model is fine-tuned end to end, with the convolutional feature encoder frozen: AdamW, learning rate 3·10<sup>−5</sup> with 10% linear warm-up and linear decay, batch size 4 accumulated to 8, and no weight decay. We run 3 epochs (no augmentation), 8 and 15 epochs with white-noise augmentation, and 15 epochs without it as an ablation. With augmentation, half of the training clips receive white Gaussian noise at a signal-to-noise ratio (SNR) drawn uniformly from 5–30 dB. For a clip <i>s</i> with mean power <i>P<sub>s</sub></i>, the noisy clip is</p>
+<div class="eq"><span class="m"><span class="tilde"><i>s</i></span>[<i>n</i>] = <i>s</i>[<i>n</i>] + <i>ε</i>[<i>n</i>],<span class="sp"></span><i>ε</i>[<i>n</i>] ∼ <span style="font-family:'Apple Chancery',cursive;font-style:normal">N</span>(0, <i>σ<sub>ε</sub></i><sup>2</sup>),<span class="sp"></span><i>σ<sub>ε</sub></i><sup>2</sup> = <span class="frac"><span><i>P<sub>s</sub></i></span><span>10<sup>SNR/10</sup></span></span>.</span><span class="no">(2)</span></div>
+<p style="text-indent:0">Validation and test clips are never augmented. The noise tests of Section V use the same equation at fixed SNRs of 20, 10 and 5 dB, with a noise sequence that depends only on the clip and the SNR, so every model hears identical noisy audio. After every epoch the model is scored on the validation part, and the epoch with the best validation accuracy is kept.</p>
 <p>Three exploratory comparisons use the same code and splits: WavLM Base+ and HuBERT Base fine-tuned with the 15-epoch recipe, and a linear probe, a logistic regression on mean-pooled features of the frozen pre-trained wav2vec 2.0.</p>
 <h3>D. Zero-shot Whisper with phrase matching</h3>
-<p><code>openai/whisper-small</code> transcribes each test clip in English with no training on our data. Transcript and phrase texts are normalised with Whisper's English text normaliser, and the predicted phrase is the one with the smallest word-level edit distance to the transcript (ties broken by character distance). Whisper therefore fits the same tables and tests as the other models, and we additionally report the word and character error rates (WER, CER) of its transcripts.</p>
+<p><code>openai/whisper-small</code> transcribes each test clip in English with no training on our data. Transcript and phrase texts are normalised with Whisper's English text normaliser (case, punctuation, numbers). The word error rate of a transcript <i>h</i> against a reference <i>r</i> of <i>N<sub>r</sub></i> words is the word-level edit distance, the minimum number of substitutions <i>S</i>, deletions <i>D</i> and insertions <i>I</i>, divided by the reference length; the predicted phrase is the one of the 50 phrase texts <i>p<sub>k</sub></i> to which the transcript is closest:</p>
+<div class="eq"><span class="m">WER(<i>r</i>, <i>h</i>) = <span class="frac"><span><i>S</i> + <i>D</i> + <i>I</i></span><span><i>N<sub>r</sub></i></span></span>,<span class="sp"></span><span class="hat"><i>k</i></span> = <span class="op"><span class="lim">&nbsp;</span><span class="word">arg min</span><span class="lim"><i>k</i></span></span> WER(<i>p<sub>k</sub></i>, <i>h</i>).</span><span class="no">(3)</span></div>
+<p style="text-indent:0">Ties are broken by the character error rate (CER), the same ratio over characters. Whisper therefore fits the same tables and tests as the other models, and we additionally report the WER and CER of its transcripts against the true phrase.</p>
 <h3>E. Evaluation protocol</h3>
 <p>Each dataset is evaluated separately on two protocols. The <i>random split</i> is a stratified 80/20 split by phrase with 10% of the training part held out for validation; its test speakers were heard in training (seen speakers). The <i>speaker-independent</i> protocol has 5 folds, each with two test speakers (one female, one male), one validation speaker and seven training speakers, so every speaker is tested exactly once. On TenVoices-L2 the two test speakers of a fold share a first language, so each fold tests an accent never heard in training. The headline numbers pool the test predictions of the five folds, so every clip is predicted once by a model that never heard its speaker; the mean and standard deviation over folds are reported alongside. Unit tests guarantee that no speaker appears in more than one part of a fold.</p>
-<p>We report accuracy (primary), macro and weighted F1, confusion matrices and per-speaker accuracy, with 95% percentile bootstrap intervals (10,000 resamples of clips). Two models on the same clips are compared with the exact two-sided McNemar test; per-speaker values of the two datasets with an exact Mann–Whitney U test. For the noise tests, white noise at 20, 10 and 5 dB SNR is added to the clean test clips, identically for every model.</p>
+<p>The primary metric is accuracy, the share of test clips whose phrase is recognised. Because a model may favour some phrases, we also report the macro F1 score over the <i>K</i> = 50 classes, with <i>P<sub>k</sub></i> and <i>R<sub>k</sub></i> the precision and recall of class <i>k</i>,</p>
+<div class="eq"><span class="m"><i>F</i><sub>1,macro</sub> = <span class="frac"><span>1</span><span><i>K</i></span></span><span class="op"><span class="lim"><i>K</i></span><span class="sym">∑</span><span class="lim"><i>k</i> = 1</span></span><span class="frac"><span>2 <i>P<sub>k</sub></i> <i>R<sub>k</sub></i></span><span><i>P<sub>k</sub></i> + <i>R<sub>k</sub></i></span></span>,</span><span class="no">(4)</span></div>
+<p style="text-indent:0">the weighted F1, confusion matrices and per-speaker accuracy. Every accuracy carries a 95% percentile bootstrap interval from 10,000 resamples of the test clips.</p>
+<p>Two models scored on the same clips are compared with the exact McNemar test. Let <i>b</i> be the number of clips that only model A recognises and <i>c</i> the number that only model B recognises. Under the null hypothesis each such clip is equally likely to favour either model, so the two-sided p-value is</p>
+<div class="eq"><span class="m"><i>p</i> = min<span class="big">(</span>1,<span class="thin"></span> 2<span class="op"><span class="lim">min(<i>b</i>, <i>c</i>)</span><span class="sym">∑</span><span class="lim"><i>i</i> = 0</span></span><span class="big">(</span><span class="binom"><span><i>b</i> + <i>c</i></span><span><i>i</i></span></span><span class="big">)</span><span class="thin"></span>2<sup>−(<i>b</i>+<i>c</i>)</sup><span class="big">)</span>.</span><span class="no">(5)</span></div>
+<p style="text-indent:0">Per-speaker values of the two datasets, which come from different speakers, are compared with an exact one-sided Mann–Whitney U test.</p>
 <h3>F. Hypotheses</h3>
 <p>The hypotheses and their pass criteria were frozen on 17 October 2026, before the first model was trained (α = 0.05; one primary test per hypothesis and dataset). "Fine-tuned wav2vec 2.0" always means the 15-epoch run with noise augmentation, and "the best traditional model" the MFCC model with the highest unseen-speaker accuracy on that dataset.</p>
 <ul>

@@ -4,13 +4,13 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 
 | Placeholder | Value | Source |
 |---|---|---|
-| `course:code` | TBD | not measured yet |
+| `course:code` | CSE445 | `configs/config.yaml` |
 | `course:section` | TBD | not measured yet |
 | `course:group` | TBD | not measured yet |
 | `member:m1:id` | TBD | not measured yet |
 | `member:m2:id` | TBD | not measured yet |
-| `member:m3:id` | TBD | not measured yet |
 | `member:m4:id` | TBD | not measured yet |
+| `member:m3:id` | TBD | not measured yet |
 | `table:results:fsc` | (table) | `results/all_results.csv` |
 | `table:results:l2arctic` | (table) | `results/all_results.csv` |
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
