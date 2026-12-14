@@ -225,20 +225,23 @@ def results_table_html(table: pd.DataFrame, dataset: str) -> str:
                        rows, "results")
 
 
+MEASURES = {  # what the "effect" of each hypothesis is, in words
+    "H1": "accuracy: fine-tuned − best MFCC",
+    "H2": "drop: best MFCC − fine-tuned",
+    "H3": "smaller gain at 10 and 5 dB",
+    "H4": "gain 3→8 − gain 8→15 epochs",
+    "H5": "median WER: L2 − FSC",
+}
+
+
 def hypotheses_table_html(table: pd.DataFrame) -> str:
-    """One row per hypothesis and dataset: what was compared, the effect, the p-value, the verdict."""
+    """One row per hypothesis and dataset: what is measured, its value, the p-value, the verdict."""
     rows = []
     for _, r in table.iterrows():
         dataset = " vs ".join(DATASET_NAMES.get(d, d).replace("TenVoices-", "") for d in str(r["dataset"]).split(" vs "))
-        runs = " vs ".join(run_name(x).replace("MFCC + ", "").replace("wav2vec 2.0, ", "w2v2 ")
-                           for x in str(r["runs"]).split(" vs ")) if pd.notna(r["runs"]) and " vs " in str(r["runs"]) else "–"
-        if str(r["hypothesis"]) == "H4":
-            runs = "3 / 8 / 15 epochs"
-        if str(r["hypothesis"]) == "H5":
-            runs = "Whisper, WER per speaker"
-        rows.append([r["hypothesis"], dataset, runs, _cell(r["effect"], _points),
+        rows.append([r["hypothesis"], dataset, MEASURES.get(str(r["hypothesis"]), ""), _cell(r["effect"], _points),
                      _cell(r["p_value"], lambda p: _p_value(float(p))), VERDICTS.get(str(r["verdict"]), str(r["verdict"]))])
-    return _html_table(["", "Dataset", "Compared", "Effect (points)", "p", "Verdict"], rows, "hypotheses")
+    return _html_table(["", "Dataset", "Measure (points)", "Value", "p", "Verdict"], rows, "hypotheses")
 
 
 def noise_table_html(root: Path, dataset: str) -> str:

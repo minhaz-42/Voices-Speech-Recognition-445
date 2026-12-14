@@ -65,6 +65,8 @@
   tbody tr:last-child td { border-bottom: 0.9pt solid #000; }
   td:first-child, th:first-child { text-align: left; }
   table.pairs td:nth-child(2), table.pairs th:nth-child(2) { text-align: left; }
+  table.hypotheses td, table.hypotheses th { white-space: nowrap; padding-left: 0.6mm; padding-right: 0.6mm; }
+  table.hypotheses td:nth-child(3), table.hypotheses th:nth-child(3) { text-align: left; }
   figure { margin: 2.4mm 0 2.6mm 0; break-inside: avoid; }
   figure.wide { column-span: all; margin: 2.6mm 0 3.2mm 0; }
   figure img { width: 100%; display: block; }
@@ -74,6 +76,20 @@
   figcaption.tab .d { display: block; font-variant: small-caps; letter-spacing: 0.02em; }
   .pair { display: flex; gap: 4mm; align-items: flex-end; }
   .pair > div { flex: 1; }
+  /* Fig. 1: the pipeline as a block diagram */
+  .pipe { display: flex; align-items: stretch; gap: 2.2mm; font-family: Arial, Helvetica, sans-serif; font-size: 7.6pt;
+          line-height: 1.2; text-align: center; hyphens: none; }
+  .pipe .col { display: flex; flex-direction: column; justify-content: center; gap: 1.6mm; }
+  .pipe .box { border: 0.7pt solid #1f6b45; border-radius: 1.4mm; padding: 1.3mm 1.8mm; background: #f1f6eb; }
+  .pipe .box b { display: block; font-size: 7.9pt; }
+  .pipe .box.in { background: #fff; border-color: #333; }
+  .pipe .box.out { background: #fbeedd; border-color: #b96a1c; }
+  .pipe .rows { flex: 1; display: flex; flex-direction: column; gap: 1.2mm; }
+  .pipe .rowx { display: flex; align-items: center; gap: 1.6mm; }
+  .pipe .rowx .box { flex: 1; }
+  .pipe .rowx .tag { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #1f6b45; color: #fff; font-weight: bold;
+                     display: flex; align-items: center; justify-content: center; flex: none; font-size: 7.4pt; }
+  .pipe .arr { display: flex; align-items: center; font-size: 11pt; color: #333; flex: none; }
   .refs { font-size: 7.8pt; line-height: 1.13; text-align: left; hyphens: none; }
   .refs p { text-indent: -2.2em; margin: 0 0 0.25mm 2.2em; }
 </style>
@@ -113,6 +129,8 @@ Tanvir Ahmed ({{member:m1:id}}) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi ({{membe
 
 <h2>III. The TenVoices Subsets</h2>
 <p>Both subsets are selected by <code>support/select_subsets.py</code> with seed 42, before any model is trained. The audio itself stays with its publishers; we release the subset lists, the selection script and checksums.</p>
+<figure>
+<figcaption class="tab"><span class="t">TABLE I</span><span class="d">The two TenVoices subsets</span></figcaption>
 <table>
 <thead><tr><th></th><th>TenVoices-FSC</th><th>TenVoices-L2</th></tr></thead>
 <tbody>
@@ -127,11 +145,31 @@ Tanvir Ahmed ({{member:m1:id}}) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi ({{membe
 <tr><td>Licence</td><td>CC BY-NC-ND 4.0</td><td>CC BY-NC 4.0</td></tr>
 </tbody>
 </table>
+</figure>
 <p><b>TenVoices-FSC.</b> From the 97 speakers of Fluent Speech Commands the script keeps the 50 phrasings recorded twice by the most speakers and chooses five female and five male speakers from the corpus demographics file. Each speaker says each command twice, giving 1,000 clips. Many commands share most of their words ("increase the temperature in the bathroom" and "… in the washroom"), and several wordings express the same request, which makes the task harder than keyword spotting. The 50 commands fall into six kinds of request: increase (17 phrases), activate (13), decrease (9), deactivate (9), bring (1) and change language (1).</p>
 <p><b>TenVoices-L2.</b> From a free copy of L2-ARCTIC the script takes one female and one male speaker for each of five first languages (Hindi, Mandarin, Spanish, Korean, Vietnamese) and 50 sentences read by all ten, giving 500 clips with a single take per speaker and sentence. The corpus has no Bangla speakers; Hindi is its closest accent to Bangladeshi English.</p>
 <p><b>Quality control.</b> Every clip is checked automatically for readability, a length of 0.5–6 s after trimming and clipping. On TenVoices-FSC 997 of 1,000 clips pass every check and three are flagged for slight clipping and kept; on TenVoices-L2 all 500 pass. In addition, 100 clips of TenVoices-FSC (10%, stratified) were listened to by a team member, and all 100 matched their transcript. Both designs are balanced, so chance level is 2% and no class or speaker dominates the accuracy.</p>
 
 <h2>IV. Methodology</h2>
+<p>Fig. 1 shows the four stages. They share the pre-processing, the splits and the evaluation code, so that differences between models are not differences in how they were measured.</p>
+
+<figure class="wide">
+<div class="pipe">
+  <div class="col"><div class="box in"><b>Audio clip</b>one spoken phrase</div></div>
+  <div class="arr">→</div>
+  <div class="col"><div class="box"><b>Pre-processing</b>mono, 16 kHz<br>trim silence<br>peak-normalise</div></div>
+  <div class="arr">→</div>
+  <div class="rows">
+    <div class="rowx"><span class="tag">1</span><div class="box"><b>MFCC statistics</b>13 + Δ + ΔΔ, mean and std: 78 values</div><div class="arr">→</div><div class="box"><b>Traditional classifiers</b>k-NN · SVM · Random Forest · XGBoost</div></div>
+    <div class="rowx"><span class="tag">2</span><div class="box"><b>wav2vec 2.0, pre-trained and frozen</b>raw waveform, padded to 6 s</div><div class="arr">→</div><div class="box"><b>Untrained head</b> (baseline) · <b>linear probe</b></div></div>
+    <div class="rowx"><span class="tag">3</span><div class="box"><b>wav2vec 2.0, fine-tuned</b>3 / 8 / 15 epochs · white-noise augmentation</div><div class="arr">→</div><div class="box"><b>50-class head</b>best epoch chosen on validation data</div></div>
+    <div class="rowx"><span class="tag">4</span><div class="box"><b>Whisper small, zero-shot</b>speech-to-text, no training on our data</div><div class="arr">→</div><div class="box"><b>Phrase matching</b>phrase with the lowest WER to the transcript</div></div>
+  </div>
+  <div class="arr">→</div>
+  <div class="col"><div class="box out"><b>Predicted phrase</b>1 of 50,<br>with confidence</div><div class="box out"><b>Shared evaluation</b>random split and<br>5 speaker-independent folds</div></div>
+</div>
+<figcaption><b>Fig. 1.</b> The four stages compared in this work. Every model receives the same pre-processed clips and is scored by the same evaluation code on the same splits.</figcaption>
+</figure>
 <h3>A. Pre-processing</h3>
 <p>Every clip is converted to mono 16 kHz, trimmed of leading and trailing silence (30 dB below the peak, keeping a 0.1 s margin), and peak-normalised to −1 dBFS. No speech is ever cut: clips are padded to 6 s for the neural models, and clips longer than 6 s after trimming are excluded at selection.</p>
 <h3>B. Traditional models</h3>
@@ -167,25 +205,72 @@ Tanvir Ahmed ({{member:m1:id}}) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi ({{membe
 
 <h2>V. Experiments and Results</h2>
 <h3>A. All models on both protocols</h3>
-<p>Tables 2 and 3 list every model on seen speakers (random split) and unseen speakers (five folds pooled), with 95% bootstrap intervals. Chance level is 2% on both datasets.</p>
+<p>Tables II and III list every model on seen speakers (random split) and unseen speakers (five folds pooled); Fig. 2 shows the same numbers. Chance level is 2% on both datasets.</p>
 
 <figure class="wide">
-<figcaption><b>Table 2.</b> TenVoices-FSC (1,000 clips): accuracy in % on seen speakers (random split, 200 test clips) and unseen speakers (5 folds pooled, 1,000 test clips) with 95% bootstrap intervals; macro F1 on unseen speakers; mean ± standard deviation of the five folds; drop = seen − unseen, in points.</figcaption>
+<figcaption class="tab"><span class="t">TABLE II</span><span class="d">TenVoices-FSC (1,000 clips): accuracy in % on seen speakers (random split) and unseen speakers (5 folds pooled), 95% bootstrap intervals, macro F1 on unseen speakers, mean ± standard deviation of the folds, and drop = seen − unseen in points</span></figcaption>
 {{table:results:fsc}}
 </figure>
 
 <figure class="wide">
-<figcaption><b>Table 3.</b> TenVoices-L2 (500 clips, non-native speakers; each fold tests a first language never heard in training): the same measurements (random split 100 test clips, 5 folds pooled 500 test clips).</figcaption>
+<figcaption class="tab"><span class="t">TABLE III</span><span class="d">TenVoices-L2 (500 clips, non-native speakers; each fold tests a first language never heard in training): the same measurements</span></figcaption>
 {{table:results:l2arctic}}
 </figure>
 
-<!--RESULTS-TEXT-->
+<p><i>Traditional models.</i> On TenVoices-FSC the four MFCC models recognise between {{fsc:knn:unseen:accuracy}} (k-NN) and {{fsc:svm:unseen:accuracy}} (SVM) of the commands of unseen speakers, and between {{fsc:knn:random:accuracy}} and {{fsc:random_forest:random:accuracy}} on seen speakers. They are clearly above chance, but far from usable. <!--L2-TRAD--></p>
+<p><i>Pre-trained features.</i> With an untrained head, wav2vec 2.0 is at chance ({{fsc:w2v2_untrained:unseen:accuracy}} on TenVoices-FSC, {{l2arctic:w2v2_untrained:unseen:accuracy}} on TenVoices-L2), which confirms that the head alone carries no information. A logistic regression on the frozen, mean-pooled features already reaches {{fsc:w2v2_probe:unseen:accuracy}} and {{l2arctic:w2v2_probe:unseen:accuracy}} on unseen speakers, about three times the best MFCC model on either dataset, without changing a single weight of the pre-trained network.</p>
+<p><i>Fine-tuning.</i> <!--FINETUNE--></p>
+<p><i>Whisper.</i> Zero-shot Whisper with phrase matching is the most accurate system on both datasets: {{fsc:whisper_small:unseen:accuracy}} on TenVoices-FSC and {{l2arctic:whisper_small:unseen:accuracy}} on TenVoices-L2, with almost no difference between the two protocols, as expected for a model that never sees our training data.</p>
 
 <figure class="wide">
-<img src="../results/M1_tanvir/figures/noise_robustness_fsc.png" alt="Accuracy against the level of white noise added to the test clips">
-<figcaption><b>Figure 1.</b> Noise robustness on TenVoices-FSC: accuracy when white noise is added to the test clips, for fine-tuned wav2vec 2.0 with and without noise augmentation and for Random Forest. Left: unseen speakers (band: range of the five folds). Right: seen speakers.</figcaption>
+<img src="../images/report/overview.png" alt="Accuracy of every model on seen and unseen speakers, both datasets">
+<figcaption><b>Fig. 2.</b> Accuracy of every model on seen speakers (circles) and unseen speakers (diamonds, with 95% bootstrap intervals). Grey: MFCC models; light green: frozen wav2vec 2.0; dark green: fine-tuned wav2vec 2.0; blue: other self-supervised models; orange: Whisper.</figcaption>
 </figure>
 
+<h3>B. Seen versus unseen speakers (H1, H2)</h3>
+<p><!--SEEN-UNSEEN--></p>
+
+<h3>C. How long to fine-tune (H4)</h3>
+<p><!--EPOCHS--></p>
+
+<figure class="wide">
+<img src="../images/report/learning_curves.png" alt="Validation accuracy per epoch of the fine-tuned models">
+<figcaption><b>Fig. 3.</b> Validation accuracy after each epoch for the fine-tuned models (mean of the five folds; band: range of the folds). The learning rate follows a linear schedule over the planned number of epochs, so a shorter run is not a prefix of a longer one.</figcaption>
+</figure>
+
+<h3>D. Noise robustness (H3)</h3>
+<p><!--NOISE--></p>
+
+<figure class="wide">
+<img src="../images/report/noise.png" alt="Accuracy on unseen speakers against the level of white noise added to the test clips">
+<figcaption><b>Fig. 4.</b> Accuracy on unseen speakers when white noise is added to the test clips. Every model hears identical noisy audio.</figcaption>
+</figure>
+
+<h3>E. Whisper and non-native speech (H5)</h3>
+<p>Whisper's transcripts are less accurate on non-native speech. Its word error rate on the unseen-speaker folds is {{fsc:wer:whisper_small}} on TenVoices-FSC and {{l2arctic:wer:whisper_small}} on TenVoices-L2 (character error rate {{fsc:cer:whisper_small}} and {{l2arctic:cer:whisper_small}}). Per speaker (Fig. 5), the median WER is {{fsc:wer_median}} for the ten native speakers (range {{fsc:wer_min}}–{{fsc:wer_max}}) and {{l2arctic:wer_median}} for the ten non-native speakers ({{l2arctic:wer_min}}–{{l2arctic:wer_max}}); the one-sided Mann–Whitney U test gives p = {{h5:p}}.</p>
+<p>Within TenVoices-L2, where all ten speakers read the same sentences, the WER rises from {{l2arctic:wer_l1:hindi}} (Hindi) and {{l2arctic:wer_l1:korean}} (Korean) over {{l2arctic:wer_l1:spanish}} (Spanish) and {{l2arctic:wer_l1:mandarin}} (Mandarin) to {{l2arctic:wer_l1:vietnamese}} (Vietnamese). The Hindi and Korean speakers are thus transcribed about as accurately as the native speakers of the other dataset, and the difference between the datasets comes from three of the five first languages. These transcription errors rarely change the decision: phrase matching still selects the right sentence for {{l2arctic:whisper_small:unseen:accuracy}} of the clips, because a long sentence with a few wrong words remains closer to its own text than to any of the other 49.</p>
+
+<figure>
+<img src="../images/report/whisper_wer.png" alt="Whisper's word error rate per speaker, by dataset and first language">
+<figcaption><b>Fig. 5.</b> Word error rate of Whisper per speaker (dots) with the group median (bars): the ten native speakers of TenVoices-FSC and the ten speakers of TenVoices-L2 by first language.</figcaption>
+</figure>
+
+<h3>F. Hypotheses</h3>
+<p>Table IV gives the verdict of every hypothesis, computed by <code>support/hypotheses.py</code> exactly as fixed in advance. <!--HYPOTHESES--></p>
+
+<figure>
+<figcaption class="tab"><span class="t">TABLE IV</span><span class="d">Verdicts of the five hypotheses, each decided on its pre-set criterion (Section IV-F); p-values of the primary tests</span></figcaption>
+{{table:hypotheses}}
+</figure>
+
+<h3>G. Error analysis</h3>
+<p>The errors of the fine-tuned model are not random. Of its {{errors:fsc:w2v2_15ep_noise:n}} errors on the 1,000 unseen-speaker clips of TenVoices-FSC, the most frequent ones confuse commands that differ in a single word with the opposite meaning (Table V): "lamp off" is heard as "lamp on", and "increase" and "decrease the temperature in the bedroom" are confused in both directions. Only {{errors:fsc:w2v2_15ep_noise:same_category}} of its errors stay within the same kind of request, so most of them would trigger the wrong action in a real device. Accuracy also differs between speakers, from {{errors:fsc:w2v2_15ep_noise:speaker_min}} to {{errors:fsc:w2v2_15ep_noise:speaker_max}} of a speaker's commands; the two hardest speakers form one fold, which explains the large spread between folds in Table II.</p>
+<p>The MFCC models fail differently. The {{errors:fsc:knn:n}} errors of k-NN are spread over the whole phrase list, and two long phrases attract commands that share no word with them ("switch the lights on" is recognised as "increase the temperature in the washroom"): statistics over a whole clip say little about which words were spoken. Whisper makes {{errors:fsc:whisper_small:n}} errors on the same 1,000 clips, most often between the same pair of opposite commands about the bedroom temperature.</p>
+
+<figure>
+<figcaption class="tab"><span class="t">TABLE V</span><span class="d">Most-confused commands of fine-tuned wav2vec 2.0 on unseen speakers of TenVoices-FSC</span></figcaption>
+{{table:pairs:fsc:w2v2_15ep_noise}}
+</figure>
 
 <h2>VI. Discussion</h2>
 <!--DISCUSSION-->
