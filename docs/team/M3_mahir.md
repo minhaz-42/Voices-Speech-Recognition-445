@@ -37,7 +37,7 @@ Every one of your tasks below depends only on work that is already merged or on 
 | T37 | Literature notes ([card](#t37)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T13 | k-NN → `results/knn/fsc/` ([card](#t13)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T17 | wav2vec 2.0, 3 epochs → `results/w2v2_3ep/fsc/` ([card](#t17)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
-| T45 | HuBERT Base, 15 epochs + white noise → `results/hubert_15ep_noise/fsc/` ([card](#t45)) | — | 🟡 running | |
+| T45 | HuBERT Base, 15 epochs + white noise → `results/hubert_15ep_noise/fsc/` ([card](#t45)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T20 | Results table `support/results_table.py` ([card](#t20)) | T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T34 | Error analysis `support/error_analysis.py` on your runs ([card](#t34)) | T13 | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T40 | Hypothesis tests `support/hypotheses.py` ([card](#t40)) | T10, T20, T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
@@ -56,7 +56,9 @@ Mahir was unavailable, so Tanvir completed these M3 tasks on `main`.
 - **k-NN on MFCC features** on TenVoices-FSC: 16.0% on seen speakers and 7.5% on unseen speakers (`results/M3_mahir/knn/fsc/summary.json`), the weakest of the four traditional models.
 - **Results table generator** (`support/results_table.py`): every model on seen and unseen speakers with 95% confidence intervals, computed straight from the result files (`results/all_results.csv`, `images/all_results_table.png`).
 - **Error analysis** (`support/error_analysis.py`, `results/errors/`): for k-NN, the clearest errors are between commands that differ in one word ("… in the bathroom" recognised as "… in the washroom", 7 of 20 clips), and only 30.3% of its wrong answers stay within the same kind of request.
-- **Hypothesis tests** (`support/hypotheses.py` → `results/hypotheses.csv`) implemented exactly as fixed before the experiments, and the **analysis plan** (`docs/ANALYSIS_PLAN.md`) that explains them. On TenVoices-FSC so far: H1 holds, H2 and H3 do not; H5 holds.
+- **Hypothesis tests** (`support/hypotheses.py` → `results/hypotheses.csv`) implemented exactly as fixed before the experiments, and the **analysis plan** (`docs/ANALYSIS_PLAN.md`) that explains them. Verdicts with every run in: H1 holds on TenVoices-FSC only, H2, H3 and H4 hold on neither dataset, H5 holds.
+- **wav2vec 2.0 fine-tuned for 3 epochs** (no noise augmentation) on TenVoices-FSC: 2.0% on seen and 7.9% on unseen speakers, still at chance level (`results/M3_mahir/w2v2_3ep/fsc/summary.json`); three epochs are too few for this recipe.
+- **HuBERT Base fine-tuned for 15 epochs with white noise** on TenVoices-FSC, same script and settings as the wav2vec 2.0 run: 54.5% on seen and 54.7% on unseen speakers (`results/M3_mahir/hubert_15ep_noise/fsc/summary.json`), between WavLM Base+ (33.6%) and wav2vec 2.0 (88.5%) on unseen speakers. Its most frequent error is "volume up" recognised as "quieter" (18 clips, `results/errors/hubert_15ep_noise_fsc.md`).
 - **Literature notes** on MFCC features, the classical classifiers, speaker-independent evaluation and statistical tests (`docs/literature/classical_and_evaluation.md`, 8 checked references).
 
 ## Requests for the lead
@@ -68,7 +70,7 @@ Mahir was unavailable, so Tanvir completed these M3 tasks on `main`.
 ### 2026-12-14 · done by Tanvir (M1) on `main`, as Mahir is unavailable
 
 - **Done:** T10, T33, T37, T13, T20, T34, T40. Details, files and numbers: the handoff entry of the same date in [STATUS.md](../STATUS.md).
-- **Running:** T17 (wav2vec 2.0, 3 epochs) and T45 (HuBERT Base) on TenVoices-FSC, on Tanvir's laptop.
+- **Done later the same day:** T17 (wav2vec 2.0, 3 epochs: 0.020 on seen, 0.079 on unseen speakers) and T45 (HuBERT Base, 15 epochs + noise: 0.545 on seen, 0.547 on unseen speakers) on TenVoices-FSC, from `results/M3_mahir/<run>/fsc/summary.json`. Every M3 task is ✅.
 - **Not on a branch:** the work is committed directly to `main` under Tanvir's git identity; `dev_mahir` was never created.
 
 ## Task cards

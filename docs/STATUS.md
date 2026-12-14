@@ -59,7 +59,7 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 | T37 | Literature notes: MFCC, classical classifiers, speaker-independent evaluation | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T13 | **k-NN** with the shared runner → `results/M3_mahir/knn/fsc/` | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T17 | **wav2vec 2.0, 3 epochs** (no noise) → `results/M3_mahir/w2v2_3ep/fsc/` | — | ✅ | Tanvir (for M3) · 2026-12-14 |
-| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | — | 🟡 running | |
+| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T20 | `support/results_table.py`: every run in `results/` → `results/all_results.csv` + table image; seen vs unseen speakers, per speaker, bootstrap CIs; tested on synthetic and your own runs | T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T34 | `support/error_analysis.py`: most-confused phrase pairs, accuracy per phrase category and speaker, for any run; write-up for your own runs → `results/errors/` | T13 | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T40 | `support/hypotheses.py`: H1–H5 exactly as frozen, from whatever runs exist → `results/hypotheses.csv`; tested on synthetic results (M1 runs it on all results in T24) | T10, T20, T33 | ✅ | Tanvir (for M3) · 2026-12-14 |

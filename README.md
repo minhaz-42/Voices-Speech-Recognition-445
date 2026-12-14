@@ -123,6 +123,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 | wav2vec 2.0, 15 epochs + noise | M1 | **88.5%** (86.4–90.4) | 0.881 | 88.5 ± 10.4 | 100.0% | +11.5 |
 | wav2vec 2.0, 15 epochs | M1 | **92.8%** (91.2–94.4) | 0.927 | 92.8 ± 6.5 | 85.5% | −7.3 |
 | WavLM Base+, 15 epochs + noise | M2 | **33.6%** (30.7–36.6) | 0.354 | 33.6 ± 28.0 | 39.0% | +5.4 |
+| HuBERT Base, 15 epochs + noise | M3 | **54.7%** (51.6–57.7) | 0.524 | 54.7 ± 11.6 | 54.5% | −0.2 |
 | Whisper small, zero-shot | M1 | **98.7%** (98.0–99.3) | 0.987 | 98.7 ± 0.9 | 99.0% | +0.3 |
 
 **TenVoices-L2**: accuracy on unseen speakers (5 speaker-independent folds pooled, with the 95% bootstrap interval) and on seen speakers (random split); chance is 2%.

@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC50,volume up,FSC20,quieter,18.0,20.0,0.9,0.0,False,2.0,,,,
+confused_pair,2.0,FSC14,lamp off,FSC20,quieter,16.0,20.0,0.8,0.0,False,2.0,,,,
+confused_pair,3.0,FSC29,switch the lights off,FSC30,switch the lights on,16.0,20.0,0.8,0.0,False,1.0,,,,
+confused_pair,4.0,FSC15,lamp on,FSC20,quieter,15.0,20.0,0.75,0.0,False,2.0,,,,
+confused_pair,5.0,FSC21,resume,FSC20,quieter,15.0,20.0,0.75,0.0,False,1.0,,,,
+confused_pair,6.0,FSC49,volume mute,FSC20,quieter,15.0,20.0,0.75,0.0,True,2.0,,,,
+confused_pair,7.0,FSC04,heat down,FSC20,quieter,14.0,20.0,0.7,0.0,True,2.0,,,,
+confused_pair,8.0,FSC06,increase the heating in the bathroom,FSC10,increase the temperature in the bathroom,13.0,20.0,0.65,0.0,True,1.0,,,,
+confused_pair,9.0,FSC23,stop the music,FSC35,turn off the music,13.0,20.0,0.65,0.0,True,2.0,,,,
+confused_pair,10.0,FSC26,switch off the washroom lights,FSC28,switch on the kitchen lights,11.0,20.0,0.55,0.0,False,2.0,,,,
+category,,,,,,,,,,,,activate,260.0,140.0,0.5384615384615384
+category,,,,,,,,,,,,bring,20.0,20.0,1.0
+category,,,,,,,,,,,,change language,20.0,20.0,1.0
+category,,,,,,,,,,,,deactivate,180.0,106.0,0.5888888888888889
+category,,,,,,,,,,,,decrease,180.0,102.0,0.5666666666666667
+category,,,,,,,,,,,,increase,340.0,159.0,0.4676470588235294
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,65.0,0.65
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,60.0,0.6
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,66.0,0.66
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,49.0,0.49
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,46.0,0.46
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,50.0,0.5
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,70.0,0.7
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,38.0,0.38
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,62.0,0.62
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,41.0,0.41
