@@ -1,6 +1,16 @@
 # others/
 
-Final deliverables that are not code:
+Final deliverables that are not code. The course manual asks for these five files in this folder:
+
+| File | What |
+|---|---|
+| `final_report.pdf` | The 8-page final report (T25): `python -m support.report` |
+| `final_presentation.pptx` | The final presentation (T27, T28): `python -m support.slides_pptx` |
+| `demo_video.mp4` | The one-minute demo video (T27); committed here because the course asks for it (1.3 MB, the one exception to the 1 MB rule) |
+| `update_report.pdf` | The two-page project update report (12th class) |
+| `update_presentation.pptx` | The project update presentation (12th class) |
+
+Sources and generated files:
 
 - `poster.html`: the poster source (**T39**, **T27**, M4); its rendered image is `images/poster.png`, shown at the top of the README,
 - the report (**T25**, M1),
