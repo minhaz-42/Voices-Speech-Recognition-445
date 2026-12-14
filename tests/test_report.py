@@ -114,6 +114,24 @@ class TestReport(unittest.TestCase):
             self.assertEqual((values["voices:english:n"][0], values["voices:any:n"][0]), ("2", "1"))
             self.assertEqual(rp.voice_check_values(Path(tmp) / "nothing"), {})
 
+    def test_training_values(self):
+        """Three folds of an 8-epoch run: kept epochs 8, 7 and 1; last training losses 2.0, 3.0, 4.0."""
+        curve = lambda last: [{"epoch": e, "train_loss": 5.0} for e in range(1, 8)] + [{"epoch": 8, "train_loss": last}]  # noqa: E731
+        summary = {"splits": {"random": {"best_epoch": 8, "curve": curve(1.0)},
+                              "fold1": {"best_epoch": 8, "curve": curve(2.0)},
+                              "fold2": {"best_epoch": 7, "curve": curve(3.0)},
+                              "fold3": {"best_epoch": 1, "curve": curve(4.0)}}}
+        values = rp.training_values("w2v2_8ep_noise", "fsc", summary, "x.json")
+        self.assertEqual(values["fsc:w2v2_8ep_noise:final_loss"][0], "3.00")
+        self.assertEqual(values["fsc:w2v2_8ep_noise:late_folds"][0], "2 of 3")
+        self.assertEqual(values["fsc:w2v2_8ep_noise:stuck_folds"][0], "1 of 3")
+        self.assertEqual(rp.training_values("svm", "fsc", {"splits": {"fold1": {"params": {}}}}, "x.json"), {})
+
+    def test_clean_audio_cost_of_noise_training(self):
+        values = {"fsc:noise:w2v2_15ep_noise:clean": ("88.5%", "a.csv"), "fsc:noise:w2v2_15ep:clean": ("92.8%", "b.csv")}
+        self.assertEqual(rp.noise_cost_values(values)["fsc:noise:clean_loss"][0], "4.3")
+        self.assertEqual(rp.noise_cost_values({}), {})
+
     def test_formatting(self):
         self.assertEqual(rp._points(-0.073), "−7.3")
         self.assertEqual(rp._points(0.115), "+11.5")
@@ -169,7 +187,8 @@ class TestReport(unittest.TestCase):
         self.assertIn("Whisper small, zero-shot", self.tables["table:results:l2arctic"][0])
         hypotheses = self.tables["table:hypotheses"][0]
         self.assertIn("<td>H1</td><td>FSC</td>", hypotheses)
-        self.assertIn("<td>does not hold</td>", hypotheses)
+        self.assertIn("<td>−3.3</td><td>–</td><td>no</td>", hypotheses)
+        self.assertIn("<td>pending</td>", hypotheses)
         self.assertIn("<td>H5</td><td>L2 vs FSC</td>", hypotheses)
         noise = self.tables["table:noise:fsc"][0]
         self.assertIn("<th>5 dB</th>", noise)

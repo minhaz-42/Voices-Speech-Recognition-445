@@ -171,6 +171,7 @@ def collect_values(cfg: dict[str, Any] | None = None) -> Values:
                 key = str(r.l1).lower().split(" ")[0]
                 values[f"{run.dataset}:wer_l1:{key}"] = (_pct(r.wer), _relative(l1_file))
         summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+        values.update(training_values(run.run, run.dataset, summary, _relative(folder / "summary.json")))
         cer = (summary.get("error_rates_pooled_folds") or {}).get("cer")
         if cer is not None:
             values[f"{run.dataset}:cer:{run.run}"] = (_pct(cer), _relative(folder / "summary.json"))
@@ -182,7 +183,42 @@ def collect_values(cfg: dict[str, Any] | None = None) -> Values:
 
     for path in sorted((root / "errors").glob("*.csv")) if (root / "errors").exists() else []:
         values.update(error_values(path, cfg))
+    values.update(noise_cost_values(values))
     return values
+
+
+def training_values(run: str, dataset: str, summary: dict[str, Any], source: str) -> Values:
+    """How far a fine-tuned run got, from the learning curves of its folds in ``summary.json``.
+
+    ``{{fsc:w2v2_15ep_noise:final_loss}}``: training loss of the last epoch, mean of the folds;
+    ``{{fsc:w2v2_15ep_noise:late_folds}}``: in how many folds the kept epoch is in the last
+    quarter of the run, as ``4 of 5``; ``{{fsc:w2v2_8ep_noise:stuck_folds}}``: in how many
+    folds the kept model is the one of epoch 1 (it never improved on validation data).
+    """
+    folds = [(summary.get("splits") or {}).get(name) or {} for name in ("fold1", "fold2", "fold3", "fold4", "fold5")]
+    folds = [f for f in folds if f.get("curve") and f["curve"][-1].get("train_loss") is not None]   # trained runs only
+    if not folds:
+        return {}
+    base = f"{dataset}:{run}"
+    epochs = max(len(f["curve"]) for f in folds)
+    losses = [float(f["curve"][-1]["train_loss"]) for f in folds]
+    late = sum(int(f.get("best_epoch", 0)) > 0.75 * epochs for f in folds)
+    stuck = sum(int(f.get("best_epoch", 0)) == 1 for f in folds)
+    return {f"{base}:final_loss": (f"{sum(losses) / len(losses):.2f}", source),
+            f"{base}:late_folds": (f"{late} of {len(folds)}", source),
+            f"{base}:stuck_folds": (f"{stuck} of {len(folds)}", source)}
+
+
+def noise_cost_values(values: Values) -> Values:
+    """``{{fsc:noise:clean_loss}}``: points lost on clean audio by training with noise (unseen speakers)."""
+    out: Values = {}
+    for dataset in ("fsc", "l2arctic"):
+        with_noise = values.get(f"{dataset}:noise:w2v2_15ep_noise:clean")
+        without = values.get(f"{dataset}:noise:w2v2_15ep:clean")
+        if with_noise and without:
+            loss = float(without[0].rstrip("%")) - float(with_noise[0].rstrip("%"))
+            out[f"{dataset}:noise:clean_loss"] = (f"{loss:.1f}", with_noise[1])
+    return out
 
 
 def error_values(path: Path, cfg: dict[str, Any]) -> Values:
@@ -244,22 +280,23 @@ def results_table_html(table: pd.DataFrame, dataset: str) -> str:
 
 
 MEASURES = {  # what the "effect" of each hypothesis is, in words
-    "H1": "accuracy: fine-tuned − best MFCC",
-    "H2": "drop: best MFCC − fine-tuned",
-    "H3": "smaller gain at 10 and 5 dB",
-    "H4": "gain 3→8 − gain 8→15 epochs",
+    "H1": "accuracy: fine-tuned − MFCC",
+    "H2": "drop: MFCC − fine-tuned",
+    "H3": "smaller gain at 10, 5 dB",
+    "H4": "gain 3→8 − gain 8→15",
     "H5": "median WER: L2 − FSC",
 }
+HOLDS = {"pass": "yes", "fail": "no", "not yet computable": "pending"}
 
 
 def hypotheses_table_html(table: pd.DataFrame) -> str:
-    """One row per hypothesis and dataset: what is measured, its value, the p-value, the verdict."""
+    """One row per hypothesis and dataset: what is measured, its value, the p-value, whether it holds."""
     rows = []
     for _, r in table.iterrows():
         dataset = " vs ".join(DATASET_NAMES.get(d, d).replace("TenVoices-", "") for d in str(r["dataset"]).split(" vs "))
         rows.append([r["hypothesis"], dataset, MEASURES.get(str(r["hypothesis"]), ""), _cell(r["effect"], _points),
-                     _cell(r["p_value"], lambda p: _p_value(float(p))), VERDICTS.get(str(r["verdict"]), str(r["verdict"]))])
-    return _html_table(["", "Dataset", "Measure (points)", "Value", "p", "Verdict"], rows, "hypotheses")
+                     _cell(r["p_value"], lambda p: _p_value(float(p))), HOLDS.get(str(r["verdict"]), str(r["verdict"]))])
+    return _html_table(["", "Data", "Measure (points)", "Value", "p", "Holds"], rows, "hypotheses")
 
 
 def noise_table_html(root: Path, dataset: str) -> str:
