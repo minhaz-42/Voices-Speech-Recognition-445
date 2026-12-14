@@ -1,0 +1,43 @@
+file,voice,language,spoken,mode,recognizer,expected,phrase_id,text,score,transcript,whisper_language,correct
+Samantha - English (US).wav,Samantha,English (US),turn the lights on,english,w2v2_15ep,FSC41,FSC41,turn the lights on,0.2055,,,True
+Samantha - English (US).wav,Samantha,English (US),turn the lights on,english,random_forest,FSC41,FSC18,play the music,0.09,,,False
+Samantha - English (US).wav,Samantha,English (US),turn the lights on,english,whisper_small,FSC41,FSC41,turn the lights on,1.0,Turn the lights on.,en,True
+Daniel - English (UK).wav,Daniel,English (UK),turn off the music,english,w2v2_15ep,FSC35,FSC35,turn off the music,0.1838,,,True
+Daniel - English (UK).wav,Daniel,English (UK),turn off the music,english,random_forest,FSC35,FSC17,make the music softer,0.0635,,,False
+Daniel - English (UK).wav,Daniel,English (UK),turn off the music,english,whisper_small,FSC35,FSC35,turn off the music,1.0,Turn off the music.,en,True
+Karen - English (Australia).wav,Karen,English (Australia),increase the temperature in the bedroom,english,w2v2_15ep,FSC11,FSC11,increase the temperature in the bedroom,0.1443,,,True
+Karen - English (Australia).wav,Karen,English (Australia),increase the temperature in the bedroom,english,random_forest,FSC11,FSC09,increase the temperature,0.1072,,,False
+Karen - English (Australia).wav,Karen,English (Australia),increase the temperature in the bedroom,english,whisper_small,FSC11,FSC11,increase the temperature in the bedroom,1.0,Increase the temperature in the bedroom.,en,True
+Rishi - English (India).wav,Rishi,English (India),switch on the kitchen lights,english,w2v2_15ep,FSC28,FSC28,switch on the kitchen lights,0.2023,,,True
+Rishi - English (India).wav,Rishi,English (India),switch on the kitchen lights,english,random_forest,FSC28,FSC01,bring my shoes,0.0939,,,False
+Rishi - English (India).wav,Rishi,English (India),switch on the kitchen lights,english,whisper_small,FSC28,FSC28,switch on the kitchen lights,1.0,Switch on the kitchen lights.,en,True
+Moira - English (Ireland).wav,Moira,English (Ireland),stop the music,english,w2v2_15ep,FSC23,FSC23,stop the music,0.168,,,True
+Moira - English (Ireland).wav,Moira,English (Ireland),stop the music,english,random_forest,FSC23,FSC01,bring my shoes,0.1348,,,False
+Moira - English (Ireland).wav,Moira,English (Ireland),stop the music,english,whisper_small,FSC23,FSC23,stop the music,1.0,Stop the music.,en,True
+Tessa - English (South Africa).wav,Tessa,English (South Africa),turn down the volume,english,w2v2_15ep,FSC33,FSC33,turn down the volume,0.3091,,,True
+Tessa - English (South Africa).wav,Tessa,English (South Africa),turn down the volume,english,random_forest,FSC33,FSC13,kitchen lights on,0.0652,,,False
+Tessa - English (South Africa).wav,Tessa,English (South Africa),turn down the volume,english,whisper_small,FSC33,FSC33,turn down the volume,1.0,Turn down the volume.,en,True
+Mónica - Spanish.wav,Mónica,Spanish,Apaga la música,any,w2v2_15ep,FSC35,FSC09,increase the temperature,0.0642,,,False
+Mónica - Spanish.wav,Mónica,Spanish,Apaga la música,any,random_forest,FSC35,FSC43,turn the temperature down,0.0737,,,False
+Mónica - Spanish.wav,Mónica,Spanish,Apaga la música,any,whisper_small,FSC35,FSC35,turn off the music,1.0,Turn off the music.,es,True
+Thomas - French.wav,Thomas,French,Augmente la température,any,w2v2_15ep,FSC09,FSC46,turn up the temperature,0.0806,,,False
+Thomas - French.wav,Thomas,French,Augmente la température,any,random_forest,FSC09,FSC35,turn off the music,0.0504,,,False
+Thomas - French.wav,Thomas,French,Augmente la température,any,whisper_small,FSC09,FSC09,increase the temperature,0.6667,increases the temperature.,fr,True
+Anna - German.wav,Anna,German,Stoppe die Musik,any,w2v2_15ep,FSC23,FSC23,stop the music,0.15,,,True
+Anna - German.wav,Anna,German,Stoppe die Musik,any,random_forest,FSC23,FSC32,thats too quiet,0.1,,,False
+Anna - German.wav,Anna,German,Stoppe die Musik,any,whisper_small,FSC23,FSC23,stop the music,1.0,Stop the music!,de,True
+Lekha - Hindi.wav,Lekha,Hindi,संगीत बंद करो,any,w2v2_15ep,FSC35,FSC16,lights off in the bedroom,0.1144,,,False
+Lekha - Hindi.wav,Lekha,Hindi,संगीत बंद करो,any,random_forest,FSC35,FSC09,increase the temperature,0.071,,,False
+Lekha - Hindi.wav,Lekha,Hindi,संगीत बंद करो,any,whisper_small,FSC35,FSC23,stop the music,0.6667,Stop music,ms,False
+Piya - Bengali.wav,Piya,Bengali,তাপমাত্রা বাড়াও,any,w2v2_15ep,FSC09,FSC24,switch off the lamp,0.1071,,,False
+Piya - Bengali.wav,Piya,Bengali,তাপমাত্রা বাড়াও,any,random_forest,FSC09,FSC32,thats too quiet,0.0643,,,False
+Piya - Bengali.wav,Piya,Bengali,তাপমাত্রা বাড়াও,any,whisper_small,FSC09,FSC09,increase the temperature,1.0,increase the temperature,hi,True
+Kyoko - Japanese.wav,Kyoko,Japanese,音楽を止めて,any,w2v2_15ep,FSC23,FSC35,turn off the music,0.108,,,False
+Kyoko - Japanese.wav,Kyoko,Japanese,音楽を止めて,any,random_forest,FSC23,FSC32,thats too quiet,0.0621,,,False
+Kyoko - Japanese.wav,Kyoko,Japanese,音楽を止めて,any,whisper_small,FSC23,FSC23,stop the music,0.6667,Stop music,ja,True
+Majed - Arabic.wav,Majed,Arabic,أوقف الموسيقى,any,w2v2_15ep,FSC23,FSC02,change the language,0.0605,,,False
+Majed - Arabic.wav,Majed,Arabic,أوقف الموسيقى,any,random_forest,FSC23,FSC32,thats too quiet,0.0667,,,False
+Majed - Arabic.wav,Majed,Arabic,أوقف الموسيقى,any,whisper_small,FSC23,FSC17,make the music softer,0.25,Music stopped,ar,False
+Tingting - Chinese (Mandarin).wav,Tingting,Chinese (Mandarin),把音乐关掉,any,w2v2_15ep,FSC35,FSC39,turn the heat up,0.0866,,,False
+Tingting - Chinese (Mandarin).wav,Tingting,Chinese (Mandarin),把音乐关掉,any,random_forest,FSC35,FSC04,heat down,0.1107,,,False
+Tingting - Chinese (Mandarin).wav,Tingting,Chinese (Mandarin),把音乐关掉,any,whisper_small,FSC35,FSC35,turn off the music,1.0,Turn off the music.,zh,True
