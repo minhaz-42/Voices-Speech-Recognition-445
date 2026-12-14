@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0079,It was a large canoe,arctic_a0102,He will follow us soon,9.0,10.0,0.9,0.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0069,It was his intention to return to Eileen and her father,arctic_a0095,A big canvas tent was the first thing to come within his vision,5.0,10.0,0.5,0.0,True,12.0,,,,
+confused_pair,3.0,arctic_a0118,Pierre obeys me when we are together,arctic_a0101,You you would not keep the truth from me,5.0,10.0,0.5,0.0,True,9.0,,,,
+confused_pair,4.0,arctic_a0015,It's the aurora borealis,arctic_a0102,He will follow us soon,4.0,10.0,0.4,0.0,True,5.0,,,,
+confused_pair,5.0,arctic_a0044,Her own betrayal of herself was like tonic to Philip,arctic_a0071,What was the object of your little sensation,3.0,10.0,0.3,0.0,True,10.0,,,,
+confused_pair,6.0,arctic_a0059,His immaculate appearance was gone,arctic_a0110,Much replied Jeanne as tersely,3.0,10.0,0.3,0.0,True,5.0,,,,
+confused_pair,7.0,arctic_a0075,There has been a change she interrupted him,arctic_a0109,Do you know that you are shaking my confidence in you,3.0,10.0,0.3,0.0,True,11.0,,,,
+confused_pair,8.0,arctic_a0025,I was about to do this when cooler judgment prevailed,arctic_a0115,He had no excuse for the feelings which were aroused in him,2.0,10.0,0.2,0.0,True,12.0,,,,
+confused_pair,9.0,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,arctic_a0010,I'm playing a single hand in what looks like a losing game,2.0,10.0,0.2,0.0,True,11.0,,,,
+confused_pair,10.0,arctic_a0048,He looked at the handkerchief more closely,arctic_a0063,Yes it was a man who asked a stranger,2.0,10.0,0.2,0.0,True,9.0,,,,
+category,,,,,,,,,,,,sentence,500.0,400.0,0.8
+speaker,,,,,,,,,,,,ASI,50.0,37.0,0.74
+speaker,,,,,,,,,,,,BWC,50.0,43.0,0.86
+speaker,,,,,,,,,,,,EBVS,50.0,44.0,0.88
+speaker,,,,,,,,,,,,HJK,50.0,27.0,0.54
+speaker,,,,,,,,,,,,HQTV,50.0,42.0,0.84
+speaker,,,,,,,,,,,,LXC,50.0,43.0,0.86
+speaker,,,,,,,,,,,,NJS,50.0,47.0,0.94
+speaker,,,,,,,,,,,,PNV,50.0,42.0,0.84
+speaker,,,,,,,,,,,,TNI,50.0,40.0,0.8
+speaker,,,,,,,,,,,,YKWK,50.0,35.0,0.7
+l1,,,,,,,,,,,,Hindi,100.0,77.0,0.77
+l1,,,,,,,,,,,,Korean,100.0,62.0,0.62
+l1,,,,,,,,,,,,Mandarin,100.0,86.0,0.86
+l1,,,,,,,,,,,,Spanish,100.0,91.0,0.91
+l1,,,,,,,,,,,,Vietnamese,100.0,84.0,0.84

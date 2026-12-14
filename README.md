@@ -138,6 +138,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 | wav2vec 2.0, 3 epochs | M3 | **4.4%** (2.8–6.2) | 0.020 | 4.4 ± 1.1 | 3.0% | −1.4 |
 | wav2vec 2.0, 8 epochs + noise | M2 | **13.4%** (10.4–16.4) | 0.088 | 13.4 ± 3.1 | 14.0% | +0.6 |
 | wav2vec 2.0, 15 epochs + noise | M1 | **30.8%** (26.8–35.0) | 0.256 | 30.8 ± 12.2 | 52.0% | +21.2 |
+| wav2vec 2.0, 15 epochs | M1 | **80.0%** (76.4–83.4) | 0.792 | 80.0 ± 11.2 | 79.0% | −1.0 |
 | Whisper small, zero-shot | M1 | **99.6%** (99.0–100.0) | 0.996 | 99.6 ± 0.5 | 100.0% | +0.4 |
 
 **Hypotheses** (fixed before any model was trained; decided by `python -m support.hypotheses`):

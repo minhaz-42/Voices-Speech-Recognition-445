@@ -89,6 +89,16 @@ l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",NJS,50,11,0.22
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",PNV,50,11,0.22
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",TNI,50,20,0.4
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",YKWK,50,18,0.36
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",ASI,50,37,0.74
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",BWC,50,43,0.86
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",EBVS,50,44,0.88
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",HJK,50,27,0.54
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",HQTV,50,42,0.84
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",LXC,50,43,0.86
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",NJS,50,47,0.94
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",PNV,50,42,0.84
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",TNI,50,40,0.8
+l2arctic,w2v2_15ep,"wav2vec 2.0, 15 epochs",YKWK,50,35,0.7
 l2arctic,whisper_small,"Whisper small, zero-shot",ASI,50,50,1.0
 l2arctic,whisper_small,"Whisper small, zero-shot",BWC,50,50,1.0
 l2arctic,whisper_small,"Whisper small, zero-shot",EBVS,50,50,1.0
