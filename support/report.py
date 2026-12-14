@@ -15,8 +15,11 @@ numbers and tables; this module fills them from the result files and renders the
 - whole tables: ``{{table:results:fsc}}``, ``{{table:hypotheses}}``, ``{{table:noise:fsc}}``,
   ``{{table:wer_l1}}``, ``{{table:pairs:fsc:w2v2_15ep_noise}}``.
 
+The first-page header (``{{course:code}}``, ``{{course:section}}``, ``{{course:group}}``,
+``{{member:m1:id}}`` …) comes from the ``course`` and ``team`` sections of the config.
+
 A number whose run does not exist yet becomes ``TBD``. ``others/report_numbers.md`` lists
-every number used with the file it comes from.
+every number used with the file it comes from. Output: ``others/final_report.pdf``.
 
 Usage::
 
@@ -37,7 +40,7 @@ import pandas as pd
 from support.config import PROJECT_ROOT, load_config, resolve_path
 from support.results_table import DATASET_NAMES, RUN_NAMES, run_name
 
-TEMPLATE, FILLED, PDF, NUMBERS = "report.template.html", "report.html", "report.pdf", "report_numbers.md"
+TEMPLATE, FILLED, PDF, NUMBERS = "report.template.html", "report.html", "final_report.pdf", "report_numbers.md"
 VERDICTS = {"pass": "holds", "fail": "does not hold", "not yet computable": "not yet computable"}
 Values = dict[str, tuple[str, str]]
 
@@ -67,6 +70,23 @@ def _hypothesis_key(row: pd.Series) -> str:
     """``h1:fsc`` for H1–H4, ``h5`` for the one hypothesis that compares the datasets."""
     name = str(row["hypothesis"]).lower()
     return name if " vs " in str(row["dataset"]) else f"{name}:{row['dataset']}"
+
+
+def course_values(cfg: dict[str, Any], source: str = "configs/config.yaml") -> Values:
+    """The first-page header: course code, section, group number and every member's student ID.
+
+    Keys ``course:code``, ``course:section``, ``course:group``, ``course:instructor`` and
+    ``member:m1:id`` … from the ``course`` and ``team`` sections of the config; a value that
+    is not filled in yet is left out, so the report shows ``TBD``.
+    """
+    values: Values = {}
+    for key, value in (cfg.get("course") or {}).items():
+        if value not in (None, ""):
+            values[f"course:{key}"] = (str(value), source)
+    for member in cfg.get("team") or []:
+        if member.get("student_id") not in (None, ""):
+            values[f"member:{str(member['slot']).lower()}:id"] = (str(member["student_id"]), source)
+    return values
 
 
 def results_values(table: pd.DataFrame, source: str) -> Values:
@@ -113,6 +133,7 @@ def collect_values(cfg: dict[str, Any] | None = None) -> Values:
     cfg = cfg if cfg is not None else load_config()
     root = resolve_path(cfg, "results")
     values = presentation_values(root)
+    values.update(course_values(cfg))
 
     if (root / "all_results.csv").exists():
         values.update(results_values(pd.read_csv(root / "all_results.csv"), _relative(root / "all_results.csv")))
@@ -294,7 +315,7 @@ def numbers_markdown(used: list[dict[str, Any]]) -> str:
     """The numbers checklist of the report: every placeholder used, its value and its source file."""
     lines = ["# Numbers in the report", "",
              "Written by `python -m support.report`; do not edit by hand. Every number and table of "
-             "`others/report.pdf` with the file it comes from.", "",
+             "`others/final_report.pdf` with the file it comes from.", "",
              "| Placeholder | Value | Source |", "|---|---|---|"]
     for row in used:
         value = "(table)" if row["key"].startswith("table:") else row["value"]

@@ -89,6 +89,16 @@ class TestReport(unittest.TestCase):
     def value(self, key):
         return self.values[key][0]
 
+    def test_course_header_comes_from_the_config(self):
+        cfg = {"course": {"code": "ABC123", "section": 2, "group": None, "instructor": ""},
+               "team": [{"slot": "M1", "student_id": 1234567890}, {"slot": "M2", "student_id": None}]}
+        values = rp.course_values(cfg)
+        self.assertEqual(values["course:code"][0], "ABC123")
+        self.assertEqual(values["course:section"][0], "2")
+        self.assertEqual(values["member:m1:id"][0], "1234567890")
+        self.assertNotIn("course:group", values)        # not filled in yet: the report shows TBD
+        self.assertNotIn("member:m2:id", values)
+
     def test_formatting(self):
         self.assertEqual(rp._points(-0.073), "−7.3")
         self.assertEqual(rp._points(0.115), "+11.5")
