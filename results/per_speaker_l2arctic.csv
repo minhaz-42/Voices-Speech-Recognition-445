@@ -69,6 +69,16 @@ l2arctic,w2v2_3ep,"wav2vec 2.0, 3 epochs",NJS,50,1,0.02
 l2arctic,w2v2_3ep,"wav2vec 2.0, 3 epochs",PNV,50,3,0.06
 l2arctic,w2v2_3ep,"wav2vec 2.0, 3 epochs",TNI,50,3,0.06
 l2arctic,w2v2_3ep,"wav2vec 2.0, 3 epochs",YKWK,50,2,0.04
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",ASI,50,3,0.06
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",BWC,50,9,0.18
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",EBVS,50,5,0.1
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",HJK,50,5,0.1
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",HQTV,50,3,0.06
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",LXC,50,9,0.18
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",NJS,50,7,0.14
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",PNV,50,7,0.14
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",TNI,50,12,0.24
+l2arctic,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",YKWK,50,7,0.14
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",ASI,50,10,0.2
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",BWC,50,23,0.46
 l2arctic,w2v2_15ep_noise,"wav2vec 2.0, 15 epochs + noise",EBVS,50,11,0.22

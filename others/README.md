@@ -98,7 +98,7 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `fsc:w2v2_3ep:unseen:accuracy` | 7.9% | `results/M3_mahir/w2v2_3ep/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `h4:fsc:verdict` | does not hold | `results/hypotheses.csv` |
-| `h4:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
+| `h4:l2arctic:verdict` | does not hold | `results/hypotheses.csv` |
 | `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
 | `fsc:hubert_15ep_noise:unseen:accuracy` | TBD | not merged yet |

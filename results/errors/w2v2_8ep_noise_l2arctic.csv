@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0079,It was a large canoe,arctic_a0102,He will follow us soon,7.0,10.0,0.7,0.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0082,His face was streaming with blood,arctic_a0101,You you would not keep the truth from me,6.0,10.0,0.6,0.0,True,9.0,,,,
+confused_pair,3.0,arctic_a0015,It's the aurora borealis,arctic_a0102,He will follow us soon,5.0,10.0,0.5,0.0,True,5.0,,,,
+confused_pair,4.0,arctic_a0063,Yes it was a man who asked a stranger,arctic_a0110,Much replied Jeanne as tersely,5.0,10.0,0.5,1.0,True,9.0,,,,
+confused_pair,5.0,arctic_a0086,Death had come with terrible suddenness,arctic_a0110,Much replied Jeanne as tersely,5.0,10.0,0.5,0.0,True,6.0,,,,
+confused_pair,6.0,arctic_a0150,Goodbye Pierre he shouted,arctic_a0102,He will follow us soon,5.0,10.0,0.5,0.0,True,5.0,,,,
+confused_pair,7.0,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,arctic_a0011,If I ever needed a fighter in my life I need one now,4.0,10.0,0.4,0.0,True,12.0,,,,
+confused_pair,8.0,arctic_a0057,I have no idea replied Philip,arctic_a0028,Robbery bribery fraud,4.0,10.0,0.4,0.0,True,6.0,,,,
+confused_pair,9.0,arctic_a0059,His immaculate appearance was gone,arctic_a0110,Much replied Jeanne as tersely,4.0,10.0,0.4,0.0,True,5.0,,,,
+confused_pair,10.0,arctic_a0062,The men stared into each other's face,arctic_a0110,Much replied Jeanne as tersely,4.0,10.0,0.4,0.0,True,7.0,,,,
+category,,,,,,,,,,,,sentence,500.0,67.0,0.134
+speaker,,,,,,,,,,,,ASI,50.0,3.0,0.06
+speaker,,,,,,,,,,,,BWC,50.0,9.0,0.18
+speaker,,,,,,,,,,,,EBVS,50.0,5.0,0.1
+speaker,,,,,,,,,,,,HJK,50.0,5.0,0.1
+speaker,,,,,,,,,,,,HQTV,50.0,3.0,0.06
+speaker,,,,,,,,,,,,LXC,50.0,9.0,0.18
+speaker,,,,,,,,,,,,NJS,50.0,7.0,0.14
+speaker,,,,,,,,,,,,PNV,50.0,7.0,0.14
+speaker,,,,,,,,,,,,TNI,50.0,12.0,0.24
+speaker,,,,,,,,,,,,YKWK,50.0,7.0,0.14
+l1,,,,,,,,,,,,Hindi,100.0,15.0,0.15
+l1,,,,,,,,,,,,Korean,100.0,12.0,0.12
+l1,,,,,,,,,,,,Mandarin,100.0,18.0,0.18
+l1,,,,,,,,,,,,Spanish,100.0,12.0,0.12
+l1,,,,,,,,,,,,Vietnamese,100.0,10.0,0.1

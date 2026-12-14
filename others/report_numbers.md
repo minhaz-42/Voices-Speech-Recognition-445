@@ -56,6 +56,8 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:stuck_folds` | 2 of 5 | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `fsc:w2v2_15ep_noise:late_folds` | 5 of 5 | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
+| `l2arctic:w2v2_3ep:unseen:accuracy` | 4.4% | `results/M3_mahir/w2v2_3ep/l2arctic/summary.json` |
+| `l2arctic:w2v2_8ep_noise:unseen:accuracy` | 13.4% | `results/M2_rabbi/w2v2_8ep_noise/l2arctic/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
 | `fsc:hubert_15ep_noise:unseen:accuracy` | TBD | not measured yet |
 | `fsc:noise:w2v2_15ep_noise:10` | 82.1% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
