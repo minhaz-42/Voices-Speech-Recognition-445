@@ -2,7 +2,7 @@
 
 Every function draws on a :class:`matplotlib.figure.Figure` (not ``pyplot``), like
 ``plot_confusion_matrix`` in ``support/metrics.py``, so the code works in scripts,
-tests and the Gradio demo. Each function returns the figure; an optional ``path``
+tests and the demo. Each function returns the figure; an optional ``path``
 saves it as a 150 dpi PNG and creates the folder.
 
 Usage::

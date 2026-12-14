@@ -1,75 +1,121 @@
-"""Tests for app.py (the Gradio demo), with synthetic int16 microphone audio."""
+"""Tests for app.py (the Earshot demo website), with synthetic audio and a small saved SVM."""
 
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
 import numpy as np
+import soundfile as sf
 
 import app
-from support.inference import load_recognizer
+from support.inference import WhisperRecognizer, load_recognizer
 from tests.test_inference import PITCHES, save_classical_model, tone
 
 
 def mic_clip(sample_rate=48000, speech_s=1.0, pad_s=0.3):
-    """int16 audio as the microphone widget returns it: silence, a tone, silence."""
+    """int16 audio as a microphone gives it: silence, a tone, silence."""
     t = np.arange(int(speech_s * sample_rate)) / sample_rate
-    tone = 0.3 * np.sin(2 * np.pi * 440.0 * t)
+    wave = 0.3 * np.sin(2 * np.pi * 440.0 * t)
     pad = np.zeros(int(pad_s * sample_rate))
-    return (np.concatenate([pad, tone, pad]) * 32767).astype(np.int16)
+    return (np.concatenate([pad, wave, pad]) * 32767).astype(np.int16)
+
+
+def wav_bytes(samples, sample_rate):
+    """The clip as the bytes of a WAV file, as the page sends it."""
+    buffer = io.BytesIO()
+    sf.write(buffer, samples, sample_rate, format="WAV")
+    return buffer.getvalue()
+
+
+class FakeTranscriber:
+    """Stands in for Whisper: fixed English text, and a fixed translation with its language."""
+
+    def __call__(self, clips):
+        return ["Turn the lights on." for _ in clips]
+
+    def translate(self, clip):
+        return "Stop the music.", "es"
 
 
 class TestProcessAudio(unittest.TestCase):
-    def test_no_audio_gives_message_and_no_figure(self):
-        processed, figure, info = app.process_audio(None)
-        self.assertIsNone(processed)
-        self.assertIsNone(figure)
-        self.assertEqual(info, app.EMPTY_MESSAGE)
-
     def test_empty_audio_gives_message(self):
-        processed, figure, info = app.process_audio((16000, np.zeros(0, dtype=np.int16)))
-        self.assertIsNone(figure)
-        self.assertEqual(info, app.EMPTY_MESSAGE)
+        processed, facts = app.process_audio(np.zeros(0, dtype=np.int16), 16000)
+        self.assertIsNone(processed)
+        self.assertIn("No audio", facts["message"])
 
     def test_microphone_clip_is_processed(self):
-        processed, figure, info = app.process_audio((48000, mic_clip()))
-        rate, samples = processed
-        self.assertEqual(rate, 16000)
-        self.assertEqual(samples.dtype, np.float32)
-        self.assertAlmostEqual(samples.size / rate, 1.2, delta=0.1)  # 1 s tone + 0.1 s margins, not padded
-        self.assertEqual(len(figure.axes), 4)
-        self.assertIn("48 kHz", info)
-        self.assertIn("dBFS", info)
+        processed, facts = app.process_audio(mic_clip(), 48000)
+        self.assertEqual(processed.dtype, np.float32)
+        self.assertEqual(facts["sample_rate"], 16000)
+        self.assertAlmostEqual(facts["speech_s"], 1.2, delta=0.1)  # 1 s tone + 0.1 s margins, not padded
+        self.assertEqual(facts["input_khz"], 48.0)
+        self.assertAlmostEqual(facts["input_s"], 1.6, delta=0.01)
+        self.assertLessEqual(facts["peak_dbfs"], 0.0)
 
     def test_stereo_clip_is_processed(self):
         clip = mic_clip(44100)
-        processed, figure, _ = app.process_audio((44100, np.stack([clip, clip], axis=1)))
-        self.assertEqual(processed[0], 16000)
-        self.assertEqual(len(figure.axes), 4)
+        processed, facts = app.process_audio(np.stack([clip, clip], axis=1), 44100)
+        self.assertEqual(processed.ndim, 1)
+        self.assertEqual(facts["sample_rate"], 16000)
 
     def test_too_long_clip_gives_message(self):
-        processed, figure, info = app.process_audio((16000, mic_clip(16000, speech_s=7.0)))
+        processed, facts = app.process_audio(mic_clip(16000, speech_s=7.0), 16000)
         self.assertIsNone(processed)
-        self.assertIsNone(figure)
-        self.assertIn("6 s", info)
+        self.assertIn("6 s", facts["message"])
 
     def test_silent_clip_gives_message(self):
-        processed, figure, info = app.process_audio((16000, np.zeros(16000, dtype=np.int16)))
-        self.assertIsNone(figure)
-        self.assertIn("silent", info)
+        processed, facts = app.process_audio(np.zeros(16000, dtype=np.int16), 16000)
+        self.assertIsNone(processed)
+        self.assertIn("silent", facts["message"])
+
+    def test_signal_views_fit_the_page(self):
+        processed, facts = app.process_audio(mic_clip(speech_s=3.0), 48000)
+        views = app.signal_views(processed, 16000, columns=100)
+        self.assertEqual(len(views["waveform"]), 100)
+        self.assertTrue(all(low <= high for low, high in views["waveform"]))
+        self.assertEqual(len(views["logmel"]), 40)            # n_mels of the config
+        self.assertEqual(len(views["mfcc"]), 12)              # 13 coefficients without the first
+        self.assertEqual(len(views["logmel"][0]), 100)
+        flat = [v for row in views["logmel"] + views["mfcc"] for v in row]
+        self.assertTrue(0 <= min(flat) and max(flat) <= 255)
+        self.assertAlmostEqual(views["seconds"], facts["speech_s"], delta=0.01)
+
+    def test_read_audio_bytes(self):
+        samples, rate = app.read_audio_bytes(wav_bytes(mic_clip(22050), 22050))
+        self.assertEqual(rate, 22050)
+        self.assertEqual(samples.size, mic_clip(22050).size)
+        with self.assertRaises(ValueError):
+            app.read_audio_bytes(b"this is not audio")
 
 
-class TestApp(unittest.TestCase):
+class TestPhrasesAndResults(unittest.TestCase):
     def test_phrase_table_has_the_50_commands(self):
         rows = app.phrase_table()
         self.assertEqual(len(rows), 50)
-        self.assertEqual(rows[0][0], "FSC01")
+        self.assertEqual(rows[0]["phrase_id"], "FSC01")
+        self.assertIn("category", rows[0])
+        self.assertEqual(len(app.phrase_texts()), 50)
 
-    def test_build_app_without_launching(self):
-        import gradio as gr
+    def test_run_label(self):
+        self.assertEqual(app.run_label("svm")["stage_name"], "Traditional ML")
+        self.assertEqual(app.run_label("whisper_small")["stage"], 4)
+        self.assertEqual(app.run_label("something_new")["name"], "something_new")
+        self.assertEqual(app.run_of("outputs/models/w2v2_15ep/fsc/fold5"), "w2v2_15ep")
+        self.assertEqual(app.run_of("outputs/models/svm/fsc/random.joblib"), "svm")
 
-        demo = app.build_app(model_path=None)
-        self.assertIsInstance(demo, gr.Blocks)
+    def test_results_overview_reads_the_result_files(self):
+        rows = app.results_overview()
+        measured = [r["unseen"] for r in rows if r["unseen"] is not None]
+        self.assertEqual(measured, sorted(measured, reverse=True))  # best first
+        for row in rows:
+            self.assertIn("name", row)
+            for value in (row["unseen"], row["random"]):
+                self.assertTrue(value is None or 0.0 <= value <= 1.0)
+
+    def test_results_overview_without_results_is_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(app.results_overview(results=tmp), [])
 
 
 class TestRecognise(unittest.TestCase):
@@ -82,22 +128,21 @@ class TestRecognise(unittest.TestCase):
         save_classical_model(cls.model_path)
         cls.recognizer = load_recognizer(cls.model_path)
         cls.texts = {"P01": "low tone", "P02": "middle tone", "P03": "high tone"}
+        cls.clip = (tone(PITCHES["P02"], sr=48000) * 32767).astype(np.int16)
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_top_phrases_and_chart(self):
-        clip = (tone(PITCHES["P02"], sr=48000) * 32767).astype(np.int16)
-        rows, chart = app.recognise((48000, clip), self.recognizer, self.texts, k=3)
-        self.assertEqual(len(rows), 3)
-        self.assertEqual(rows[0][:3], [1, "P02", "middle tone"])
-        self.assertTrue(rows[0][3].endswith("%"))
-        self.assertEqual(len(chart.axes), 1)
-        self.assertEqual(len(chart.axes[0].patches), 3)
+    def whisper(self):
+        phrases = [{"phrase_id": p["phrase_id"], "text": p["text"]} for p in app.phrase_table()]
+        return WhisperRecognizer(phrases, transcriber=FakeTranscriber())
 
-    def test_no_audio_gives_no_prediction(self):
-        self.assertEqual(app.recognise(None, self.recognizer), ([], None))
+    def test_top_phrases(self):
+        top = app.recognise(self.clip, 48000, self.recognizer, self.texts, k=3)
+        self.assertEqual(len(top), 3)
+        self.assertEqual((top[0]["phrase_id"], top[0]["text"]), ("P02", "middle tone"))
+        self.assertEqual(app.recognise(np.zeros(0), 16000, self.recognizer), [])
 
     def test_load_model(self):
         recognizer, status = app.load_model(self.model_path)
@@ -107,9 +152,40 @@ class TestRecognise(unittest.TestCase):
         self.assertIsNone(missing)
         self.assertIn("No model", status)
 
-    def test_check_files_records_each_model(self):
-        import soundfile as sf
+    def test_analyse_with_a_model_only(self):
+        out = app.analyse(self.clip, 48000, [("svm", self.recognizer)])
+        self.assertTrue(out["ok"])
+        self.assertIsNone(out["whisper"])
+        self.assertEqual(out["verdict"]["source"], "svm")
+        self.assertEqual(out["verdict"]["phrase_id"], "P02")
+        self.assertTrue(out["models"][0]["agrees"])
+        self.assertEqual(out["models"][0]["name"], "SVM")
+        self.assertIn("waveform", out["signal"])
 
+    def test_analyse_with_whisper_leads_the_verdict(self):
+        out = app.analyse(self.clip, 48000, [("svm", self.recognizer)], self.whisper())
+        self.assertEqual(out["whisper"]["transcript"], "Turn the lights on.")
+        self.assertEqual(out["whisper"]["language"], "en")
+        self.assertEqual(out["verdict"]["source"], "whisper_small")
+        self.assertEqual(out["verdict"]["phrase_id"], "FSC41")
+        self.assertEqual(out["verdict"]["category"], "activate")
+        self.assertFalse(out["verdict"]["rejected"])
+        self.assertFalse(out["models"][0]["agrees"])  # the toy SVM only knows P01-P03
+
+    def test_analyse_any_language_translates(self):
+        out = app.analyse(self.clip, 48000, [], self.whisper(), translate=True)
+        self.assertTrue(out["translate"])
+        self.assertEqual(out["whisper"]["transcript"], "Stop the music.")
+        self.assertEqual(out["whisper"]["language"], "es")
+        self.assertEqual(out["whisper"]["language_name"], "Spanish")
+        self.assertEqual(out["verdict"]["phrase_id"], "FSC23")
+
+    def test_analyse_refuses_a_silent_clip(self):
+        out = app.analyse(np.zeros(16000, dtype=np.int16), 16000, [("svm", self.recognizer)])
+        self.assertFalse(out["ok"])
+        self.assertIn("silent", out["message"])
+
+    def test_check_files_records_each_model(self):
         wav = Path(self.tmp.name) / "p03.wav"
         sf.write(wav, tone(PITCHES["P03"], sr=44100), 44100)
         table = app.check_files([str(wav)], [str(self.model_path)], expect=["P03"])
@@ -121,10 +197,73 @@ class TestRecognise(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.check_files([str(wav)], [str(Path(self.tmp.name) / "missing.joblib")])
 
-    def test_build_app_with_a_model(self):
-        import gradio as gr
+    def test_check_list_keeps_the_voice_and_language(self):
+        folder = Path(self.tmp.name) / "voices"
+        folder.mkdir()
+        sf.write(folder / "a.wav", tone(PITCHES["P01"], sr=22050), 22050)
+        (folder / "clips.csv").write_text("file,voice,language,mode,spoken,expected\n"
+                                          "a.wav,Test voice,English (US),english,low tone,P01\n", encoding="utf-8")
+        table = app.check_list(folder / "clips.csv", [str(self.model_path)])
+        row = table.iloc[0]
+        self.assertEqual((row["voice"], row["language"], row["phrase_id"]), ("Test voice", "English (US)", "P01"))
+        self.assertTrue(row["correct"])
 
-        self.assertIsInstance(app.build_app(recognizer=self.recognizer), gr.Blocks)
+
+class TestWebsite(unittest.TestCase):
+    """The pages and the two API routes, through FastAPI's test client."""
+
+    @classmethod
+    def setUpClass(cls):
+        from fastapi.testclient import TestClient
+
+        cls.tmp = tempfile.TemporaryDirectory()
+        model_path = Path(cls.tmp.name) / "svm.joblib"
+        save_classical_model(model_path)
+        phrases = [{"phrase_id": p["phrase_id"], "text": p["text"]} for p in app.phrase_table()]
+        whisper = WhisperRecognizer(phrases, transcriber=FakeTranscriber())
+        cls.client = TestClient(app.build_app(recognizers=[("svm", load_recognizer(model_path))], whisper=whisper))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_page_and_its_files_are_served(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(app.APP_NAME, page.text)
+        for file in ("styles.css", "app.js", "fonts/fraunces.woff2"):
+            self.assertEqual(self.client.get(f"/static/{file}").status_code, 200, file)
+
+    def test_meta(self):
+        meta = self.client.get("/api/meta").json()
+        self.assertEqual(meta["name"], app.APP_NAME)
+        self.assertEqual(len(meta["phrases"]), 50)
+        self.assertEqual([m["run"] for m in meta["models"]], ["svm"])
+        self.assertEqual(meta["whisper"]["status"], "ready")
+        self.assertIsInstance(meta["results"], list)
+
+    def test_analyse_a_clip(self):
+        clip = (tone(PITCHES["P02"], sr=22050) * 32767).astype(np.int16)
+        out = self.client.post("/api/analyse", content=wav_bytes(clip, 22050)).json()
+        self.assertTrue(out["ok"])
+        self.assertEqual(out["verdict"]["phrase_id"], "FSC41")
+        self.assertEqual(out["models"][0]["top"][0]["phrase_id"], "P02")
+        translated = self.client.post("/api/analyse?translate=1", content=wav_bytes(clip, 22050)).json()
+        self.assertEqual(translated["verdict"]["phrase_id"], "FSC23")
+        self.assertEqual(translated["whisper"]["language_name"], "Spanish")
+
+    def test_bad_uploads_are_refused_with_a_message(self):
+        self.assertEqual(self.client.post("/api/analyse", content=b"").status_code, 400)
+        out = self.client.post("/api/analyse", content=b"not audio at all").json()
+        self.assertFalse(out["ok"])
+        self.assertIn("not audio", out["message"])
+
+    def test_build_app_without_models(self):
+        from fastapi.testclient import TestClient
+
+        meta = TestClient(app.build_app(model_paths=[])).get("/api/meta").json()
+        self.assertEqual(meta["models"], [])
+        self.assertEqual(meta["whisper"]["status"], "off")
 
 
 if __name__ == "__main__":

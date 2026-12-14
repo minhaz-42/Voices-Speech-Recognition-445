@@ -79,7 +79,7 @@ H5 compares different texts (long sentences vs short commands) as well as differ
   - Accuracy / macro F1 / weighted F1 with confusion matrices
   - `results/all_results.csv`
   - `main.py` inference, README, report, slides, demo video, poster
-- **Should:** two other self-supervised models fine-tuned with the same script (WavLM Base+, HuBERT Base) and a linear probe on frozen wav2vec 2.0 features (exploratory comparisons), Whisper zero-shot speech-to-text with phrase matching and word error rate per speaker and first language, white-noise SNR tests, a 15-epoch run without noise (to isolate the effect of noise), per-speaker and per-accent analysis, significance tests, Gradio demo, GitHub Actions unit tests.
+- **Should:** two other self-supervised models fine-tuned with the same script (WavLM Base+, HuBERT Base) and a linear probe on frozen wav2vec 2.0 features (exploratory comparisons), Whisper zero-shot speech-to-text with phrase matching and word error rate per speaker and first language, white-noise SNR tests, a 15-epoch run without noise (to isolate the effect of noise), per-speaker and per-accent analysis, significance tests, demo website, GitHub Actions unit tests.
 - **Could:** the full Fluent Speech Commands corpus (97 speakers) with its official speaker-independent splits, XLS-R 300M, fine-tuning Whisper, a Hugging Face Space demo.
 - **Won't (this semester):** recording our own speakers, open-vocabulary transcription as the main task, training a model from scratch.
 
@@ -170,7 +170,7 @@ Each runs with the shared code and the same splits, so it is one more row in eve
 ### Shared Components
 - **One evaluation script for every model:** it writes a classification report, the predictions, a confusion matrix and a row of `results/all_results.csv` (one row per model and dataset).
 - **Inference (`main.py`):** loads the best model, reads a WAV/MP3 (or the audio of an MP4) or a microphone recording, and prints the top-5 phrases with confidence. With `--asr whisper` it also prints the Whisper transcript.
-- **Demo (`app.py`):** a Gradio page for the 50 TenVoices-FSC commands, with microphone input, the predicted command and a confidence bar chart.
+- **Demo (`app.py`):** Earshot, a small website (FastAPI server, pages in `support/web/`) for the 50 TenVoices-FSC commands: microphone or file input, the detected command in large type, the answer of each loaded model (Whisper, fine-tuned wav2vec 2.0, a traditional model), the signal after pre-processing and the accuracy of every run read from `results/`. "Any language" lets Whisper translate the speech to English before matching (demo only, not part of the evaluation).
 
 ---
 

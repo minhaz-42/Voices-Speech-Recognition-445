@@ -113,23 +113,63 @@ class Wav2Vec2Recognizer(Recognizer):
 class WhisperRecognizer:
     """Zero-shot Whisper: transcript plus the nearest phrases (score = 1 − WER, floored at 0)."""
 
-    def __init__(self, phrases: Sequence[dict[str, str]], transcriber=None, cfg: dict[str, Any] | None = None):
+    def __init__(self, phrases: Sequence[dict[str, str]], transcriber=None, cfg: dict[str, Any] | None = None,
+                 device: str | None = None):
         from support.whisper_asr import WhisperTranscriber
 
         self.cfg = cfg if cfg is not None else load_config()
         w = self.cfg["whisper"]
-        self.transcriber = transcriber or WhisperTranscriber(w["model"], None, w["batch_size"], w["language"])
+        self.transcriber = transcriber or WhisperTranscriber(w["model"], device, w["batch_size"], w["language"])
         self.phrases, self.reject_wer = list(phrases), float(w["reject_wer"])
 
-    def predict(self, samples: np.ndarray, sample_rate: int, k: int = 5) -> dict[str, Any]:
-        """``{"transcript", "top", "rejected"}`` for raw audio."""
+    def predict(self, samples: np.ndarray, sample_rate: int, k: int = 5, translate: bool = False) -> dict[str, Any]:
+        """``{"transcript", "top", "rejected", "language"}`` for raw audio.
+
+        Args:
+            translate: Demo only, not part of the evaluated pipeline. False: English
+                transcription, exactly as in the experiments (``language`` is the configured
+                one). True: Whisper detects the spoken language and translates the speech to
+                English, and the English text is matched to the phrases.
+        """
         from support.whisper_asr import rank_phrases
 
         clip = preprocess(samples, sample_rate, self.cfg["audio"], pad=False)
-        transcript = self.transcriber([clip])[0]
+        if translate:
+            transcript, language = translate_clip(self.transcriber, clip)
+        else:
+            transcript, language = self.transcriber([clip])[0], str(self.cfg["whisper"]["language"])
         ranking = rank_phrases(transcript, self.phrases, top_k=k)
         top = [{"phrase_id": r["phrase_id"], "text": r["text"], "score": r["similarity"]} for r in ranking]
-        return {"transcript": transcript, "top": top, "rejected": ranking[0]["wer"] > self.reject_wer}
+        return {"transcript": transcript, "top": top, "rejected": ranking[0]["wer"] > self.reject_wer,
+                "language": language}
+
+
+def translate_clip(transcriber, clip: np.ndarray) -> tuple[str, str]:
+    """Speech in any language as English text, with the language Whisper detected.
+
+    Args:
+        transcriber: A ``support.whisper_asr.WhisperTranscriber`` (its model and processor are used),
+            or any object with a ``translate(clip)`` method returning ``(text, language code)``.
+        clip: Pre-processed mono 16 kHz audio.
+
+    Returns:
+        ``(english text, language code)``, e.g. ``("Turn off the music.", "es")``. The code is
+        Whisper's own guess, which can be wrong for a clip of one or two seconds.
+    """
+    if hasattr(transcriber, "translate"):
+        return transcriber.translate(clip)
+    import torch
+
+    inputs = transcriber.processor([np.asarray(clip, dtype=np.float32)], sampling_rate=transcriber.sample_rate,
+                                   return_tensors="pt", return_attention_mask=True)
+    features = inputs.input_features.to(transcriber.device, transcriber.dtype)
+    with torch.no_grad():
+        token = transcriber.model.detect_language(features)[0].item()
+        code = transcriber.processor.tokenizer.convert_ids_to_tokens(token).strip("<|>")
+        ids = transcriber.model.generate(features, attention_mask=inputs.attention_mask.to(transcriber.device),
+                                         language=code, task="translate")
+    text = transcriber.processor.batch_decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0]
+    return text.strip(), code
 
 
 def load_recognizer(path: str | Path, device: str | None = None) -> Recognizer:
