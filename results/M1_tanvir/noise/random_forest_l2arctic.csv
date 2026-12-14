@@ -1,0 +1,9 @@
+run,dataset,protocol,snr_db,n,accuracy,macro_f1
+random_forest,l2arctic,random,clean,100,0.09,0.06987301587301588
+random_forest,l2arctic,folds,clean,500,0.17,0.14907080871893597
+random_forest,l2arctic,random,20,100,0.04,0.01666386319035604
+random_forest,l2arctic,folds,20,500,0.028,0.006894542338181059
+random_forest,l2arctic,random,10,100,0.02,0.0008
+random_forest,l2arctic,folds,10,500,0.02,0.003019015541444592
+random_forest,l2arctic,random,5,100,0.02,0.000784313725490196
+random_forest,l2arctic,folds,5,500,0.022,0.0031973614540166994
