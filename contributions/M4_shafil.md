@@ -8,7 +8,7 @@ Visualisation, demo app, poster, slides, demo video
 | **GitHub** | [@Shafil10](https://github.com/Shafil10) |
 | **Branch** | `dev_shafil` |
 | **Working page** | [docs/team/M4_shafil.md](../docs/team/M4_shafil.md) (task cards, weekly faculty update, handoff log) |
-| **In numbers** | 9 tasks done, 0 in progress · 87 commits · 3 runs with results · 80 files created |
+| **In numbers** | 9 tasks done, 0 in progress · 97 commits · 3 runs with results · 82 files created |
 
 ## Tasks
 
@@ -42,7 +42,7 @@ Unseen speakers: speaker-independent 5-fold cross-validation (the headline). Ran
 
 Created by Shafil (files that still exist):
 
-- **Code:** [app.py](../app.py) · [support/embeddings.py](../support/embeddings.py) · [support/presentation.py](../support/presentation.py) · [support/visualization.py](../support/visualization.py)
+- **Code:** [app.py](../app.py) · [others/demo_video/edit_demo.py](../others/demo_video/edit_demo.py) · [others/demo_video/record_demo.py](../others/demo_video/record_demo.py) · [support/embeddings.py](../support/embeddings.py) · [support/presentation.py](../support/presentation.py) · [support/visualization.py](../support/visualization.py)
 - **Tests:** [tests/_embeddings_check.py](../tests/_embeddings_check.py) · [tests/test_app.py](../tests/test_app.py) · [tests/test_embeddings.py](../tests/test_embeddings.py) · [tests/test_presentation.py](../tests/test_presentation.py) · [tests/test_visualization.py](../tests/test_visualization.py)
 - **Documents:** [docs/literature/self_supervised_speech.md](../docs/literature/self_supervised_speech.md) · [others/demo_video_script.md](../others/demo_video_script.md) · [others/poster_results.html](../others/poster_results.html) · [others/poster_results.template.html](../others/poster_results.template.html) · [others/slides.html](../others/slides.html) · [others/slides.pdf](../others/slides.pdf) · [others/slides.template.html](../others/slides.template.html)
 - **Figures:** [images/example_heating_overview.png](../images/example_heating_overview.png) · [images/example_lights_overview.png](../images/example_lights_overview.png) · [images/example_music_overview.png](../images/example_music_overview.png) · [images/example_preprocessing.png](../images/example_preprocessing.png) · [images/poster_results.png](../images/poster_results.png) · [images/results_fsc_accuracy.png](../images/results_fsc_accuracy.png) · [images/results_fsc_macro_f1.png](../images/results_fsc_macro_f1.png) · [images/results_fsc_noise.png](../images/results_fsc_noise.png) · [images/results_fsc_per_speaker.png](../images/results_fsc_per_speaker.png) · [images/results_l2arctic_accuracy.png](../images/results_l2arctic_accuracy.png) · [images/results_l2arctic_macro_f1.png](../images/results_l2arctic_macro_f1.png) · [images/results_l2arctic_per_speaker.png](../images/results_l2arctic_per_speaker.png)
@@ -50,19 +50,30 @@ Created by Shafil (files that still exist):
 
 Also changed by Shafil (created by someone else):
 
+- **Code:** [main.py](../main.py)
 - **Documents:** [docs/team/M4_shafil.md](../docs/team/M4_shafil.md) · [others/README.md](../others/README.md) · [others/poster.html](../others/poster.html)
 - **Figures:** [images/poster.png](../images/poster.png)
 
 ## Commits
 
-87 commits on `main` under Shafil's name (Shafil Ahmed), newest first; merge commits are not counted.
+97 commits on `main` under Shafil's name (Shafil Ahmed), newest first; merge commits are not counted.
 
-<details><summary>Show all 87 commits</summary>
+<details><summary>Show all 97 commits</summary>
 
 | Date | Commit | Message |
 |---|---|---|
+| 2026-10-26 | [`b8a2213`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/b8a221330d0b57137a2d02802f4d56493b28691a) | M4: faculty update and handoff log for 2026-10-26 |
+| 2026-10-26 | [`63508e8`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/63508e8bedba5ef37765d760285fade97405d2d3) | M4: T27 done; requests updated (video on the draft release, posters under 1 MB, PR #3) |
+| 2026-10-26 | [`8a65c28`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/8a65c288f23fab29b2cd414436b0c742165741e3) | T27: point others/README.md to the demo video and its scripts |
+| 2026-10-26 | [`3582b69`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/3582b69cac588ae41a6d11e0cf080a72c2e9513a) | T27: how the current demo video was made and how to re-record it |
+| 2026-10-26 | [`624e272`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/624e272ec8db1ead1144bd25cfd83c4371016edd) | T27: script that cuts the processing waits and adds the voice track to the demo video |
+| 2026-10-26 | [`1553cfd`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/1553cfd6a5b3085c241fd534919c14415cace0a7) | T27: script that records the demo app as a captioned screen video |
+| 2026-10-26 | [`3cb7ebf`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/3cb7ebf49581a8729f4921dc963970b411dd94de) | T27: posters under 1 MB (256-colour PNG, same 3200x2400 image) |
+| 2026-10-26 | [`081f1f8`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/081f1f8c7454fb87ae4c1bd0ebac152fe7d154ab) | T27: test for shrink_png |
+| 2026-10-26 | [`6ccf24e`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/6ccf24e9134f53031e8391c7f5242b9b7ad26e9a) | T27: keep rendered poster PNGs under the 1 MB limit (256-colour palette when needed) |
 | 2026-10-23 | [`6aecee9`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/6aecee978041155417870142a0543b5c5c23c4ba) | T27: step-by-step guide for recording the demo video |
 | 2026-10-23 | [`550ec52`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/550ec52b1ce422ee44c809daf0d052782766cfdb) | M4: handoff log entry for 2026-10-23 |
+| 2026-10-23 | [`b48955b`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/b48955be8b72c40e777b51bd446995a8b8f04e2f) | T22: print UTF-8 in main.py so the score bars work on Windows consoles |
 | 2026-10-23 | [`4a2fbd9`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/4a2fbd912a9989e7b0c672968b0b1bad986bcbd5) | M4: faculty update for the week of 2026-10-23 and new requests for the lead |
 | 2026-10-23 | [`856a76e`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/856a76e7644a1e51ccbe1144b09f1ecb6f496a73) | M4: T35 and T23 done, T27 poster and slides done |
 | 2026-10-23 | [`21d1788`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/21d1788c83060ceb26445a68694601aaa600ddc6) | T27: shot list and script for the 1-minute demo video |
