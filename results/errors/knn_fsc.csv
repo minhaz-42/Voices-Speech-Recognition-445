@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,FSC10,increase the temperature in the bathroom,FSC12,increase the temperature in the washroom,7.0,20.0,0.35,1.0,True,1.0,,,,
+confused_pair,2.0,FSC39,turn the heat up,FSC06,increase the heating in the bathroom,7.0,20.0,0.35,0.0,True,5.0,,,,
+confused_pair,3.0,FSC40,turn the heat up in the washroom,FSC12,increase the temperature in the washroom,7.0,20.0,0.35,1.0,True,3.0,,,,
+confused_pair,4.0,FSC07,increase the heating in the kitchen,FSC06,increase the heating in the bathroom,5.0,20.0,0.25,1.0,True,1.0,,,,
+confused_pair,5.0,FSC11,increase the temperature in the bedroom,FSC06,increase the heating in the bathroom,5.0,20.0,0.25,0.0,True,2.0,,,,
+confused_pair,6.0,FSC26,switch off the washroom lights,FSC12,increase the temperature in the washroom,5.0,20.0,0.25,1.0,False,5.0,,,,
+confused_pair,7.0,FSC30,switch the lights on,FSC12,increase the temperature in the washroom,5.0,20.0,0.25,0.0,False,5.0,,,,
+confused_pair,8.0,FSC33,turn down the volume,FSC12,increase the temperature in the washroom,5.0,20.0,0.25,0.0,False,5.0,,,,
+confused_pair,9.0,FSC38,turn the heat down,FSC06,increase the heating in the bathroom,5.0,20.0,0.25,0.0,False,5.0,,,,
+confused_pair,10.0,FSC47,turn up the temperature in the bedroom,FSC10,increase the temperature in the bathroom,5.0,20.0,0.25,0.0,True,3.0,,,,
+category,,,,,,,,,,,,activate,260.0,10.0,0.038461538461538464
+category,,,,,,,,,,,,bring,20.0,0.0,0.0
+category,,,,,,,,,,,,change language,20.0,0.0,0.0
+category,,,,,,,,,,,,deactivate,180.0,10.0,0.05555555555555555
+category,,,,,,,,,,,,decrease,180.0,11.0,0.06111111111111111
+category,,,,,,,,,,,,increase,340.0,44.0,0.12941176470588237
+speaker,,,,,,,,,,,,2ojo7YRL7Gck83Z3,100.0,8.0,0.08
+speaker,,,,,,,,,,,,7B4XmNppyrCK977p,100.0,1.0,0.01
+speaker,,,,,,,,,,,,7NqqnAOPVVSKnxyv,100.0,9.0,0.09
+speaker,,,,,,,,,,,,9EWlVBQo9rtqRYdy,100.0,6.0,0.06
+speaker,,,,,,,,,,,,M4ybygBlWqImBn9oZ,100.0,11.0,0.11
+speaker,,,,,,,,,,,,NgXwdx5KkZI5GRWa,100.0,10.0,0.1
+speaker,,,,,,,,,,,,R3mexpM2YAtdPbL7,100.0,10.0,0.1
+speaker,,,,,,,,,,,,W4XOzzNEbrtZz4dW,100.0,7.0,0.07
+speaker,,,,,,,,,,,,k5bqyxx2lzIbrlg9,100.0,10.0,0.1
+speaker,,,,,,,,,,,,zZezMeg5XvcbRdg3,100.0,3.0,0.03
