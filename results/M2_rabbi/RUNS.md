@@ -2,7 +2,7 @@
 
 Every number on this page is read from the run's files in [results/](../../results/). **Unseen speakers:** speaker-independent 5-fold cross-validation, each fold tests speakers never heard in training (the headline). **Random split:** 80 / 20, the test speakers were also heard in training.
 
-Runs: [XGBoost, TenVoices-FSC](#xgboost--tenvoices-fsc) · [wav2vec 2.0, 8 epochs + noise, TenVoices-FSC](#wav2vec-20-8-epochs--noise--tenvoices-fsc) · [WavLM Base+, 15 epochs + noise, TenVoices-FSC](#wavlm-base-15-epochs--noise--tenvoices-fsc)
+Runs: [XGBoost, TenVoices-FSC](#xgboost--tenvoices-fsc) · [XGBoost, TenVoices-L2](#xgboost--tenvoices-l2) · [wav2vec 2.0, 8 epochs + noise, TenVoices-FSC](#wav2vec-20-8-epochs--noise--tenvoices-fsc) · [WavLM Base+, 15 epochs + noise, TenVoices-FSC](#wavlm-base-15-epochs--noise--tenvoices-fsc)
 
 ## XGBoost · TenVoices-FSC
 
@@ -41,6 +41,44 @@ Accuracy per test speaker (each speaker scored by the fold that held it out):
 Confusion matrices (unseen-speaker folds · random split):
 
 <img src="../../results/M2_rabbi/figures/confusion/xgboost_fsc_folds.png" alt="xgboost_fsc_folds" width="420"> <img src="../../results/M2_rabbi/figures/confusion/xgboost_fsc_random.png" alt="xgboost_fsc_random" width="420">
+
+## XGBoost · TenVoices-L2
+
+| | |
+|---|---|
+| **Model** | XGBoost on 78 MFCC statistics per clip (13 MFCCs + deltas + delta-deltas, mean and standard deviation; FFT 512, hop 160, 40 mel bands) |
+| **How** | Hyper-parameters chosen per split on the validation speakers (best validation accuracy); the choice is in the table below. |
+| **Data** | random split 360 / 40 / 100; each fold 350 / 50 / 100 (train / validation / test clips) |
+| **Run folder** | [results/M2_rabbi/xgboost/l2arctic/](../../results/M2_rabbi/xgboost/l2arctic/) |
+
+| Split | Test clips | Accuracy | Macro F1 | Kept | Validation accuracy |
+|---|---:|---:|---:|---|---:|
+| Random split (seen speakers) | 100 | 11.0% | 0.108 | learning_rate=0.1, max_depth=4, n_estimators=300 | 20.0% |
+| Fold 1 | 100 | 12.0% | 0.093 | learning_rate=0.3, max_depth=6, n_estimators=300 | 14.0% |
+| Fold 2 | 100 | 8.0% | 0.047 | learning_rate=0.1, max_depth=4, n_estimators=300 | 20.0% |
+| Fold 3 | 100 | 9.0% | 0.070 | learning_rate=0.1, max_depth=6, n_estimators=300 | 10.0% |
+| Fold 4 | 100 | 10.0% | 0.085 | learning_rate=0.3, max_depth=4, n_estimators=300 | 22.0% |
+| Fold 5 | 100 | 16.0% | 0.149 | learning_rate=0.1, max_depth=4, n_estimators=300 | 2.0% |
+| **All folds (unseen speakers)** | 500 | **11.0%** | **0.103** | fold mean 11.0% ± 3.2 | |
+
+Accuracy per test speaker (each speaker scored by the fold that held it out):
+
+| Speaker | Test clips | Correct | Accuracy |
+|---|---:|---:|---:|
+| `ASI` | 50 | 9 | 18.0% |
+| `BWC` | 50 | 3 | 6.0% |
+| `EBVS` | 50 | 6 | 12.0% |
+| `HJK` | 50 | 6 | 12.0% |
+| `HQTV` | 50 | 7 | 14.0% |
+| `LXC` | 50 | 5 | 10.0% |
+| `NJS` | 50 | 3 | 6.0% |
+| `PNV` | 50 | 9 | 18.0% |
+| `TNI` | 50 | 3 | 6.0% |
+| `YKWK` | 50 | 4 | 8.0% |
+
+Confusion matrices (unseen-speaker folds · random split):
+
+<img src="../../results/M2_rabbi/figures/confusion/xgboost_l2arctic_folds.png" alt="xgboost_l2arctic_folds" width="420"> <img src="../../results/M2_rabbi/figures/confusion/xgboost_l2arctic_random.png" alt="xgboost_l2arctic_random" width="420">
 
 ## wav2vec 2.0, 8 epochs + noise · TenVoices-FSC
 

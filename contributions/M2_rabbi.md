@@ -31,6 +31,7 @@ Unseen speakers: speaker-independent 5-fold cross-validation (the headline). Ran
 | Run | Dataset | Accuracy, unseen speakers | Macro F1, unseen | Accuracy, random split | Macro F1, random | Source |
 |---|---|---:|---:|---:|---:|---|
 | XGBoost | TenVoices-FSC | 16.9% | 0.158 | 22.0% | 0.208 | [summary.json](../results/M2_rabbi/xgboost/fsc/summary.json) |
+| XGBoost | TenVoices-L2 | 11.0% | 0.103 | 11.0% | 0.108 | [summary.json](../results/M2_rabbi/xgboost/l2arctic/summary.json) |
 | wav2vec 2.0, 8 epochs + noise | TenVoices-FSC | 21.0% | 0.198 | 40.5% | 0.287 | [summary.json](../results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json) |
 | WavLM Base+, 15 epochs + noise | TenVoices-FSC | 33.6% | 0.354 | 39.0% | 0.332 | [summary.json](../results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json) |
 

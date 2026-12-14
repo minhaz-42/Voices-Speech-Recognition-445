@@ -50,17 +50,19 @@ Runs are done when their results for TenVoices-FSC (random split + 5 folds) are 
 
 ### M3 · Mahir
 
+Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); they stay M3's tasks here.
+
 | ID | Task (→ done when) | Depends on | Status | Done by · date |
 |---|---|---|---|---|
-| T10 | `docs/ANALYSIS_PLAN.md`: the full analysis, consistent with the *Frozen analysis decisions* in PROJECT_PLAN.md (it no longer gates any run) | — | ⬜ | |
-| T33 | `support/stats.py`: bootstrap CI, McNemar, Wilcoxon, Mann–Whitney + hand-computed tests | — | ⬜ | |
-| T37 | Literature notes: MFCC, classical classifiers, speaker-independent evaluation | — | ⬜ | |
-| T13 | **k-NN** with the shared runner → `results/M3_mahir/knn/fsc/` | — | ⬜ | |
-| T17 | **wav2vec 2.0, 3 epochs** (no noise) → `results/M3_mahir/w2v2_3ep/fsc/` | — | ⬜ | |
-| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | — | ⬜ | |
-| T20 | `support/results_table.py`: every run in `results/` → `results/all_results.csv` + table image; seen vs unseen speakers, per speaker, bootstrap CIs; tested on synthetic and your own runs | T33 | ⬜ | |
-| T34 | `support/error_analysis.py`: most-confused phrase pairs, accuracy per phrase category and speaker, for any run; write-up for your own runs → `results/errors/` | T13 | ⬜ | |
-| T40 | `support/hypotheses.py`: H1–H5 exactly as frozen, from whatever runs exist → `results/hypotheses.csv`; tested on synthetic results (M1 runs it on all results in T24) | T10, T20, T33 | ⬜ | |
+| T10 | `docs/ANALYSIS_PLAN.md`: the full analysis, consistent with the *Frozen analysis decisions* in PROJECT_PLAN.md (it no longer gates any run) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T33 | `support/stats.py`: bootstrap CI, McNemar, Wilcoxon, Mann–Whitney + hand-computed tests | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T37 | Literature notes: MFCC, classical classifiers, speaker-independent evaluation | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T13 | **k-NN** with the shared runner → `results/M3_mahir/knn/fsc/` | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T17 | **wav2vec 2.0, 3 epochs** (no noise) → `results/M3_mahir/w2v2_3ep/fsc/` | — | 🟡 running | |
+| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | — | 🟡 running | |
+| T20 | `support/results_table.py`: every run in `results/` → `results/all_results.csv` + table image; seen vs unseen speakers, per speaker, bootstrap CIs; tested on synthetic and your own runs | T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T34 | `support/error_analysis.py`: most-confused phrase pairs, accuracy per phrase category and speaker, for any run; write-up for your own runs → `results/errors/` | T13 | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T40 | `support/hypotheses.py`: H1–H5 exactly as frozen, from whatever runs exist → `results/hypotheses.csv`; tested on synthetic results (M1 runs it on all results in T24) | T10, T20, T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
 
 ### M4 · Shafil
 
@@ -120,6 +122,21 @@ Runs are done when their results for TenVoices-FSC (random split + 5 folds) are 
 | T02, T04–T07, T31, T32 | Recorder, pilot, recording sessions, recording QC | We use published datasets (2026-10-17) |
 
 ## 📝 Handoff Log (newest first)
+
+### 2026-12-14 · Tanvir Ahmed (M1) · M3 tasks T10, T33, T37, T13, T20, T34, T40 (for Mahir, who is unavailable) · first TenVoices-L2 runs (T47)
+
+- **Done (M3 tasks, by Tanvir on `main`):**
+  - T33 `support/stats.py`: bootstrap interval, exact McNemar, Wilcoxon over speakers, Mann–Whitney U; 16 tests with hand-computed values.
+  - T13 k-NN on TenVoices-FSC: random split 0.160, unseen speakers 0.075 (`results/M3_mahir/knn/fsc/summary.json`).
+  - T20 `support/results_table.py` → `results/all_results.csv`, `results/per_speaker_<dataset>.csv`, `images/all_results_table.png`; 11 tests.
+  - T34 `support/error_analysis.py` → `results/errors/`; k-NN on FSC written up in `results/errors/README.md`; 12 tests.
+  - T40 `support/hypotheses.py` → `results/hypotheses.csv`; 24 tests on synthetic results with known verdicts.
+  - T10 `docs/ANALYSIS_PLAN.md`: documents the decisions frozen on 2026-10-17 unchanged (it was written after the FSC runs and says so).
+  - T37 `docs/literature/classical_and_evaluation.md`: 8 references, each checked against its DOI record.
+- **Verdicts so far (`results/hypotheses.csv`, TenVoices-FSC):** H1 pass (wav2vec 2.0 0.885 vs the best MFCC model, SVM, 0.223 on unseen speakers); H2 fail (drop 0.082 for SVM, 0.115 for wav2vec 2.0); H3 fail (better in noise, but 4.3 points lost on clean audio, more than the 2 allowed); H5 pass (median per-speaker WER 0.081 on L2 vs 0.039 on FSC). H4 and every L2 verdict wait for the runs below.
+- **T47 so far (TenVoices-L2, random split / unseen speakers):** k-NN 0.010 / 0.082, SVM 0.110 / 0.154, XGBoost 0.110 / 0.110, linear probe 0.600 / 0.620 (Random Forest 0.090 / 0.170 and Whisper were already there).
+- **Running on Tanvir's laptop:** wav2vec 2.0 3 epochs (T17) and HuBERT (T45) on FSC; the untrained baseline and wav2vec 2.0 3 / 8 / 15 epochs, WavLM and HuBERT on L2 (T47).
+- **Next:** commit each run as it finishes, noise tests on L2, then T24, T25, T28.
 
 ### 2026-12-14 · Tanvir Ahmed (M1) · Merged dev_shafil: T27 · merged the `main.py` fix for Windows
 

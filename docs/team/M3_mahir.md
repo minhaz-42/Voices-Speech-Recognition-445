@@ -32,15 +32,15 @@ Every one of your tasks below depends only on work that is already merged or on 
 | ID | Task | Depends on | Status | Done · date |
 |---|---|---|---|---|
 | T03 | Metrics module `support/metrics.py` (done by Tanvir before you joined; you own it now) | — | ✅ | Tanvir · 2026-10-04 |
-| T10 | Analysis plan `docs/ANALYSIS_PLAN.md`, consistent with the frozen decisions ([card](#t10)) | — | ⬜ | |
-| T33 | Statistics module `support/stats.py` ([card](#t33)) | — | ⬜ | |
-| T37 | Literature notes ([card](#t37)) | — | ⬜ | |
-| T13 | k-NN → `results/knn/fsc/` ([card](#t13)) | — | ⬜ | |
-| T17 | wav2vec 2.0, 3 epochs → `results/w2v2_3ep/fsc/` ([card](#t17)) | — | ⬜ | |
-| T45 | HuBERT Base, 15 epochs + white noise → `results/hubert_15ep_noise/fsc/` ([card](#t45)) | — | ⬜ | |
-| T20 | Results table `support/results_table.py` ([card](#t20)) | T33 | ⬜ | |
-| T34 | Error analysis `support/error_analysis.py` on your runs ([card](#t34)) | T13 | ⬜ | |
-| T40 | Hypothesis tests `support/hypotheses.py` ([card](#t40)) | T10, T20, T33 | ⬜ | |
+| T10 | Analysis plan `docs/ANALYSIS_PLAN.md`, consistent with the frozen decisions ([card](#t10)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T33 | Statistics module `support/stats.py` ([card](#t33)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T37 | Literature notes ([card](#t37)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T13 | k-NN → `results/knn/fsc/` ([card](#t13)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T17 | wav2vec 2.0, 3 epochs → `results/w2v2_3ep/fsc/` ([card](#t17)) | — | 🟡 running | |
+| T45 | HuBERT Base, 15 epochs + white noise → `results/hubert_15ep_noise/fsc/` ([card](#t45)) | — | 🟡 running | |
+| T20 | Results table `support/results_table.py` ([card](#t20)) | T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T34 | Error analysis `support/error_analysis.py` on your runs ([card](#t34)) | T13 | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T40 | Hypothesis tests `support/hypotheses.py` ([card](#t40)) | T10, T20, T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
 
 **Start with:** T33, T13 (minutes on a laptop) and T10. Run T17 and T45 on Colab. Your code is tested on synthetic results and on your own runs; Tanvir runs it on everyone's results at the end, so nothing you do waits for anyone.
 
@@ -48,7 +48,16 @@ Every one of your tasks below depends only on work that is already merged or on 
 
 Plain-language summary for the weekly project update, newest week first. Add to it at the end of every session: only finished work, and numbers only from `results/`.
 
-*(Nothing yet.)*
+### Week of 2026-12-14
+
+Mahir was unavailable, so Tanvir completed these M3 tasks on `main`.
+
+- **Statistical tests** (`support/stats.py`): bootstrap confidence intervals for accuracy, McNemar's test for two models on the same clips, the Wilcoxon signed-rank test over speakers and the Mann–Whitney test for comparing the two datasets, each checked against hand-computed values (16 tests).
+- **k-NN on MFCC features** on TenVoices-FSC: 16.0% on seen speakers and 7.5% on unseen speakers (`results/M3_mahir/knn/fsc/summary.json`), the weakest of the four traditional models.
+- **Results table generator** (`support/results_table.py`): every model on seen and unseen speakers with 95% confidence intervals, computed straight from the result files (`results/all_results.csv`, `images/all_results_table.png`).
+- **Error analysis** (`support/error_analysis.py`, `results/errors/`): for k-NN, the clearest errors are between commands that differ in one word ("… in the bathroom" recognised as "… in the washroom", 7 of 20 clips), and only 30.3% of its wrong answers stay within the same kind of request.
+- **Hypothesis tests** (`support/hypotheses.py` → `results/hypotheses.csv`) implemented exactly as fixed before the experiments, and the **analysis plan** (`docs/ANALYSIS_PLAN.md`) that explains them. On TenVoices-FSC so far: H1 holds, H2 and H3 do not; H5 holds.
+- **Literature notes** on MFCC features, the classical classifiers, speaker-independent evaluation and statistical tests (`docs/literature/classical_and_evaluation.md`, 8 checked references).
 
 ## Requests for the lead
 
@@ -56,7 +65,11 @@ Plain-language summary for the weekly project update, newest week first. Add to 
 
 ## Handoff log (newest first)
 
-*(Nothing yet.)*
+### 2026-12-14 · done by Tanvir (M1) on `main`, as Mahir is unavailable
+
+- **Done:** T10, T33, T37, T13, T20, T34, T40. Details, files and numbers: the handoff entry of the same date in [STATUS.md](../STATUS.md).
+- **Running:** T17 (wav2vec 2.0, 3 epochs) and T45 (HuBERT Base) on TenVoices-FSC, on Tanvir's laptop.
+- **Not on a branch:** the work is committed directly to `main` under Tanvir's git identity; `dev_mahir` was never created.
 
 ## Task cards
 

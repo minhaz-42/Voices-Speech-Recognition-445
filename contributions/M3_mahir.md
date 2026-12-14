@@ -8,7 +8,7 @@ Analysis plan, statistics, results table, hypothesis tests, error analysis
 | **GitHub** | – |
 | **Branch** | `dev_mahir` |
 | **Working page** | [docs/team/M3_mahir.md](../docs/team/M3_mahir.md) (task cards, weekly faculty update, handoff log) |
-| **In numbers** | 0 tasks done, 0 in progress · 0 commits · 0 runs with results · 0 files created |
+| **In numbers** | 7 tasks done, 2 in progress · 0 commits · 1 run with results · 0 files created |
 
 ## Tasks
 
@@ -16,21 +16,26 @@ From the task board [docs/STATUS.md](../docs/STATUS.md): ✅ done and merged · 
 
 | ID | Task | Status | Done by · date |
 |---|---|---|---|
-| T10 | `docs/ANALYSIS_PLAN.md`: the full analysis, consistent with the *Frozen analysis decisions* in PROJECT_PLAN.md (it no longer gates any run) | ⬜ |  |
-| T33 | `support/stats.py`: bootstrap CI, McNemar, Wilcoxon, Mann–Whitney + hand-computed tests | ⬜ |  |
-| T37 | Literature notes: MFCC, classical classifiers, speaker-independent evaluation | ⬜ |  |
-| T13 | **k-NN** with the shared runner → `results/M3_mahir/knn/fsc/` | ⬜ |  |
-| T17 | **wav2vec 2.0, 3 epochs** (no noise) → `results/M3_mahir/w2v2_3ep/fsc/` | ⬜ |  |
-| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | ⬜ |  |
-| T20 | `support/results_table.py`: every run in `results/` → `results/all_results.csv` + table image; seen vs unseen speakers, per speaker, bootstrap CIs; tested on synthetic and your own runs | ⬜ |  |
-| T34 | `support/error_analysis.py`: most-confused phrase pairs, accuracy per phrase category and speaker, for any run; write-up for your own runs → `results/errors/` | ⬜ |  |
-| T40 | `support/hypotheses.py`: H1–H5 exactly as frozen, from whatever runs exist → `results/hypotheses.csv`; tested on synthetic results (M1 runs it on all results in T24) | ⬜ |  |
+| T10 | `docs/ANALYSIS_PLAN.md`: the full analysis, consistent with the *Frozen analysis decisions* in PROJECT_PLAN.md (it no longer gates any run) | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T33 | `support/stats.py`: bootstrap CI, McNemar, Wilcoxon, Mann–Whitney + hand-computed tests | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T37 | Literature notes: MFCC, classical classifiers, speaker-independent evaluation | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T13 | **k-NN** with the shared runner → `results/M3_mahir/knn/fsc/` | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T17 | **wav2vec 2.0, 3 epochs** (no noise) → `results/M3_mahir/w2v2_3ep/fsc/` | 🟡 running |  |
+| T45 | **HuBERT Base, 15 epochs + white noise** (same script, `--model facebook/hubert-base-ls960`) → `results/M3_mahir/hubert_15ep_noise/fsc/` | 🟡 running |  |
+| T20 | `support/results_table.py`: every run in `results/` → `results/all_results.csv` + table image; seen vs unseen speakers, per speaker, bootstrap CIs; tested on synthetic and your own runs | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T34 | `support/error_analysis.py`: most-confused phrase pairs, accuracy per phrase category and speaker, for any run; write-up for your own runs → `results/errors/` | ✅ | Tanvir (for M3) · 2026-12-14 |
+| T40 | `support/hypotheses.py`: H1–H5 exactly as frozen, from whatever runs exist → `results/hypotheses.csv`; tested on synthetic results (M1 runs it on all results in T24) | ✅ | Tanvir (for M3) · 2026-12-14 |
 
 ## Results
 
 Each run in detail (model, how it was trained, every split, accuracy per speaker, confusion matrices): [results/M3_mahir/RUNS.md](../results/M3_mahir/RUNS.md)
 
-*No results merged yet.*
+Unseen speakers: speaker-independent 5-fold cross-validation (the headline). Random split: 80 / 20, the test speakers were also heard in training.
+
+| Run | Dataset | Accuracy, unseen speakers | Macro F1, unseen | Accuracy, random split | Macro F1, random | Source |
+|---|---|---:|---:|---:|---:|---|
+| k-NN | TenVoices-FSC | 7.5% | 0.067 | 16.0% | 0.160 | [summary.json](../results/M3_mahir/knn/fsc/summary.json) |
+| k-NN | TenVoices-L2 | 8.2% | 0.072 | 1.0% | 0.013 | [summary.json](../results/M3_mahir/knn/l2arctic/summary.json) |
 
 ## Files
 
