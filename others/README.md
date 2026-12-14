@@ -6,7 +6,7 @@ Final deliverables that are not code. The course manual asks for these five file
 |---|---|
 | `final_report.pdf` | The 8-page final report (T25): `python -m support.report` |
 | `final_presentation.pptx` | The final presentation (T27, T28): `python -m support.slides_pptx` |
-| `demo_video.mp4` | The one-minute demo video of Earshot (T27); committed here because the course asks for it (1.2 MB) |
+| `demo_video.mp4` | The one-minute demo video of Earshot (T27); committed here because the course asks for it (58 s, 0.8 MB) |
 | `update_report.pdf` | The two-page project update report (12th class) |
 | `update_presentation.pptx` | The project update presentation (12th class) |
 
@@ -26,7 +26,7 @@ python -m support.presentation                                    # poster_resul
                                                                   # slides.html -> slides.pdf, and the checklist below
 ```
 
-Edit the templates, never `poster_results.html` or `slides.html`. A run that is not merged yet shows `TBD`; rerun both commands after every merge (T28). The 1-minute demo video `demo_video.mp4` (58.5 s, with sound) is recorded from the running demo website, Earshot, by the scripts in `demo_video/`; `demo_video_script.md` explains how it is made.
+Edit the templates, never `poster_results.html` or `slides.html`. A run that is not merged yet shows `TBD`; rerun both commands after every merge (T28). The 1-minute demo video `demo_video.mp4` (58 s, with sound) is recorded from the running demo website, Earshot, by the scripts in `demo_video/`; `demo_video_script.md` explains how it is made.
 
 Larger media (high-resolution exports) are attached to the GitHub Release instead of being committed.
 
