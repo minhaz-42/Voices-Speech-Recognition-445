@@ -63,6 +63,7 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `l2arctic:w2v2_8ep_noise:unseen:accuracy` | 13.4% | `results/M2_rabbi/w2v2_8ep_noise/l2arctic/summary.json` |
 | `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
 | `fsc:hubert_15ep_noise:unseen:accuracy` | 54.7% | `results/M3_mahir/hubert_15ep_noise/fsc/summary.json` |
+| `l2arctic:wavlm_15ep_noise:unseen:accuracy` | 83.6% | `results/M2_rabbi/wavlm_15ep_noise/l2arctic/summary.json` |
 | `fsc:noise:w2v2_15ep_noise:10` | 82.1% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
 | `fsc:noise:w2v2_15ep:10` | 65.5% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
 | `fsc:noise:w2v2_15ep_noise:clean` | 88.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
