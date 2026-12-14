@@ -59,6 +59,16 @@ fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,R3mexpM2YAtdPbL7,100,54,0.54
 fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,W4XOzzNEbrtZz4dW,100,46,0.46
 fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,k5bqyxx2lzIbrlg9,100,67,0.67
 fsc,w2v2_probe,wav2vec 2.0 frozen + linear probe,zZezMeg5XvcbRdg3,100,37,0.37
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",2ojo7YRL7Gck83Z3,100,8,0.08
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",7B4XmNppyrCK977p,100,13,0.13
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",7NqqnAOPVVSKnxyv,100,8,0.08
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",9EWlVBQo9rtqRYdy,100,9,0.09
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",M4ybygBlWqImBn9oZ,100,9,0.09
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",NgXwdx5KkZI5GRWa,100,13,0.13
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",R3mexpM2YAtdPbL7,100,7,0.07
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",W4XOzzNEbrtZz4dW,100,2,0.02
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",k5bqyxx2lzIbrlg9,100,8,0.08
+fsc,w2v2_3ep,"wav2vec 2.0, 3 epochs",zZezMeg5XvcbRdg3,100,2,0.02
 fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",2ojo7YRL7Gck83Z3,100,25,0.25
 fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",7B4XmNppyrCK977p,100,26,0.26
 fsc,w2v2_8ep_noise,"wav2vec 2.0, 8 epochs + noise",7NqqnAOPVVSKnxyv,100,4,0.04

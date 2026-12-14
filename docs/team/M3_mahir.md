@@ -36,7 +36,7 @@ Every one of your tasks below depends only on work that is already merged or on 
 | T33 | Statistics module `support/stats.py` ([card](#t33)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T37 | Literature notes ([card](#t37)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T13 | k-NN → `results/knn/fsc/` ([card](#t13)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
-| T17 | wav2vec 2.0, 3 epochs → `results/w2v2_3ep/fsc/` ([card](#t17)) | — | 🟡 running | |
+| T17 | wav2vec 2.0, 3 epochs → `results/w2v2_3ep/fsc/` ([card](#t17)) | — | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T45 | HuBERT Base, 15 epochs + white noise → `results/hubert_15ep_noise/fsc/` ([card](#t45)) | — | 🟡 running | |
 | T20 | Results table `support/results_table.py` ([card](#t20)) | T33 | ✅ | Tanvir (for M3) · 2026-12-14 |
 | T34 | Error analysis `support/error_analysis.py` on your runs ([card](#t34)) | T13 | ✅ | Tanvir (for M3) · 2026-12-14 |
