@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>TenVoices Slides</title>
 <!--
-  Presentation slides (16:9, 1280x720 per slide), task T27. This is the TEMPLATE: every number
+  Presentation slides (16:9, 1280x720 per slide), tasks T27 and T28: a 9-minute talk, four 2-minute parts
+  (one per member) and a 1-minute demo video. This is the TEMPLATE: every number
   is a placeholder such as {{fsc:svm:unseen:accuracy}}, filled from results/ by
       python -m support.presentation
   which writes others/slides.html and exports others/slides.pdf (one page per slide).
@@ -53,213 +54,286 @@
   img.fig{display:block;max-width:100%;border-radius:10px;background:#fff}
   .src{position:absolute;left:72px;bottom:26px;font:13px var(--mono);color:var(--dim)}
   .num{position:absolute;right:48px;bottom:24px;font:13px var(--mono);color:var(--dim)}
+  /* ---- 9-minute deck: four 2-minute parts (one per member) + a 1-minute video ---- */
+  p,li{font-size:25px}
+  h2{font:650 40px/1.15 var(--display);margin:8px 0 24px}
+  .card p,.card li{font-size:21px}
+  /* who is speaking, and where we are: 4 parts + video */
+  .who{position:absolute;right:72px;top:54px;display:flex;align-items:center;gap:14px;font:600 14px var(--mono);
+    letter-spacing:.14em;color:var(--mut)}
+  .who b{color:var(--amber);font-weight:700}
+  .bar{display:flex;gap:6px}
+  .bar i{display:block;width:34px;height:6px;border-radius:3px;background:rgba(159,178,204,.25)}
+  .bar i.on{background:var(--teal)}
+  .bar i.vid{width:18px}
+  .bar i.vid.on{background:var(--amber)}
+  /* horizontal accuracy bars, widths straight from results/ */
+  .bars{display:grid;gap:14px}
+  .brow{display:grid;grid-template-columns:330px 1fr 110px;align-items:center;gap:16px;font-size:22px}
+  .brow .track{height:30px;border-radius:8px;background:rgba(159,178,204,.14);overflow:hidden}
+  .brow .fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--blue),var(--teal))}
+  .brow .fill.old{background:#7f8ea3}
+  .brow .fill.amber{background:linear-gradient(90deg,#ff9d3c,var(--amber))}
+  .brow b{font:700 26px var(--display);text-align:right;font-variant-numeric:tabular-nums}
+  .sub{font:600 14px var(--mono);letter-spacing:.2em;color:var(--teal);margin:0 0 12px}
+  .stat{text-align:center}
+  .stat b{display:block;font:700 60px/1 var(--display);background:linear-gradient(90deg,var(--teal),var(--blue));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat b.warm{background:linear-gradient(90deg,#ff9d3c,var(--amber));-webkit-background-clip:text;background-clip:text}
+  .stat span{display:block;font-size:19px;color:var(--mut);margin-top:10px;line-height:1.3}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:18px}
+  .row .arrow{color:var(--teal);font-size:40px}
+  .names{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+  .names .card{padding:18px 20px}
+  .names b{display:block;font:650 23px var(--display);color:var(--txt)}
+  .names span{display:block;font-size:17px;color:var(--mut);margin-top:6px;line-height:1.3}
+  .names i{display:block;font:600 13px var(--mono);letter-spacing:.2em;color:var(--amber);font-style:normal;margin-bottom:8px}
+  /* the 5 speaker-independent folds as a picture */
+  .folds{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;font:600 13px var(--mono)}
+  .folds span{height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:rgba(98,168,255,.22);color:var(--mut)}
+  .folds span.t{background:var(--teal);color:#04202a}
+  .folds span.v{background:var(--amber);color:#2a1800}
+  .legend{display:flex;gap:22px;font-size:17px;color:var(--mut);margin-top:12px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+  /* hypothesis verdicts, coloured by their value */
+  td.v{font-weight:650;text-align:center}
+  td.v[data-v="holds"]{color:var(--teal)}
+  td.v[data-v="does not hold"]{color:var(--red)}
+  td.v[data-v="not yet computable"],td.v[data-v="TBD"]{color:var(--dim)}
+  th.c,td.c{text-align:center}
+  .quote{font-size:22px;color:#d4e0f0;border-left:4px solid var(--amber);padding:6px 0 6px 18px;margin-top:22px}
+  .video{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+  .play{width:150px;height:150px;border-radius:50%;border:5px solid var(--amber);display:flex;align-items:center;
+    justify-content:center;font-size:64px;color:var(--amber);padding-left:14px;margin-bottom:34px}
   /* Footer of every slide: group number and the names of all members (course manual) */
   section::after{content:"Group {{course:group}}  \00B7  Tanvir Ahmed  \00B7  Md. Shahriar Rakib Rabbi  \00B7  Mahir Ahmed  \00B7  Shafil Ahmed";
-    position:absolute;left:0;right:0;bottom:6px;text-align:center;font:12px var(--mono);color:var(--mut);letter-spacing:.04em}
-  .stage{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .stage .card b{display:block;font:700 15px var(--mono);color:var(--amber);margin-bottom:8px}
-  .stage .card p{font-size:18px}
+    position:absolute;left:0;right:0;bottom:7px;text-align:center;font:13px var(--mono);color:var(--mut);letter-spacing:.04em}
 </style>
 </head>
 <body>
 
 <section>
-  <div style="margin-top:150px">
-    <div class="kicker">CSE445 &middot; NORTH SOUTH UNIVERSITY &middot; 2026</div>
-    <h1>TenVoices: Speech Recognition<br>from Ten Voices</h1>
-    <p class="mut" style="margin-top:22px;font-size:26px">Which of 50 phrases was spoken &mdash; by a voice the system has never heard?</p>
-    <p style="margin-top:56px;font-size:21px">Tanvir Ahmed &middot; Md. Shahriar Rakib Rabbi &middot; Mahir Ahmed &middot; Shafil Ahmed</p>
+  <div style="margin-top:84px">
+    <div class="kicker">{{course:code}} &middot; NORTH SOUTH UNIVERSITY &middot; 2026</div>
+    <h1>TenVoices: which of 50 phrases<br>was spoken, by a voice never heard?</h1>
+    <p class="mut" style="margin-top:18px;font-size:25px">Traditional ML vs fine-tuned wav2vec 2.0 vs zero-shot Whisper, on two 10-speaker datasets</p>
+  </div>
+  <div class="names">
+    <div class="card"><i>PART 1</i><b>Tanvir Ahmed</b><span>Task, pipeline, headline results</span></div>
+    <div class="card"><i>PART 2</i><b>Md. Shahriar Rakib Rabbi</b><span>The two datasets, fine-tuning length</span></div>
+    <div class="card"><i>PART 3</i><b>Mahir Ahmed</b><span>Evaluation and the five hypotheses</span></div>
+    <div class="card"><i>PART 4</i><b>Shafil Ahmed</b><span>Where the gain comes from, live demo</span></div>
   </div>
   <div class="num">1</div>
 </section>
 
 <section>
-  <div class="kicker">THE TASK</div>
-  <h2>Recognise one of 50 phrases, from unfamiliar speakers</h2>
-  <div class="cols">
-    <ul>
-      <li>Input: one spoken command or sentence (&ldquo;turn the lights on&rdquo;).</li>
-      <li>Output: which of the <em>50 phrases</em> it was, with a confidence.</li>
-      <li>The hard part: the test speakers are <em>never heard in training</em>.</li>
-    </ul>
-    <div class="card">
-      <h3>RESEARCH QUESTIONS</h3>
-      <ul>
-        <li>Which approach recognises speech most accurately?</li>
-        <li>Does longer fine-tuning help?</li>
-        <li>How do new speakers, accents and noise affect results?</li>
-      </ul>
-    </div>
+  <div class="who"><b>TANVIR AHMED</b><div class="bar"><i class="on"></i><i></i><i></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 1 &middot; THE TASK AND OUR APPROACH</div>
+  <h2>One clip in, one of 50 phrases out</h2>
+  <p style="margin-bottom:22px">&ldquo;turn up the heat in the kitchen&rdquo; &rarr; <em>phrase 45 of 50</em>. The hard part: the test speakers are <em>never heard in training</em>.</p>
+  <div class="stage">
+    <div class="card"><b>1 &middot; MFCC + CLASSIC ML</b><p>78 MFCC statistics &rarr; k-NN, SVM, Random Forest, XGBoost</p></div>
+    <div class="card"><b>2 &middot; BASELINE</b><p>wav2vec 2.0 with an untrained head: chance level</p></div>
+    <div class="card"><b>3 &middot; OUR APPROACH</b><p>wav2vec 2.0 fine-tuned 3 / 8 / 15 epochs with white-noise augmentation</p></div>
+    <div class="card"><b>4 &middot; WHISPER</b><p>Zero-shot speech-to-text; transcript matched to the nearest phrase</p></div>
   </div>
+  <p class="mut" style="margin-top:24px;font-size:21px">One shared pipeline: the same pre-processing, the same splits and the same evaluation code for all 13 model settings.</p>
   <div class="num">2</div>
 </section>
 
 <section>
-  <div class="kicker">DATA</div>
-  <h2>Two published 10-speaker subsets</h2>
-  <div class="cols">
-    <div class="card">
-      <h3>TENVOICES-FSC &middot; MAIN</h3>
-      <p>From <em>Fluent Speech Commands</em> (Lugosch et al., 2019): 10 speakers (5 F, 5 M) &times; 50 smart-home commands &times; 2 takes = <b>1,000 clips</b>.</p>
-      <p class="mut" style="margin-top:12px">Many commands share most of their words: &ldquo;switch the lights <em>on</em>&rdquo; vs &ldquo;<em>off</em>&rdquo;.</p>
+  <div class="who"><b>TANVIR AHMED</b><div class="bar"><i class="on"></i><i></i><i></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 1 &middot; HEADLINE RESULTS</div>
+  <h2>Accuracy on speakers never heard in training</h2>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="sub">TENVOICES-FSC &middot; 1,000 CLIPS &middot; CHANCE 2%</div>
+      <div class="bars">
+        <div class="brow"><span>Best MFCC model (SVM)</span><div class="track"><div class="fill old" style="width:{{fsc:svm:unseen:accuracy}}"></div></div><b>{{fsc:svm:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:{{fsc:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill amber" style="width:{{fsc:whisper_small:unseen:accuracy}}"></div></div><b>{{fsc:whisper_small:unseen:accuracy}}</b></div>
+      </div>
+      <div class="sub" style="margin-top:26px">TENVOICES-L2 &middot; 500 CLIPS &middot; NON-NATIVE SPEAKERS</div>
+      <div class="bars">
+        <div class="brow"><span>Best MFCC model (Random Forest)</span><div class="track"><div class="fill old" style="width:{{l2arctic:random_forest:unseen:accuracy}}"></div></div><b>{{l2arctic:random_forest:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill amber" style="width:{{l2arctic:whisper_small:unseen:accuracy}}"></div></div><b>{{l2arctic:whisper_small:unseen:accuracy}}</b></div>
+      </div>
     </div>
     <div class="card">
-      <h3>TENVOICES-L2 &middot; ACCENTS</h3>
-      <p>From <em>L2-ARCTIC</em> (Zhao et al., 2018): 10 non-native speakers &mdash; first languages Hindi, Mandarin, Spanish, Korean, Vietnamese &times; 50 sentences = <b>500 clips</b>.</p>
-      <p class="mut" style="margin-top:12px">Selected by script with fixed rules; audio never redistributed.</p>
+      <h3>HEAVY NOISE &middot; 5 dB &middot; FSC</h3>
+      <table style="font-size:21px">
+        <tr><th></th><th>clean</th><th>5 dB</th></tr>
+        <tr><td>trained with noise</td><td>{{fsc:noise:w2v2_15ep_noise:clean}}</td><td class="hi">{{fsc:noise:w2v2_15ep_noise:5}}</td></tr>
+        <tr><td>trained without</td><td>{{fsc:noise:w2v2_15ep:clean}}</td><td class="lo">{{fsc:noise:w2v2_15ep:5}}</td></tr>
+        <tr><td>Random Forest</td><td>{{fsc:noise:random_forest:clean}}</td><td class="lo">{{fsc:noise:random_forest:5}}</td></tr>
+      </table>
+      <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio.</p>
     </div>
   </div>
+  <div class="src">source: results/&lt;member&gt;/&lt;run&gt;/&lt;dataset&gt;/summary.json &middot; results/M1_tanvir/noise/</div>
   <div class="num">3</div>
 </section>
 
 <section>
-  <div class="kicker">METHOD</div>
-  <h2>Four stages, one shared pipeline</h2>
-  <p class="mut" style="margin-bottom:22px">All audio: mono, 16 kHz, silence trimmed, peak-normalised, padded to 6 s.</p>
-  <div class="stage">
-    <div class="card"><b>1 &middot; MFCC + CLASSIC ML</b><p>13 MFCCs + &Delta; + &Delta;&Delta;, mean and std (78 values) &rarr; k-NN, SVM, Random Forest, XGBoost.</p></div>
-    <div class="card"><b>2 &middot; UNTRAINED BASELINE</b><p>wav2vec 2.0 with a new, untrained head: the chance level.</p></div>
-    <div class="card"><b>3 &middot; FINE-TUNED</b><p>wav2vec 2.0 for 3 / 8 / 15 epochs, white-noise augmentation; also WavLM, HuBERT and a frozen linear probe.</p></div>
-    <div class="card"><b>4 &middot; WHISPER</b><p>Zero-shot speech-to-text; the transcript is matched to the nearest of the 50 phrases.</p></div>
+  <div class="who"><b>MD. SHAHRIAR RAKIB RABBI</b><div class="bar"><i></i><i class="on"></i><i></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 2 &middot; THE DATA</div>
+  <h2>Two 10-speaker subsets, selected by script</h2>
+  <div class="cols" style="align-items:start">
+    <div>
+      <div class="card">
+        <h3>TENVOICES-FSC &middot; COMMANDS</h3>
+        <p>From Fluent Speech Commands: 10 speakers (5 F, 5 M) &times; 50 commands &times; 2 takes = <b>1,000 clips</b></p>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>TENVOICES-L2 &middot; ACCENTS</h3>
+        <p>From L2-ARCTIC: 10 non-native speakers, 5 first languages &times; 50 sentences = <b>500 clips</b></p>
+      </div>
+      <ul style="margin-top:22px">
+        <li><em>997 of 1,000</em> clips pass every automatic check</li>
+        <li><em>100 of 100</em> listened clips match their transcript</li>
+      </ul>
+    </div>
+    <img class="fig" src="../images/dataset_fsc.png" style="width:100%">
   </div>
+  <div class="src">source: data/README.md (datasheet) &middot; data/subsets/qc_fsc_summary.json &middot; data/listen_check_fsc.csv</div>
   <div class="num">4</div>
 </section>
 
 <section>
-  <div class="kicker">EVALUATION</div>
-  <h2>Fair comparison: seen vs unseen speakers</h2>
-  <div class="cols">
+  <div class="who"><b>MD. SHAHRIAR RAKIB RABBI</b><div class="bar"><i></i><i class="on"></i><i></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 2 &middot; HOW LONG TO FINE-TUNE?</div>
+  <h2>3, 8 and 15 epochs of wav2vec 2.0</h2>
+  <p class="mut" style="font-size:21px;margin-bottom:6px">Accuracy on unseen speakers, TenVoices-FSC</p>
+  <div class="row" style="margin-top:14px">
+    <div class="stat" style="width:26%"><b>{{fsc:w2v2_3ep:unseen:accuracy}}</b><span>3 epochs</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="stat" style="width:26%"><b>{{fsc:w2v2_8ep_noise:unseen:accuracy}}</b><span>8 epochs + noise</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="stat" style="width:26%"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>15 epochs + noise</span></div>
+  </div>
+  <div class="cols" style="margin-top:36px;grid-template-columns:1.25fr 1fr">
+    <!--SLIDE5-TEXT-->
     <div class="card">
-      <h3>RANDOM SPLIT</h3>
-      <p>80 / 20, stratified by phrase. The test speakers were also heard in training.</p>
-    </div>
-    <div class="card">
-      <h3>SPEAKER-INDEPENDENT &middot; HEADLINE</h3>
-      <p>5 folds: 7 training, 1 validation, 2 test speakers; every speaker is tested once.</p>
+      <h3>ALSO MEASURED &middot; UNSEEN SPEAKERS</h3>
+      <table style="font-size:21px">
+        <tr><td>XGBoost on MFCC</td><td>{{fsc:xgboost:unseen:accuracy}}</td></tr>
+        <tr><td>WavLM Base+, 15 epochs</td><td>{{fsc:wavlm_15ep_noise:unseen:accuracy}}</td></tr>
+        <tr><td>HuBERT Base, 15 epochs</td><td>{{fsc:hubert_15ep_noise:unseen:accuracy}}</td></tr>
+      </table>
     </div>
   </div>
-  <ul style="margin-top:30px">
-    <li>Accuracy, macro F1, confusion matrices, accuracy per speaker; word error rate for Whisper.</li>
-    <li>Best epoch and hyper-parameters chosen on validation data, never on the test set.</li>
-    <li>White noise added to the test clips at 20 / 10 / 5 dB.</li>
-  </ul>
+  <div class="src">source: results/M2_rabbi/ &middot; results/M3_mahir/ &middot; results/hypotheses.csv</div>
   <div class="num">5</div>
 </section>
 
 <section>
-  <div class="kicker">RESULTS &middot; TENVOICES-FSC</div>
-  <h2>Accuracy on seen and unseen speakers</h2>
-  <img class="fig" src="../images/results_fsc_accuracy.png" style="height:470px">
-  <div class="src">source: results/&lt;run&gt;/fsc/summary.json &middot; figure: python -m support.visualization --results results</div>
+  <div class="who"><b>MAHIR AHMED</b><div class="bar"><i></i><i></i><i class="on"></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 3 &middot; EVALUATION</div>
+  <h2>Every speaker is tested by a model that never heard them</h2>
+  <div class="cols" style="grid-template-columns:1.15fr 1fr;gap:40px;align-items:start">
+    <div>
+      <div class="sub">5 FOLDS &times; 10 SPEAKERS</div>
+      <div class="folds" style="margin-bottom:6px"><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="folds" style="margin-bottom:6px"><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="folds" style="margin-bottom:6px"><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span></div>
+      <div class="folds" style="margin-bottom:6px"><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span></div>
+      <div class="folds" style="margin-bottom:6px"><span class="v">val</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span></div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>2 test speakers</span><span><i style="background:var(--amber)"></i>1 validation</span><span><i style="background:rgba(98,168,255,.35)"></i>7 training</span></div>
+      <p class="mut" style="margin-top:20px;font-size:21px">Headline = all 5 folds pooled: every clip predicted once. A random 80/20 split shows the &ldquo;seen speakers&rdquo; case.</p>
+    </div>
+    <div class="card">
+      <h3>DROP FROM SEEN TO UNSEEN &middot; FSC</h3>
+      <table style="font-size:21px">
+        <tr><th></th><th>seen</th><th>unseen</th><th>drop</th></tr>
+        <tr><td>SVM</td><td>{{fsc:svm:random:accuracy}}</td><td>{{fsc:svm:unseen:accuracy}}</td><td>{{fsc:svm:drop}}</td></tr>
+        <tr><td>Random Forest</td><td>{{fsc:random_forest:random:accuracy}}</td><td>{{fsc:random_forest:unseen:accuracy}}</td><td>{{fsc:random_forest:drop}}</td></tr>
+        <tr><td>wav2vec 2.0</td><td>{{fsc:w2v2_15ep_noise:random:accuracy}}</td><td>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</td><td>{{fsc:w2v2_15ep_noise:drop}}</td></tr>
+        <tr><td>Whisper</td><td>{{fsc:whisper_small:random:accuracy}}</td><td>{{fsc:whisper_small:unseen:accuracy}}</td><td>{{fsc:whisper_small:drop}}</td></tr>
+      </table>
+      <p class="mut" style="margin-top:12px;font-size:18px">drop in percentage points</p>
+    </div>
+  </div>
+  <div class="src">source: data/splits/ &middot; results/all_results.csv</div>
   <div class="num">6</div>
 </section>
 
 <section>
-  <div class="kicker">RESULTS</div>
-  <h2>Pre-training does most of the work</h2>
-  <p>The same wav2vec 2.0 Base model, on unseen speakers:</p>
-  <div class="big">
-    <div><b>{{fsc:w2v2_untrained:unseen:accuracy}}</b><span>untrained head<br>(chance is 2%)</span></div>
-    <div class="arrow">&#8594;</div>
-    <div><b>{{fsc:w2v2_probe:unseen:accuracy}}</b><span>frozen features +<br>logistic regression</span></div>
-    <div class="arrow">&#8594;</div>
-    <div><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned<br>15 epochs + noise</span></div>
-  </div>
-  <p class="mut" style="margin-top:40px">For comparison: MFCC + SVM reaches {{fsc:svm:unseen:accuracy}}, MFCC + Random Forest {{fsc:random_forest:unseen:accuracy}}; zero-shot Whisper {{fsc:whisper_small:unseen:accuracy}}.</p>
-  <div class="src">source: results/{w2v2_untrained,w2v2_probe,svm}/fsc &middot; results/M1_tanvir/{w2v2_15ep_noise,whisper_small}/fsc</div>
+  <div class="who"><b>MAHIR AHMED</b><div class="bar"><i></i><i></i><i class="on"></i><i></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 3 &middot; FIVE HYPOTHESES, FIXED BEFORE TRAINING</div>
+  <h2>Decided by code, reported whether they hold or not</h2>
+  <table style="font-size:21px">
+    <tr><th></th><th class="c">TENVOICES-FSC</th><th class="c">TENVOICES-L2</th></tr>
+    <tr><td><b style="color:var(--amber)">H1</b>&nbsp; Fine-tuned wav2vec 2.0 beats the best MFCC model by 20+ points</td><td class="v" data-v="{{h1:fsc:verdict}}">{{h1:fsc:verdict}}</td><td class="v" data-v="{{h1:l2arctic:verdict}}">{{h1:l2arctic:verdict}}</td></tr>
+    <tr><td><b style="color:var(--amber)">H2</b>&nbsp; MFCC models lose more on unseen speakers</td><td class="v" data-v="{{h2:fsc:verdict}}">{{h2:fsc:verdict}}</td><td class="v" data-v="{{h2:l2arctic:verdict}}">{{h2:l2arctic:verdict}}</td></tr>
+    <tr><td><b style="color:var(--amber)">H3</b>&nbsp; Noise training: better in noise, at most 2 points lost on clean</td><td class="v" data-v="{{h3:fsc:verdict}}">{{h3:fsc:verdict}}</td><td class="v" data-v="{{h3:l2arctic:verdict}}">{{h3:l2arctic:verdict}}</td></tr>
+    <tr><td><b style="color:var(--amber)">H4</b>&nbsp; Diminishing returns from longer fine-tuning</td><td class="v" data-v="{{h4:fsc:verdict}}">{{h4:fsc:verdict}}</td><td class="v" data-v="{{h4:l2arctic:verdict}}">{{h4:l2arctic:verdict}}</td></tr>
+    <tr><td><b style="color:var(--amber)">H5</b>&nbsp; Whisper makes more word errors on non-native speech</td><td class="v" colspan="2" data-v="{{h5:verdict}}">{{h5:verdict}} &nbsp;(p = {{h5:p}})</td></tr>
+  </table>
+  <div class="quote">Typical error of the MFCC models: &ldquo;increase the temperature in the <em>bathroom</em>&rdquo; heard as &ldquo;&hellip; in the <em>washroom</em>&rdquo;.</div>
+  <div class="src">source: results/hypotheses.csv (python -m support.hypotheses) &middot; results/errors/</div>
   <div class="num">7</div>
 </section>
 
 <section>
-  <div class="kicker">RESULTS &middot; NOISE</div>
-  <h2>White-noise training buys robustness</h2>
-  <div class="cols" style="grid-template-columns:1.1fr 1fr;align-items:start">
-    <table>
-      <tr><th>unseen speakers</th><th>clean</th><th>20 dB</th><th>10 dB</th><th>5 dB</th></tr>
-      <tr><td>wav2vec 2.0 + noise</td><td>{{fsc:noise:w2v2_15ep_noise:clean}}</td><td>{{fsc:noise:w2v2_15ep_noise:20}}</td><td class="hi">{{fsc:noise:w2v2_15ep_noise:10}}</td><td class="hi">{{fsc:noise:w2v2_15ep_noise:5}}</td></tr>
-      <tr><td>wav2vec 2.0, no noise</td><td>{{fsc:noise:w2v2_15ep:clean}}</td><td>{{fsc:noise:w2v2_15ep:20}}</td><td>{{fsc:noise:w2v2_15ep:10}}</td><td class="lo">{{fsc:noise:w2v2_15ep:5}}</td></tr>
-      <tr><td>MFCC + Random Forest</td><td>{{fsc:noise:random_forest:clean}}</td><td class="lo">{{fsc:noise:random_forest:20}}</td><td class="lo">{{fsc:noise:random_forest:10}}</td><td class="lo">{{fsc:noise:random_forest:5}}</td></tr>
-    </table>
-    <img class="fig" src="../images/results_fsc_noise.png" style="height:330px">
+  <div class="who"><b>SHAFIL AHMED</b><div class="bar"><i></i><i></i><i></i><i class="on"></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 4 &middot; WHERE DOES THE GAIN COME FROM?</div>
+  <h2>The same wav2vec 2.0 model, three ways</h2>
+  <p class="mut" style="font-size:21px">Accuracy on unseen speakers, TenVoices-FSC</p>
+  <div class="row" style="margin-top:34px">
+    <div class="stat" style="width:27%"><b class="warm">{{fsc:w2v2_untrained:unseen:accuracy}}</b><span>untrained head<br>(chance is 2%)</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="stat" style="width:27%"><b>{{fsc:w2v2_probe:unseen:accuracy}}</b><span>frozen features +<br>logistic regression</span></div>
+    <div class="arrow">&#8594;</div>
+    <div class="stat" style="width:27%"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned,<br>15 epochs + noise</span></div>
   </div>
-  <p class="mut" style="margin-top:26px">Training with noise costs a little on clean audio but keeps the model usable at 5 dB; MFCC features collapse to chance as soon as noise is added.</p>
-  <div class="src">source: results/M1_tanvir/noise/*_fsc.csv</div>
+  <p style="margin-top:44px">Pre-training alone already beats every MFCC model (best: SVM, {{fsc:svm:unseen:accuracy}}); fine-tuning adds the rest.</p>
+  <div class="src">source: results/M4_shafil/{w2v2_untrained,w2v2_probe,svm}/fsc &middot; results/M1_tanvir/w2v2_15ep_noise/fsc</div>
   <div class="num">8</div>
 </section>
 
 <section>
-  <div class="kicker">RESULTS &middot; TENVOICES-L2</div>
-  <h2>Accents: right sentence, more word errors</h2>
-  <div class="cols">
-    <table>
-      <tr><th>unseen first language</th><th>accuracy</th></tr>
-      <tr><td>MFCC + Random Forest</td><td class="lo">{{l2arctic:random_forest:unseen:accuracy}}</td></tr>
-      <tr><td>Whisper small, zero-shot</td><td class="hi">{{l2arctic:whisper_small:unseen:accuracy}}</td></tr>
-    </table>
-    <table>
-      <tr><th>Whisper word error rate</th><th>unseen folds</th></tr>
-      <tr><td>TenVoices-FSC (native)</td><td>{{fsc:wer:whisper_small}}</td></tr>
-      <tr><td>TenVoices-L2 (non-native)</td><td class="lo">{{l2arctic:wer:whisper_small}}</td></tr>
-    </table>
-  </div>
-  <p class="mut" style="margin-top:34px">Whisper still picks the right sentence almost every time, but its transcripts contain more errors for non-native speakers (hypothesis H5, tested formally in the report).</p>
-  <div class="src">source: results/M1_tanvir/{random_forest,whisper_small}/{fsc,l2arctic}/summary.json</div>
-  <div class="num">9</div>
-</section>
-
-<section>
-  <div class="kicker">DEMO</div>
-  <h2>Live demo: speak, see, recognise</h2>
+  <div class="who"><b>SHAFIL AHMED</b><div class="bar"><i></i><i></i><i></i><i class="on"></i><i class="vid"></i></div></div>
+  <div class="kicker">PART 4 &middot; THE DEMO</div>
+  <h2>Speak a command, see what the model hears</h2>
   <div class="cols" style="grid-template-columns:1fr 1.05fr;align-items:start">
     <div>
       <ul>
-        <li><em>python app.py</em>: record or upload a phrase.</li>
-        <li>Shows what the model receives: waveform, spectrograms, MFCCs.</li>
-        <li>Top-5 phrases with confidence; optional Whisper transcript.</li>
+        <li>Record or upload a command</li>
+        <li>Waveform, spectrogram and MFCCs of the clip</li>
+        <li>Top-5 phrases with confidence, and the Whisper transcript</li>
       </ul>
-      <table style="margin-top:24px;font-size:19px">
+      <table style="margin-top:26px;font-size:21px">
         <tr><th>a new voice, 3 commands</th><th>correct</th></tr>
         <tr><td>MFCC + SVM</td><td class="lo">{{demo:svm}}</td></tr>
         <tr><td>Linear probe</td><td class="lo">{{demo:w2v2_probe}}</td></tr>
         <tr><td>Whisper, zero-shot</td><td class="hi">{{demo:whisper_small}}</td></tr>
       </table>
     </div>
-    <img class="fig" src="../images/example_lights_overview.png" style="height:520px;margin:-40px auto 0">
+    <img class="fig" src="../images/example_lights_overview.png" style="height:500px;margin:-30px auto 0">
   </div>
   <div class="src">source: results/demo_check/shafil_voice_fsc.csv (3 clips: an illustration, not a test)</div>
+  <div class="num">9</div>
+</section>
+
+<section>
+  <div class="who"><div class="bar"><i></i><i></i><i></i><i></i><i class="vid on"></i></div></div>
+  <div class="video">
+    <div class="play">&#9654;</div>
+    <div class="kicker" style="color:var(--amber)">DEMO VIDEO &middot; 1 MINUTE</div>
+    <h1 style="margin-top:16px">The system running</h1>
+    <p class="mut" style="margin-top:18px;font-size:24px">others/demo_video.mp4</p>
+  </div>
   <div class="num">10</div>
 </section>
 
 <section>
-  <div class="kicker">CONCLUSIONS</div>
+  <div class="kicker">TAKEAWAYS</div>
   <h2>What we learned</h2>
-  <div class="cols">
-    <ul>
-      <li>Self-supervised pre-training makes 50 commands learnable from <em>7 training speakers</em>.</li>
-      <li>MFCC models depend heavily on the speaker and fail in noise.</li>
-      <li>Noise augmentation trades a little clean accuracy for robustness.</li>
-      <li>Zero-shot Whisper is the strongest and most portable, but accents raise its word errors.</li>
-    </ul>
-    <div class="card">
-      <h3>FUTURE WORK</h3>
-      <ul>
-        <li>Fine-tune Whisper or wav2vec 2.0 (CTC) on non-native speech.</li>
-        <li>Multilingual pre-training (XLS-R).</li>
-        <li>Bangladeshi speakers reading the same commands.</li>
-        <li>All 97 FSC speakers: how accuracy scales with speakers.</li>
-      </ul>
-    </div>
-  </div>
+  <!--SLIDE11-TEXT-->
+  <p class="mut" style="margin-top:30px;font-size:21px">Code, subset lists, results and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>
   <div class="num">11</div>
-</section>
-
-<section>
-  <div style="margin-top:170px;text-align:center">
-    <div class="kicker">THANK YOU</div>
-    <h1>Questions?</h1>
-    <p class="mut" style="margin-top:26px">github.com/minhaz-42/Voices-Speech-Recognition-445</p>
-  </div>
-  <div class="num">12</div>
 </section>
 
 </body>

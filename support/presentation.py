@@ -87,6 +87,25 @@ def collect_values(results: str | Path | None = None) -> dict[str, tuple[str, st
     return values
 
 
+def analysis_values(results: str | Path | None = None) -> dict[str, tuple[str, str]]:
+    """The numbers of the combined analysis, for the slides: ``{{fsc:svm:drop}}``,
+    ``{{fsc:svm:unseen:ci}}`` (``results/all_results.csv``) and ``{{h1:fsc:verdict}}``,
+    ``{{h5:p}}`` (``results/hypotheses.csv``), formatted as in the report (``support/report.py``).
+    """
+    from support.report import hypothesis_values, results_values
+
+    cfg = load_config()
+    if results is not None:
+        cfg["paths"]["results"] = str(Path(results).resolve())
+    root = resolve_path(cfg, "results")
+    values: dict[str, tuple[str, str]] = {}
+    if (root / "all_results.csv").exists():
+        values.update(results_values(pd.read_csv(root / "all_results.csv"), _relative(root / "all_results.csv")))
+    if (root / "hypotheses.csv").exists():
+        values.update(hypothesis_values(pd.read_csv(root / "hypotheses.csv"), _relative(root / "hypotheses.csv")))
+    return values
+
+
 def fill(template: str, values: dict[str, tuple[str, str]]) -> tuple[str, list[dict[str, Any]]]:
     """Replace every placeholder in ``template``.
 
@@ -215,7 +234,7 @@ def build(results: str | Path | None = None, others: str | Path = "others", do_r
         The files written.
     """
     others = PROJECT_ROOT / others if not Path(others).is_absolute() else Path(others)
-    values = collect_values(results)
+    values = collect_values(results) | analysis_values(results)
     written: list[Path] = []
     used: dict[str, list[dict[str, Any]]] = {}
     for template, (html_name, rendered, width, height) in OUTPUTS.items():
