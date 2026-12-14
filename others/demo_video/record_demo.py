@@ -9,7 +9,8 @@ soundtrack, so every voice is heard while its answer appears.
 
 Every number in a caption is read from the repository at recording time: the accuracies from the
 site's own ``/api/meta`` (``results/``) and the totals of the clip check from
-``results/demo_voices/system_voices.csv``.
+``results/demo_voices/system_voices.csv``. The script also compares every answer on screen with
+that table and stops with an error if one differs, so the video cannot disagree with the file.
 
 Needs Playwright, which is not in requirements.txt (only this script uses it)::
 
@@ -46,7 +47,7 @@ SETUP_JS = """
   style.textContent = `
     body { padding-bottom: %(band)dpx; }
     .listen { min-height: calc(100vh - 56px - %(band)dpx); }
-    html { scroll-padding-top: 64px; }
+    html { scroll-behavior: auto !important; overflow-anchor: none; }
     #demo-caption { position: fixed; left: 0; right: 0; bottom: 0; height: %(band)dpx; z-index: 99999;
       display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 40px;
       background: #17191c; color: #f5f1e8; font: 500 22px/1.3 "IBM Plex Sans", "Segoe UI", Arial, sans-serif; }
@@ -72,16 +73,27 @@ def totals(check: Path) -> dict[str, str]:
     return {key: f"{a}/{b}" for key, (a, b) in out.items()}
 
 
+def recorded_answers(check: Path) -> dict[tuple[str, str], str]:
+    """``{(file, recogniser): phrase ID}`` of the clip check."""
+    with open(check, encoding="utf-8") as handle:
+        return {(row["file"], row["recognizer"]): row["phrase_id"] for row in csv.DictReader(handle)}
+
+
 def main() -> None:
     with open(CLIPS / "clips.csv", encoding="utf-8") as handle:
         listed = {row["name"]: row for row in csv.DictReader(handle)}
+    expected = recorded_answers(CHECK)
+    differences: list[str] = []
     clips = [listed[name] for name in SHOWN if name in listed]
     check = totals(CHECK)
     events: dict = {"clips": []}
 
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=False,
-                                    args=["--window-position=-3000,0", f"--window-size={W + 20},{H + 100}"])
+                                    args=["--window-position=-3000,0", f"--window-size={W + 20},{H + 100}",
+                                          # the window is off-screen: keep Chrome from slowing its page down
+                                          "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding",
+                                          "--disable-background-timer-throttling"])
         ctx = browser.new_context(viewport={"width": W, "height": H}, device_scale_factor=1,
                                   record_video_dir=str(OUT), record_video_size={"width": W, "height": H})
         t0 = time.monotonic()
@@ -103,11 +115,14 @@ def main() -> None:
         if meta["whisper"]["status"] != "ready":
             raise SystemExit("Whisper is not ready yet: wait until the site's start page shows it as ready.")
         accuracy = {r["run"]: f"{100 * r['unseen']:.1f}%" for r in meta["results"] if r["unseen"] is not None}
+        on_screen = ["whisper_small", *[m["run"] for m in meta["models"]]]   # the order of the rows of answers
         page.evaluate(SETUP_JS)
         page.wait_for_timeout(1200)
         cap = lambda html: page.evaluate("(h) => { document.getElementById('demo-caption').innerHTML = `<div>${h}</div>`; }", html)
+        # jump, do not glide: a gliding scroll is drawn unevenly while the models keep the processor busy
         scroll = lambda selector: page.evaluate(
-            "(s) => document.querySelector(s).scrollIntoView({behavior: 'smooth', block: 'start'})", selector)
+            "(s) => window.scrollTo({top: document.querySelector(s).getBoundingClientRect().top + window.scrollY - 64,"
+            " behavior: 'instant'})", selector)
 
         def play(clip: dict, number: int) -> None:
             seconds = sf.info(CLIPS / clip["file"]).duration
@@ -122,6 +137,11 @@ def main() -> None:
                                    timeout=120000)
             events["clips"].append({"file": clip["file"], "uploaded": uploaded, "answered": now(),
                                     "seconds": round(seconds, 3)})
+            shown = page.eval_on_selector_all("#model-list li .m-answer small", "els => els.map(e => e.textContent)")
+            for recogniser, phrase_id in zip(on_screen, shown):
+                if expected.get((clip["file"], recogniser)) != phrase_id:
+                    differences.append(f"{clip['file']} / {recogniser}: the site shows {phrase_id}, {CHECK.name} has "
+                                       f"{expected.get((clip['file'], recogniser))}")
             page.wait_for_timeout(int(HOLD * 1000))
 
         events["start"] = now()
@@ -165,6 +185,10 @@ def main() -> None:
         (OUT / "events.json").write_text(json.dumps(events, indent=1), encoding="utf-8")
         browser.close()
     print(json.dumps(events["clips"], indent=1))
+    if differences:
+        raise SystemExit("The site's answers differ from the clip check; run app.py --check-list again, then "
+                         "re-record:\n  " + "\n  ".join(differences))
+    print(f"every answer on screen matches {CHECK}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 # Demo video: how it is made (T27, one minute)
 
-`others/demo_video.mp4` (58.5 s, 1280×800, 1.2 MB) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
+`others/demo_video.mp4` (58.2 s, 1280×800, 0.8 MB) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
 
 ## What the video shows
 
@@ -21,6 +21,7 @@ Every voice is heard on the soundtrack while its answer appears. The few seconds
 - The site, the models and every answer are real: nothing on screen is typed in or staged. The numbers in the captions are read from the repository while recording (the accuracies from `results/`, the totals from `results/demo_voices/system_voices.csv`).
 - **The voices are synthetic.** They are the text-to-speech voices that come with macOS (`say`), not recordings of people and not dataset audio; the datasets' licences do not allow publishing their audio. The first caption of the video says so.
 - The expected command of every clip was written down in `demo_video/make_voices.py` before any model heard it. The check of all 14 clips is in `results/demo_voices/system_voices.csv`; the video shows 7 of them.
+- The video cannot disagree with that table: the site sends an uploaded file to the models unchanged, so they receive the same samples as `app.py --check-list`, and `record_demo.py` compares every answer on screen with the table and stops if one differs.
 - "Any language" is a demo feature: Whisper translates the speech to English and the English text is matched to the 50 commands. It is not part of the evaluated pipeline, and Whisper's language guess can be wrong for a clip of one second (it calls the Bengali clip Hindi and still finds the right command).
 
 ## Re-record it

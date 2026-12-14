@@ -213,7 +213,7 @@
       $("rec-title").textContent = "Press and speak";
       state.recorder = null;
       const blob = new Blob(chunks, { type: recorder.mimeType });
-      await submit(blob, `Microphone ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`);
+      await submit(blob, `Microphone ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`, true);
     };
     state.recorder = recorder;
     recorder.start();
@@ -252,7 +252,19 @@
   function setState(name) { $("verdict").dataset.state = name; }
   function showError(message) { $("error-text").textContent = message; setState("error"); }
 
-  async function submit(blob, name) {
+  async function post(body) {
+    const response = await fetch(`/api/analyse?translate=${state.mode === "any" ? 1 : 0}`, {
+      method: "POST", headers: { "Content-Type": "application/octet-stream" }, body,
+    });
+    return response.json();
+  }
+
+  /**
+   * Analyse a clip. An uploaded file is sent exactly as it is, so the models receive the same
+   * samples as `python app.py --check`; only a microphone recording (WebM/Opus in most browsers)
+   * is converted to WAV here first, and so is a file the server cannot decode.
+   */
+  async function submit(blob, name, fromMicrophone = false) {
     if (state.busy) return;
     state.busy = true;
     recButton.disabled = true;
@@ -261,14 +273,14 @@
       ? "Detecting the language, translating to English and asking each model."
       : "Pre-processing the clip and asking each model.";
     try {
-      const wav = await toWav(blob);
-      const body = wav || blob;  // the server decodes what the browser cannot
+      let body = fromMicrophone ? (await toWav(blob)) || blob : blob;
+      let result = await post(body);
+      if (!result.ok && !fromMicrophone && /not audio/.test(result.message || "")) {
+        const wav = await toWav(blob);  // e.g. M4A on a computer without ffmpeg: let the browser decode it
+        if (wav) { body = wav; result = await post(body); }
+      }
       if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
       state.audioUrl = URL.createObjectURL(body);
-      const response = await fetch(`/api/analyse?translate=${state.mode === "any" ? 1 : 0}`, {
-        method: "POST", headers: { "Content-Type": "application/octet-stream" }, body,
-      });
-      const result = await response.json();
       if (!result.ok) { showError(result.message || "The clip could not be analysed."); return; }
       render(result, name);
     } catch (err) {
