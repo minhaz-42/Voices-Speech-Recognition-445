@@ -298,8 +298,8 @@ Tanvir Ahmed ({{member:m1:id}}) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi ({{membe
 We built two reproducible 10-speaker benchmarks for recognising one of 50 spoken phrases and measured thirteen model settings on seen and on unseen speakers. MFCC features with classical classifiers recognise at most {{fsc:svm:unseen:accuracy}} of the commands of unseen speakers. Fine-tuned wav2vec 2.0 reaches {{fsc:w2v2_15ep_noise:unseen:accuracy}} on TenVoices-FSC and, trained with white noise, still {{fsc:noise:w2v2_15ep_noise:5}} at 5 dB, but only {{l2arctic:w2v2_15ep_noise:unseen:accuracy}} on the smaller TenVoices-L2, where a linear probe on frozen features does twice as well. Zero-shot Whisper with phrase matching recognises {{fsc:whisper_small:unseen:accuracy}} and {{l2arctic:whisper_small:unseen:accuracy}} without any training, while its word error rate rises from {{fsc:wer:whisper_small}} on native to {{l2arctic:wer:whisper_small}} on non-native speech. Of the five hypotheses fixed in advance, the two about the strength of pre-trained models and of accents hold where the data are sufficient, and the three about speaker dependence, noise augmentation and training length do not hold in the form we stated them.</p>
 <p>Future work follows from the limitations: fine-tuning with more epochs or a higher learning rate and with several seeds; a milder noise range and realistic noise; all 97 speakers of Fluent Speech Commands, to see how accuracy grows with the number of training speakers; fine-tuning Whisper or a CTC model on non-native speech; and recordings of the same commands by Bangladeshi speakers.
 
-<h3>Reproducibility and contributions</h3>
-<p class="note">Code, subset lists, splits and every result file are in the project repository; the tables and numbers of this report are filled in from <code>results/</code> by <code>python -m support.report</code>, and <code>others/report_numbers.md</code> lists the source file of each. The work of each team member (tasks, runs, files and commits) is recorded in <code>contributions/</code>.</p>
+<h3>Reproducibility, contributions and AI tools</h3>
+<p class="note">Code, subset lists, splits and every result file are in the project repository; the tables and numbers of this report are filled in from <code>results/</code> by <code>python -m support.report</code>, and <code>others/report_numbers.md</code> lists the source file of each. The work of each team member (tasks, runs, files and commits) is recorded in <code>contributions/</code>. All four authors used Claude [19] as an AI coding agent while writing the code and the documents of this project.</p>
 
 <h2>References</h2>
 <div class="refs">
@@ -321,6 +321,7 @@ We built two reproducible 10-speaker benchmarks for recognising one of 50 spoken
 <p>[16] Q. McNemar, "Note on the sampling error of the difference between correlated proportions or percentages," <i>Psychometrika</i>, vol. 12, no. 2, pp. 153–157, 1947.</p>
 <p>[17] B. Efron, "Bootstrap methods: Another look at the jackknife," <i>The Annals of Statistics</i>, vol. 7, no. 1, pp. 1–26, 1979.</p>
 <p>[18] T. Gebru <i>et al.</i>, "Datasheets for datasets," <i>Communications of the ACM</i>, vol. 64, no. 12, pp. 86–92, 2021.</p>
+<p>[19] Anthropic, "Claude Code" (the Claude language model used as a coding agent), 2026. [Online]. Available: https://claude.com/product/claude-code (accessed Dec. 14, 2026).</p>
 </div>
 
 </div>
