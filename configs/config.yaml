@@ -27,7 +27,7 @@ result_folders:
 # Fill these in once; a value left null is shown as TBD.
 course:
   code: CSE445                   # as on the title slide
-  section: null
+  section: 7
   group: 6                       # project group number
   instructor: null
 
@@ -70,7 +70,7 @@ team:
     runs: [knn, w2v2_3ep, hubert_15ep_noise]
   - slot: M4
     name: Shafil Ahmed
-    student_id: "22319270420"  # NSU ID, for the report header
+    student_id: "2231927042"  # NSU ID, for the report header
     short: Shafil
     role: Visualisation, demo app, poster, slides, demo video
     models: SVM · untrained wav2vec 2.0 baseline · linear probe on frozen wav2vec 2.0
