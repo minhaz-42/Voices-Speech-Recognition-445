@@ -67,6 +67,13 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `fsc:noise:w2v2_15ep:10` | 65.5% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
 | `fsc:noise:w2v2_15ep_noise:clean` | 88.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
 | `fsc:noise:w2v2_15ep:clean` | 92.8% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
+| `l2arctic:noise:w2v2_15ep_noise:10` | 27.8% | `results/M1_tanvir/noise/w2v2_15ep_noise_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep_noise:5` | 20.8% | `results/M1_tanvir/noise/w2v2_15ep_noise_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep:10` | 6.2% | `results/M1_tanvir/noise/w2v2_15ep_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep:5` | 2.6% | `results/M1_tanvir/noise/w2v2_15ep_l2arctic.csv` |
+| `l2arctic:noise:clean_loss` | 49.2 | `results/M1_tanvir/noise/w2v2_15ep_noise_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep_noise:clean` | 30.8% | `results/M1_tanvir/noise/w2v2_15ep_noise_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep:clean` | 80.0% | `results/M1_tanvir/noise/w2v2_15ep_l2arctic.csv` |
 | `fsc:noise:random_forest:20` | 4.9% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
 | `l2arctic:noise:random_forest:20` | 2.8% | `results/M1_tanvir/noise/random_forest_l2arctic.csv` |
 | `fsc:cer:whisper_small` | 1.2% | `results/M1_tanvir/whisper_small/fsc/summary.json` |

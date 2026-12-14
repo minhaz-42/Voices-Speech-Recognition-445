@@ -197,8 +197,9 @@
       </div>
       <div class="sub" style="margin-top:26px">TENVOICES-L2 &middot; 500 CLIPS &middot; NON-NATIVE SPEAKERS</div>
       <div class="bars">
-        <div class="brow"><span>Best MFCC model (Random Forest)</span><div class="track"><div class="fill old" style="width:17.0%"></div></div><b>17.0%</b></div>
-        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:30.8%"></div></div><b>30.8%</b></div>
+        <div class="brow"><span>Best MFCC (Random Forest)</span><div class="track"><div class="fill old" style="width:17.0%"></div></div><b>17.0%</b></div>
+        <div class="brow"><span>Fine-tuned, with noise training</span><div class="track"><div class="fill" style="width:30.8%"></div></div><b>30.8%</b></div>
+        <div class="brow"><span>Fine-tuned, without</span><div class="track"><div class="fill" style="width:80.0%"></div></div><b>80.0%</b></div>
         <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:99.6%"></div></div><b>99.6%</b></div>
       </div>
     </div>
@@ -210,7 +211,7 @@
         <tr><td>trained without</td><td>92.8%</td><td class="lo">30.7%</td></tr>
         <tr><td>Random Forest</td><td>20.9%</td><td class="lo">2.2%</td></tr>
       </table>
-      <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio.</p>
+      <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio. On the smaller TenVoices-L2 the cost is large: 30.8% against 80.0%.</p>
     </div>
   </div>
   <div class="src">source: results/&lt;member&gt;/&lt;run&gt;/&lt;dataset&gt;/summary.json &middot; results/M1_tanvir/noise/</div>
@@ -316,7 +317,7 @@
     <tr><th></th><th class="c">TENVOICES-FSC</th><th class="c">TENVOICES-L2</th></tr>
     <tr><td><span class="hx">H1</span>Fine-tuned wav2vec 2.0 beats the best MFCC model by 20+ points</td><td class="v" data-v="holds">holds</td><td class="v" data-v="does not hold">does not hold</td></tr>
     <tr><td><span class="hx">H2</span>MFCC models lose more on unseen speakers</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H3</span>Noise training: better in noise, at most 2 points lost on clean</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="not yet computable">not yet computable</td></tr>
+    <tr><td><span class="hx">H3</span>Noise training: better in noise, at most 2 points lost on clean</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
     <tr><td><span class="hx">H4</span>Diminishing returns from longer fine-tuning</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
     <tr><td><span class="hx">H5</span>Whisper makes more word errors on non-native speech</td><td class="v" colspan="2" data-v="holds">holds &nbsp;(p = 0.003)</td></tr>
   </table>

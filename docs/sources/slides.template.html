@@ -197,8 +197,9 @@
       </div>
       <div class="sub" style="margin-top:26px">TENVOICES-L2 &middot; 500 CLIPS &middot; NON-NATIVE SPEAKERS</div>
       <div class="bars">
-        <div class="brow"><span>Best MFCC model (Random Forest)</span><div class="track"><div class="fill old" style="width:{{l2arctic:random_forest:unseen:accuracy}}"></div></div><b>{{l2arctic:random_forest:unseen:accuracy}}</b></div>
-        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Best MFCC (Random Forest)</span><div class="track"><div class="fill old" style="width:{{l2arctic:random_forest:unseen:accuracy}}"></div></div><b>{{l2arctic:random_forest:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned, with noise training</span><div class="track"><div class="fill" style="width:{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned, without</span><div class="track"><div class="fill" style="width:{{l2arctic:w2v2_15ep:unseen:accuracy}}"></div></div><b>{{l2arctic:w2v2_15ep:unseen:accuracy}}</b></div>
         <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:{{l2arctic:whisper_small:unseen:accuracy}}"></div></div><b>{{l2arctic:whisper_small:unseen:accuracy}}</b></div>
       </div>
     </div>
@@ -210,7 +211,7 @@
         <tr><td>trained without</td><td>{{fsc:noise:w2v2_15ep:clean}}</td><td class="lo">{{fsc:noise:w2v2_15ep:5}}</td></tr>
         <tr><td>Random Forest</td><td>{{fsc:noise:random_forest:clean}}</td><td class="lo">{{fsc:noise:random_forest:5}}</td></tr>
       </table>
-      <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio.</p>
+      <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio. On the smaller TenVoices-L2 the cost is large: {{l2arctic:noise:w2v2_15ep_noise:clean}} against {{l2arctic:noise:w2v2_15ep:clean}}.</p>
     </div>
   </div>
   <div class="src">source: results/&lt;member&gt;/&lt;run&gt;/&lt;dataset&gt;/summary.json &middot; results/M1_tanvir/noise/</div>

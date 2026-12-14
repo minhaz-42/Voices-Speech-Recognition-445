@@ -153,7 +153,7 @@ def draw_learning_curves(cfg: dict[str, Any], path: Path) -> Path | None:
     datasets = [d for d in DATASET_NAMES if d in curves]
     if not datasets:
         return None
-    fig = _figure(7.2, 2.5)
+    fig = _figure(7.2, 2.15)
     axes = fig.subplots(1, len(datasets), sharey=True, squeeze=False)[0]
     for ax, dataset in zip(axes, datasets):
         for run, (colour, style, _) in CURVES.items():

@@ -84,6 +84,7 @@ python -m support.slides_pptx && python -m support.slides_pptx --update   # both
 | `fsc:whisper_small:unseen:accuracy` | 98.7% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
 | `l2arctic:random_forest:unseen:accuracy` | 17.0% | `results/M1_tanvir/random_forest/l2arctic/summary.json` |
 | `l2arctic:w2v2_15ep_noise:unseen:accuracy` | 30.8% | `results/M1_tanvir/w2v2_15ep_noise/l2arctic/summary.json` |
+| `l2arctic:w2v2_15ep:unseen:accuracy` | 80.0% | `results/M1_tanvir/w2v2_15ep/l2arctic/summary.json` |
 | `l2arctic:whisper_small:unseen:accuracy` | 99.6% | `results/M1_tanvir/whisper_small/l2arctic/summary.json` |
 | `fsc:noise:w2v2_15ep_noise:clean` | 88.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
 | `fsc:noise:w2v2_15ep_noise:5` | 74.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
@@ -91,6 +92,8 @@ python -m support.slides_pptx && python -m support.slides_pptx --update   # both
 | `fsc:noise:w2v2_15ep:5` | 30.7% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
 | `fsc:noise:random_forest:clean` | 20.9% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
 | `fsc:noise:random_forest:5` | 2.2% | `results/M1_tanvir/noise/random_forest_fsc.csv` |
+| `l2arctic:noise:w2v2_15ep_noise:clean` | 30.8% | `results/M1_tanvir/noise/w2v2_15ep_noise_l2arctic.csv` |
+| `l2arctic:noise:w2v2_15ep:clean` | 80.0% | `results/M1_tanvir/noise/w2v2_15ep_l2arctic.csv` |
 | `fsc:w2v2_3ep:unseen:accuracy` | 7.9% | `results/M3_mahir/w2v2_3ep/fsc/summary.json` |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
 | `h4:fsc:verdict` | does not hold | `results/hypotheses.csv` |
@@ -112,7 +115,7 @@ python -m support.slides_pptx && python -m support.slides_pptx --update   # both
 | `h2:fsc:verdict` | does not hold | `results/hypotheses.csv` |
 | `h2:l2arctic:verdict` | does not hold | `results/hypotheses.csv` |
 | `h3:fsc:verdict` | does not hold | `results/hypotheses.csv` |
-| `h3:l2arctic:verdict` | not yet computable | `results/hypotheses.csv` |
+| `h3:l2arctic:verdict` | does not hold | `results/hypotheses.csv` |
 | `h5:verdict` | holds | `results/hypotheses.csv` |
 | `h5:p` | 0.003 | `results/hypotheses.csv` |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |

@@ -150,7 +150,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 | **H2** Traditional models depend more on knowing the speaker | TenVoices-FSC | drop: MFCC − fine-tuned | −3.3 | – | **does not hold** |
 | **H2** Traditional models depend more on knowing the speaker | TenVoices-L2 | drop: MFCC − fine-tuned | −29.2 | – | **does not hold** |
 | **H3** White-noise augmentation improves robustness | TenVoices-FSC | smaller gain at 10, 5 dB | +16.6 | – | **does not hold** |
-| **H3** White-noise augmentation improves robustness | TenVoices-L2 | smaller gain at 10, 5 dB | – | – | **not yet computable** |
+| **H3** White-noise augmentation improves robustness | TenVoices-L2 | smaller gain at 10, 5 dB | +18.2 | – | **does not hold** |
 | **H4** Longer fine-tuning has diminishing returns | TenVoices-FSC | gain 3→8 − gain 8→15 | −54.4 | – | **does not hold** |
 | **H4** Longer fine-tuning has diminishing returns | TenVoices-L2 | gain 3→8 − gain 8→15 | −8.4 | – | **does not hold** |
 | **H5** A general-purpose speech-to-text model struggles more with non-native speech | TenVoices-L2 vs TenVoices-FSC | median WER: L2 − FSC | +4.2 | 0.003 | **holds** |
@@ -168,6 +168,8 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 | Model | Clean | 20 dB | 10 dB | 5 dB |
 | :--- | :---: | :---: | :---: | :---: |
 | MFCC + Random Forest | 17.0% | 2.8% | 2.0% | 2.2% |
+| wav2vec 2.0, 15 epochs + noise | 30.8% | 30.4% | 27.8% | 20.8% |
+| wav2vec 2.0, 15 epochs | 80.0% | 49.6% | 6.2% | 2.6% |
 
 <!-- end of results -->
 
@@ -178,8 +180,8 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 **What the results show**
 
 * **Pre-training decides the ranking.** Zero-shot Whisper is the most accurate system on both datasets without any training on our clips; frozen wav2vec 2.0 features with a logistic regression beat every MFCC model by a wide margin; MFCC statistics with classical classifiers stay far below both on speakers they have not heard.
-* **Fine-tuning needs data and time.** On TenVoices-FSC (700 training clips per fold) fine-tuned wav2vec 2.0 clearly beats the linear probe; on TenVoices-L2 (350 clips per fold) the same recipe stays below it. The model starts to learn only after about three epochs, so the 3- and 8-epoch runs stop too early, and the other self-supervised models are still early on their learning curves after 15 epochs.
-* **Noise training buys robustness at a price.** The model trained with white noise stays usable at 5 dB where the model trained without it collapses, but it loses more accuracy on clean audio than hypothesis H3 allowed. MFCC models fall close to chance level as soon as noise is added.
+* **Fine-tuning needs data and time.** On TenVoices-FSC (700 training clips per fold) fine-tuned wav2vec 2.0 clearly beats the linear probe; on TenVoices-L2 (350 clips per fold) the same recipe stays below it, and passes it only when trained without noise augmentation. The model starts to learn only after about three epochs, so the 3- and 8-epoch runs stop too early, and the other self-supervised models are still early on their learning curves after 15 epochs.
+* **Noise training buys robustness at a price.** The model trained with white noise stays usable at 5 dB where the model trained without it collapses, but it loses more accuracy on clean audio than hypothesis H3 allowed, and far more on the small TenVoices-L2, where the augmentation slows the learning. MFCC models fall close to chance level as soon as noise is added.
 * **Accents raise Whisper's word errors, not its phrase errors.** Its word error rate is higher on the non-native speakers of TenVoices-L2, mainly for three of the five first languages, yet matching the transcript to the nearest sentence still finds the right one almost every time.
 * **Failed hypotheses are reported as they are.** The hypotheses and their pass criteria were fixed before any model was trained; the report discusses why some of them did not hold in the form we stated them.
 
