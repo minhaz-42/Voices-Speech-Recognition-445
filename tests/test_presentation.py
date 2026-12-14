@@ -56,20 +56,20 @@ class TestCollectAndChecklist(unittest.TestCase):
         self.assertEqual(values["demo:whisper_small"][0], "1/2")
 
     def test_build_without_rendering_writes_html_and_checklist(self):
-        others = self.dir / "others"
-        others.mkdir()
-        (others / "slides.template.html").write_text("<p>{{fsc:svm:unseen:accuracy}} {{fsc:knn:unseen:accuracy}}</p>",
-                                                     encoding="utf-8")
-        (others / "README.md").write_text("# others/\n", encoding="utf-8")
-        written = pres.build(self.dir / "results", others, do_render=False)
-        self.assertIn(others / "slides.html", written)
-        self.assertEqual((others / "slides.html").read_text(encoding="utf-8"), "<p>75.0% TBD</p>")
-        readme = (others / "README.md").read_text(encoding="utf-8")
-        self.assertTrue(readme.startswith("# others/"))
+        sources = self.dir / "sources"
+        sources.mkdir()
+        (sources / "slides.template.html").write_text("<p>{{fsc:svm:unseen:accuracy}} {{fsc:knn:unseen:accuracy}}</p>",
+                                                      encoding="utf-8")
+        (sources / "README.md").write_text("# sources\n", encoding="utf-8")
+        written = pres.build(self.dir / "results", sources, do_render=False)
+        self.assertIn(sources / "slides.html", written)
+        self.assertEqual((sources / "slides.html").read_text(encoding="utf-8"), "<p>75.0% TBD</p>")
+        readme = (sources / "README.md").read_text(encoding="utf-8")
+        self.assertTrue(readme.startswith("# sources"))
         self.assertIn("| `fsc:svm:unseen:accuracy` | 75.0% |", readme)
         self.assertIn("not merged yet", readme)
-        pres.build(self.dir / "results", others, do_render=False)  # a rerun replaces the block
-        self.assertEqual((others / "README.md").read_text(encoding="utf-8").count(pres.CHECKLIST_START), 1)
+        pres.build(self.dir / "results", sources, do_render=False)  # a rerun replaces the block
+        self.assertEqual((sources / "README.md").read_text(encoding="utf-8").count(pres.CHECKLIST_START), 1)
 
 
 class TestShrinkPng(unittest.TestCase):

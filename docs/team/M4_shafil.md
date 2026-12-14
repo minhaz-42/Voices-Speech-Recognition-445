@@ -9,7 +9,7 @@ On this page: [My tasks](#my-tasks) · [Faculty update](#faculty-update) · [Tas
 | **Role** | Visualisation, demo app, poster, slides, video |
 | **Models** | SVM (traditional) · untrained wav2vec 2.0 baseline · **linear probe** on frozen wav2vec 2.0 |
 | **Branch** | `dev_shafil` (Tanvir merges it into `main`) |
-| **Owns** | `support/visualization.py`, `support/embeddings.py`, `app.py`, `others/poster.html`, `images/poster.png`, slides and video in `others/`, `docs/literature/self_supervised_speech.md`, `results/svm/`, `results/w2v2_untrained/`, `results/w2v2_probe/` |
+| **Owns** | `support/visualization.py`, `support/embeddings.py`, `app.py`, `docs/sources/poster.html`, `images/poster.png`, slide, poster and demo-video sources in `docs/sources/`, `docs/literature/self_supervised_speech.md`, `results/svm/`, `results/w2v2_untrained/`, `results/w2v2_probe/` |
 | **Report** | Section 7 (demo system) |
 
 **Who edits what:** Shafil (or Shafil's assistant) edits *My tasks*, *Faculty update*, *Requests for the lead* and *Handoff log*. Tanvir writes the notes and the *Task cards* section at the end. Dependencies and merge status: [STATUS.md](../STATUS.md).
@@ -54,8 +54,8 @@ Plain-language summary for the weekly project update, newest week first. Add to 
 
 **Week of 2026-10-23**
 - **Demo on my own voice (T35, T23):** I recorded three of our commands and drew them as waveform, spectrogram and MFCC figures (`images/example_*.png`). In the demo, the SVM and the linear probe recognised none of the three (0/3), while zero-shot Whisper recognised all three (3/3; `results/demo_check/shafil_voice_fsc.csv`). Models trained on 10 speakers do not carry over to a new voice and microphone; this is only three clips, so it illustrates the speaker effect rather than measuring it.
-- **Results poster and slides (T27):** a results-edition poster (`images/poster_results.png`) and 12 slides (`others/slides.pdf`). Every number on them is filled in from `results/` by `python -m support.presentation`, which also writes a checklist of each number and its source file (`others/README.md`), so they can be refreshed in one command when the remaining runs are merged.
-- **Next:** the 1-minute demo video (script in `others/demo_video_script.md`).
+- **Results poster and slides (T27):** a results-edition poster (`images/poster_results.png`) and 12 slides (`docs/sources/slides.pdf`). Every number on them is filled in from `results/` by `python -m support.presentation`, which also writes a checklist of each number and its source file (`docs/sources/README.md`), so they can be refreshed in one command when the remaining runs are merged.
+- **Next:** the 1-minute demo video (script in `docs/sources/demo_video_script.md`).
 
 **Week of 2026-10-18**
 - **SVM (T14):** I trained and evaluated a support vector machine on the 78 MFCC statistics of TenVoices-FSC. It reaches 30.5% accuracy on the random split and 22.3% on speakers it never heard (5 folds pooled; `results/svm/fsc/summary.json`), close to Random Forest: MFCC models depend strongly on knowing the speaker.
@@ -66,8 +66,8 @@ Plain-language summary for the weekly project update, newest week first. Add to 
 ## Requests for the lead
 
 - **Phrase list for the demo (T36):** `support/phrases.py` `load_phrases()` has no `dataset` argument yet and still reads the old `data/prompts/phrases.csv`. The demo therefore uses `support.dataset.load_labels("fsc")` for the 50 TenVoices-FSC commands. If you add `load_phrases(dataset=...)`, `phrase_table()` / `phrase_texts()` in `app.py` can switch to it in one line.
-- **New file `support/presentation.py` (T27):** fills the poster and slide templates in `others/` from `results/` and renders them, so every number on them comes from a file and T28 is one command. Please add it to M4's files in the ownership table of `docs/PROJECT_PLAN.md` (with `others/*.template.html`, `others/slides.*`, `others/poster_results.html`, `images/poster_results.png`, `results/demo_check/`).
-- **Demo video (T27) for the release (T28):** `tenvoices_demo.mp4` (62 s, 1.3 MB) is attached to the draft release "Demo video (T27) — draft for v1.0", not committed (`others/README.md`). When you tag `v1.0`, move it into that release and delete the draft. It was recorded from the running app by `others/demo_video/record_demo.py` (Playwright, not in `requirements.txt`; only this script uses it) with my own recordings and captions instead of narration.
+- **New file `support/presentation.py` (T27):** fills the poster and slide templates in `others/` from `results/` and renders them, so every number on them comes from a file and T28 is one command. Please add it to M4's files in the ownership table of `docs/PROJECT_PLAN.md` (with `others/*.template.html`, `docs/sources/slides.*`, `docs/sources/poster_results.html`, `images/poster_results.png`, `results/demo_check/`).
+- **Demo video (T27) for the release (T28):** `tenvoices_demo.mp4` (62 s, 1.3 MB) is attached to the draft release "Demo video (T27) — draft for v1.0", not committed (`docs/sources/README.md`). When you tag `v1.0`, move it into that release and delete the draft. It was recorded from the running app by `docs/sources/demo_video/record_demo.py` (Playwright, not in `requirements.txt`; only this script uses it) with my own recordings and captions instead of narration.
 - **Posters under 1 MB:** `images/poster_results.png` (your redesign) and `images/poster.png` are now 256-colour PNGs of 0.33 and 0.35 MB, same 3200×2400 image; `support/presentation.py` does this by itself on every render (`shrink_png`).
 - **README poster (T28):** `images/poster_results.png` is the results edition; when the results are final, the README can show it instead of the planning poster `images/poster.png`.
 - **Rabbi's fine-tuning runs look under-trained:** on unseen speakers, `w2v2_8ep_noise` reaches 21.0% and `wavlm_15ep_noise` 33.6% (`results/M2_rabbi/<run>/fsc/summary.json`), against 88.5% for your `w2v2_15ep_noise` with the same settings. In `w2v2_8ep_noise`, folds 1 and 3 picked epoch 1 as the best epoch, i.e. validation accuracy never improved. Worth checking before T24 (H4 compares 3 → 8 → 15 epochs).
@@ -79,16 +79,16 @@ Plain-language summary for the weekly project update, newest week first. Add to 
 
 **2026-10-26 · Shafil**
 - **Ready to merge:** T27 complete (demo video), and the poster size fix. All my tasks are now ✅.
-- **Files:** `others/demo_video/record_demo.py`, `others/demo_video/edit_demo.py` (new), `others/demo_video_script.md`, `others/README.md`, `support/presentation.py` (`shrink_png`), `tests/test_presentation.py`, `images/poster_results.png`, `images/poster.png`, this page.
+- **Files:** `docs/sources/demo_video/record_demo.py`, `docs/sources/demo_video/edit_demo.py` (new), `docs/sources/demo_video_script.md`, `docs/sources/README.md`, `support/presentation.py` (`shrink_png`), `tests/test_presentation.py`, `images/poster_results.png`, `images/poster.png`, this page.
 - **Video:** `tenvoices_demo.mp4` (62 s, 1280×720, 1.3 MB) on the draft release "Demo video (T27) — draft for v1.0"; not in git.
 - **Tests:** full suite passes (see the pull request).
-- **Next:** nothing open in my part. For T28: `python -m support.visualization --results results --out images` and `python -m support.presentation` after the last merges, and re-record the video with `others/demo_video/` if the demo changes.
+- **Next:** nothing open in my part. For T28: `python -m support.visualization --results results --out images` and `python -m support.presentation` after the last merges, and re-record the video with `docs/sources/demo_video/` if the demo changes.
 - **Blockers:** none.
 
 **2026-10-23 · Shafil**
-- **Ready to merge:** T35 (example figures from my recordings), T23 (demo checked on my voice; the demo also loads the linear probe; `app.py --check`), and T27 poster + slides, together with T14, T18, T36, T38, T39, T46 from before. **Still 👤:** the T27 demo video (`others/demo_video_script.md`).
+- **Ready to merge:** T35 (example figures from my recordings), T23 (demo checked on my voice; the demo also loads the linear probe; `app.py --check`), and T27 poster + slides, together with T14, T18, T36, T38, T39, T46 from before. **Still 👤:** the T27 demo video (`docs/sources/demo_video_script.md`).
 - **Merged `main` into `dev_shafil`** (Rabbi's runs); no conflicts.
-- **Files:** `app.py`, `support/embeddings.py` (`ProbeRecognizer`), `support/presentation.py` (new), `tests/test_app.py`, `tests/test_embeddings.py`, `tests/_embeddings_check.py`, `tests/test_presentation.py` (new), `others/poster_results.template.html`, `others/poster_results.html`, `others/slides.template.html`, `others/slides.html`, `others/slides.pdf`, `others/README.md`, `others/demo_video_script.md`, `images/example_*.png`, `images/poster_results.png`, `images/results_fsc_*.png`, `results/demo_check/shafil_voice_fsc.csv`, this page.
+- **Files:** `app.py`, `support/embeddings.py` (`ProbeRecognizer`), `support/presentation.py` (new), `tests/test_app.py`, `tests/test_embeddings.py`, `tests/_embeddings_check.py`, `tests/test_presentation.py` (new), `docs/sources/poster_results.template.html`, `docs/sources/poster_results.html`, `docs/sources/slides.template.html`, `docs/sources/slides.html`, `docs/sources/slides.pdf`, `docs/sources/README.md`, `docs/sources/demo_video_script.md`, `images/example_*.png`, `images/poster_results.png`, `images/results_fsc_*.png`, `results/demo_check/shafil_voice_fsc.csv`, this page.
 - **Key results:** on three of my own recordings, SVM 0/3, linear probe 0/3, Whisper 3/3 (`results/demo_check/shafil_voice_fsc.csv`).
 - **Tests:** 187 run, all pass (1 skipped) with UTF-8 console output. Without it, only `test_inference.test_main_cli_with_benchmark` fails on Windows; the fix is in a separate pull request from `fix/windows-console-utf8` (one change in `main.py`, for Tanvir to review).
 - **Next:** film the demo video; after the remaining runs are merged, `python -m support.visualization --results results --out images` and `python -m support.presentation` refresh every figure and number (T28).
@@ -96,7 +96,7 @@ Plain-language summary for the weekly project update, newest week first. Add to 
 
 **2026-10-18 · Shafil**
 - **Ready to merge:** T14, T18, T36, T38, T39, T46. **Code done, waiting for me (👤):** T35 example figures from my own recordings; T23 live check of the demo with my voice.
-- **Files:** `support/visualization.py`, `support/embeddings.py`, `app.py`, `tests/test_visualization.py`, `tests/test_app.py`, `tests/test_embeddings.py`, `tests/_embeddings_check.py`, `docs/literature/self_supervised_speech.md`, `others/poster.html`, `images/poster.png`, `results/svm/fsc/`, `results/w2v2_untrained/fsc/`, `results/w2v2_probe/fsc/`, `images/confusion/{svm,w2v2_untrained,w2v2_probe}_fsc_*.png`, `images/results_*.png`, this page.
+- **Files:** `support/visualization.py`, `support/embeddings.py`, `app.py`, `tests/test_visualization.py`, `tests/test_app.py`, `tests/test_embeddings.py`, `tests/_embeddings_check.py`, `docs/literature/self_supervised_speech.md`, `docs/sources/poster.html`, `images/poster.png`, `results/svm/fsc/`, `results/w2v2_untrained/fsc/`, `results/w2v2_probe/fsc/`, `images/confusion/{svm,w2v2_untrained,w2v2_probe}_fsc_*.png`, `images/results_*.png`, this page.
 - **Key results (TenVoices-FSC, unseen speakers / random split):** SVM 0.223 / 0.305; untrained wav2vec 2.0 0.028 / 0.025; linear probe 0.605 / 0.695.
 - **Tests:** 179 run, all pass except `test_inference.test_main_cli_with_benchmark` on a Windows console (see *Requests for the lead*; passes with `PYTHONIOENCODING=utf-8`).
 - **Next:** record 2–3 commands for the T35 example figures; try the demo with my voice (T23); then T27 (results poster, slides, demo video). The SVM is weak (22% on unseen speakers), so for the video the demo should load a fine-tuned wav2vec 2.0 model from the Drive (`python app.py --model <folder>`).
@@ -254,9 +254,9 @@ End with a short **Summary** paragraph (5–6 sentences) that could become the f
 |---|---|
 | **Goal** | Bring the planning poster up to date: four team members, the two datasets and the four-stage pipeline (now with Whisper) |
 | **Depends on** | — |
-| **You edit** | `others/poster.html`, `images/poster.png` |
+| **You edit** | `docs/sources/poster.html`, `images/poster.png` |
 | **Read, don't edit** | `docs/PROJECT_PLAN.md` (*At a Glance*, *Methodology*, *Hypotheses*), `README.md` (the poster is shown at the top) |
-| **Give your assistant** | `AGENTS.md`, this card, `others/poster.html`, the *At a Glance*, *Methodology* and *Hypotheses* parts of `docs/PROJECT_PLAN.md` |
+| **Give your assistant** | `AGENTS.md`, this card, `docs/sources/poster.html`, the *At a Glance*, *Methodology* and *Hypotheses* parts of `docs/PROJECT_PLAN.md` |
 
 #### Change
 
@@ -274,7 +274,7 @@ The page is 1600 × 1200 CSS pixels, rendered at 2× (3200 × 2400) for print qu
 ### macOS
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
   --screenshot="$PWD/images/poster.png" --window-size=1600,1200 \
-  --force-device-scale-factor=2 "file://$PWD/others/poster.html"
+  --force-device-scale-factor=2 "file://$PWD/docs/sources/poster.html"
 ### Windows (PowerShell): the same flags with "C:\Program Files\Google\Chrome\Application\chrome.exe"
 ```
 
@@ -282,7 +282,7 @@ Open the PNG and check that nothing is cut off or overlapping.
 
 #### Done when
 
-- `images/poster.png` is 3200 × 2400 and matches `others/poster.html`.
+- `images/poster.png` is 3200 × 2400 and matches `docs/sources/poster.html`.
 - The README shows the new poster (same file name, nothing to change there).
 
 #### For the faculty update
@@ -423,13 +423,13 @@ PyTorch must not share a process with XGBoost on macOS, so follow the existing p
 |---|---|
 | **Goal** | The final presentation material |
 | **Depends on** | T23 (your own) |
-| **You edit** | `others/poster.html`, `images/`, `others/` (slides, video) |
+| **You edit** | `docs/sources/` (poster, slides, demo-video scripts), `images/` |
 
 #### Build
 
 - **Poster** (results edition) and **slides**, with the figures from the T23 figures command and numbers copied **only** from `results/all_results.csv` or the runs' `summary.json` (cite the file under each table).
 - 👤 **1-minute demo video** of the app recognising spoken commands.
-- Keep a short checklist in `others/README.md` of every number and figure and the file it comes from, so the final refresh in T28 (after all runs are merged) is quick.
+- Keep a short checklist in `docs/sources/README.md` of every number and figure and the file it comes from, so the final refresh in T28 (after all runs are merged) is quick.
 
 #### Done when
 

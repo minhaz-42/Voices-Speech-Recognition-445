@@ -1,6 +1,6 @@
 """Fill the poster and slide templates with numbers from ``results/`` (task T27).
 
-Templates in ``others/`` (``*.template.html``) contain placeholders instead of numbers,
+Templates in ``docs/sources/`` (``*.template.html``) contain placeholders instead of numbers,
 so no number is ever typed by hand and every one can be traced to its file:
 
 - ``{{fsc:svm:unseen:accuracy}}``: accuracy of a run on unseen speakers (5 folds pooled)
@@ -219,30 +219,36 @@ def update_checklist(readme: Path, used: dict[str, list[dict[str, Any]]]) -> Non
     readme.write_text(text, encoding="utf-8", newline="\n")
 
 
+SOURCES = "docs/sources"   # templates, filled HTML and other sources of the files in others/
+
 # Template -> (filled HTML, rendered output, CSS width, CSS height)
 OUTPUTS = {
     "poster_results.template.html": ("poster_results.html", "images/poster_results.png", 1600, 1200),
-    "slides.template.html": ("slides.html", "others/slides.pdf", 1280, 720),
+    "slides.template.html": ("slides.html", "docs/sources/slides.pdf", 1280, 720),
+    "update_slides.template.html": ("update_slides.html", "docs/sources/update_slides.pdf", 1280, 720),
 }
 
 
-def build(results: str | Path | None = None, others: str | Path = "others", do_render: bool = True,
+def build(results: str | Path | None = None, sources: str | Path = SOURCES, do_render: bool = True,
           chrome: str | None = None) -> list[Path]:
-    """Fill every template in ``others``, update the checklist and (optionally) render the outputs.
+    """Fill every template in ``sources``, update the checklist and (optionally) render the outputs.
 
     Returns:
         The files written.
     """
-    others = PROJECT_ROOT / others if not Path(others).is_absolute() else Path(others)
-    values = collect_values(results) | analysis_values(results)
+    sources = PROJECT_ROOT / sources if not Path(sources).is_absolute() else Path(sources)
+    from support.report import UPDATE_DATE
+
+    values = (collect_values(results) | analysis_values(results)
+              | {"update:date": (UPDATE_DATE, "support/report.py")})
     written: list[Path] = []
     used: dict[str, list[dict[str, Any]]] = {}
     for template, (html_name, rendered, width, height) in OUTPUTS.items():
-        source = others / template
+        source = sources / template
         if not source.exists():
             continue
         text, rows = fill(source.read_text(encoding="utf-8"), values)
-        html = others / html_name
+        html = sources / html_name
         html.write_text(text, encoding="utf-8", newline="\n")
         written.append(html)
         used[f"{html_name} → {rendered}"] = rows
@@ -251,8 +257,8 @@ def build(results: str | Path | None = None, others: str | Path = "others", do_r
             render(html, out, width, height, chrome)
             written.append(out)
     if used:
-        update_checklist(others / "README.md", used)
-        written.append(others / "README.md")
+        update_checklist(sources / "README.md", used)
+        written.append(sources / "README.md")
     return written
 
 

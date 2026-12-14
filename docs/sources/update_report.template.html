@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TenVoices: Project Update</title>
+<!-- Project update report, IEEE two-column style, exactly 2 pages. It describes the repository on the day of
+     {{update:date}} and uses only the runs that were merged by then (UPDATE_RUNS in support/report.py).
+     Edit this template, never update_report.html: `python -m support.report --update` fills every placeholder
+     from results/ and configs/config.yaml and renders others/update_report.pdf. -->
+<style>
+  @page { size: A4; margin: 19mm 15mm 20mm 15mm; }
+  * { box-sizing: border-box; }
+  html { font-size: 9.6pt; }
+  body { margin: 0; font-family: "Times New Roman", Times, "Liberation Serif", serif;
+         line-height: 1.16; color: #000; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  /* The course header sits above the top margin of the first page, as the course manual asks: the first
+     page has a smaller top margin, and the header fills exactly the difference (19 mm − 7 mm = 12 mm). */
+  @page :first { margin-top: 7mm; }
+  .coursehead { height: 12mm; font-size: 8pt; line-height: 1.3; font-family: Arial, Helvetica, sans-serif;
+                text-align: center; hyphens: none; }
+  .coursehead div { border-bottom: 0.5pt solid #000; padding-bottom: 1mm; }
+  header.title { text-align: center; margin: 2mm 0 5mm 0; }
+  h1 { font-size: 22pt; line-height: 1.12; margin: 0 0 4mm 0; font-weight: normal; hyphens: none; }
+  .authors { font-size: 11pt; margin-bottom: 1mm; }
+  .affil { font-size: 9.6pt; font-style: italic; }
+  .links { font-size: 8.5pt; margin-top: 1mm; }
+  .columns { column-count: 2; column-gap: 6mm; }
+  h2 { font-size: 9.6pt; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; text-align: center;
+       margin: 3.2mm 0 1.4mm 0; break-after: avoid; hyphens: none; }
+  h3 { font-size: 9.6pt; font-weight: normal; font-style: italic; text-align: left; margin: 2.2mm 0 0.8mm 0;
+       break-after: avoid; hyphens: none; }
+  p { margin: 0; text-indent: 1em; orphans: 2; widows: 2; }
+  .abstract p, .keywords { font-weight: bold; font-size: 8.6pt; line-height: 1.14; text-indent: 1em; }
+  .keywords { margin-top: 1mm; margin-bottom: 1mm; }
+  ul { margin: 0.6mm 0 0.6mm 0; padding-left: 1.5em; }
+  li { margin: 0; }
+  code { font-family: "Courier New", monospace; font-size: 8.3pt; }
+  /* Equations, typeset in HTML: italic variables, real fraction bars, sums with limits */
+  .eq { display: flex; align-items: center; margin: 1.5mm 0 1.5mm 0; text-indent: 0; hyphens: none; text-align: center;
+        break-inside: avoid; }
+  .eq .m { flex: 1; font-size: 9.6pt; white-space: nowrap; }
+  .eq .no { width: 2.4em; text-align: right; }
+  .m i, .m .v { font-style: italic; }
+  .m .rm { font-style: normal; }
+  .m .sp { display: inline-block; width: 1.1em; }
+  .m .thin { display: inline-block; width: 0.22em; }
+  .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1;
+          margin: 0 0.12em; }
+  .frac > span:first-child { border-bottom: 0.55pt solid #000; padding: 0 0.2em 0.05em 0.2em; }
+  .frac > span:last-child { padding: 0.05em 0.2em 0 0.2em; }
+  .binom { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.05;
+           font-size: 0.86em; margin: 0 0.05em; }
+  .big { font-size: 1.9em; vertical-align: middle; line-height: 0.8; font-weight: 100; position: relative; top: -0.04em; }
+  .op { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1;
+        margin: 0 0.18em; }
+  .op .lim { font-size: 0.68em; line-height: 1.05; }
+  .op .sym { font-size: 1.55em; line-height: 0.95; }
+  .op .word { font-style: normal; }
+  .tilde, .hat { position: relative; display: inline-block; }
+  .tilde::after { content: "~"; position: absolute; left: 0; right: 0; top: -0.62em; text-align: center; font-style: normal; }
+  .hat::after { content: "^"; position: absolute; left: 0; right: 0; top: -0.50em; text-align: center; font-style: normal; }
+  table { break-inside: avoid; border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 0.8mm 0 0 0; text-align: center;
+          line-height: 1.18; hyphens: none; }
+  th { border-top: 0.9pt solid #000; border-bottom: 0.5pt solid #000; padding: 0.7mm 1mm; font-weight: bold; }
+  td { padding: 0.45mm 1mm; }
+  tbody tr:last-child td { border-bottom: 0.9pt solid #000; }
+  td:first-child, th:first-child { text-align: left; }
+  table.pairs td:nth-child(2), table.pairs th:nth-child(2) { text-align: left; }
+  table.pairs td:nth-child(3) { white-space: nowrap; }
+  table.pairs { font-size: 7.5pt; }
+  table.hypotheses td, table.hypotheses th { white-space: nowrap; padding-left: 0.6mm; padding-right: 0.6mm; }
+  table.hypotheses td:nth-child(3), table.hypotheses th:nth-child(3) { text-align: left; }
+  figure { margin: 2.4mm 0 2.6mm 0; break-inside: avoid; }
+  figure.wide { column-span: all; margin: 2.6mm 0 3.2mm 0; }
+  figure img { width: 100%; display: block; }
+  figcaption { font-size: 8pt; line-height: 1.15; text-align: justify; hyphens: none; margin-top: 1.2mm; }
+  figcaption.tab { text-align: center; margin: 0 0 0.6mm 0; }
+  figcaption.tab .t { display: block; }
+  figcaption.tab .d { display: block; font-variant: small-caps; letter-spacing: 0.02em; }
+  .pair { display: flex; gap: 4mm; align-items: flex-end; }
+  .pair > div { flex: 1; }
+  /* Fig. 1: the pipeline as a block diagram */
+  .pipe { display: flex; align-items: stretch; gap: 2.2mm; font-family: Arial, Helvetica, sans-serif; font-size: 7.6pt;
+          line-height: 1.2; text-align: center; hyphens: none; }
+  .pipe .col { display: flex; flex-direction: column; justify-content: center; gap: 1.6mm; }
+  .pipe .box { border: 0.7pt solid #1f6b45; border-radius: 1.4mm; padding: 1.3mm 1.8mm; background: #f1f6eb; }
+  .pipe .box b { display: block; font-size: 7.9pt; }
+  .pipe .box.in { background: #fff; border-color: #333; }
+  .pipe .box.out { background: #fbeedd; border-color: #b96a1c; }
+  .pipe .rows { flex: 1; display: flex; flex-direction: column; gap: 1.2mm; }
+  .pipe .rowx { display: flex; align-items: center; gap: 1.6mm; }
+  .pipe .rowx .box { flex: 1; }
+  .pipe .rowx .tag { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #1f6b45; color: #fff; font-weight: bold;
+                     display: flex; align-items: center; justify-content: center; flex: none; font-size: 7.4pt; }
+  .pipe .arr { display: flex; align-items: center; font-size: 11pt; color: #333; flex: none; }
+  .refs { font-size: 7.8pt; line-height: 1.13; text-align: left; hyphens: none; }
+  .refs p { text-indent: -2.2em; margin: 0 0 0.25mm 2.2em; }
+</style>
+</head>
+<body>
+
+<div class="coursehead"><div>{{course:code}}, Section {{course:section}} &nbsp;·&nbsp; Project Group {{course:group}}<br>
+Tanvir Ahmed ({{member:m1:id}}) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi ({{member:m2:id}}) &nbsp;·&nbsp; Shafil Ahmed ({{member:m4:id}}) &nbsp;·&nbsp; Mahir Ahmed ({{member:m3:id}})</div></div>
+
+
+<header class="title">
+  <h1>TenVoices: Recognising 50 Spoken Phrases from Unseen Speakers<br><span style="font-size:15pt">Project Update</span></h1>
+  <div class="authors">Tanvir Ahmed, Md. Shahriar Rakib Rabbi, Shafil Ahmed and Mahir Ahmed</div>
+  <div class="affil">Department of Electrical and Computer Engineering, North South University, Dhaka, Bangladesh</div>
+  <div class="links">Repository: https://github.com/minhaz-42/Voices-Speech-Recognition-445 &nbsp;·&nbsp; state of {{update:date}}</div>
+</header>
+
+<div class="columns">
+
+<div class="abstract">
+<p><i>Abstract</i>—We are building a system that recognises which of 50 phrases was spoken, and we measure it on speakers it has never heard. This update reports the state of the project on {{update:date}}. Both datasets are selected, checked and split; the shared code for features, training, evaluation and inference is written and tested; and ten of the thirteen planned model settings are measured on the main dataset. On unseen speakers the best traditional model reaches {{fsc:svm:unseen:accuracy}}, wav2vec 2.0 fine-tuned for 15 epochs with noise {{fsc:w2v2_15ep_noise:unseen:accuracy}}, and zero-shot Whisper {{fsc:whisper_small:unseen:accuracy}}. Three model settings, the second dataset for most models, the statistical tests and the final report remain.</p>
+</div>
+<p class="keywords"><i>Index Terms</i>—speech recognition, wav2vec 2.0, Whisper, MFCC, speaker-independent evaluation.</p>
+
+<h2>I. Goal and Approach</h2>
+<p>A voice interface must understand people it was not trained on. Our task is to recognise one of 50 phrases from a short clip, and our main question is how much accuracy each kind of model loses when the speaker is new. We compare four stages (Fig. 1): MFCC features [1] with classical classifiers; wav2vec 2.0 [2] with an untrained head as baseline; wav2vec 2.0 fine-tuned for 3, 8 and 15 epochs with white-noise augmentation, which is our approach; and Whisper [3] used zero-shot, whose transcript is matched to the nearest phrase. Every model is scored on a random 80/20 split, where the test speakers were heard in training, and with 5-fold cross-validation in which each fold holds out two speakers entirely. Five hypotheses about these comparisons were written down on 17 October 2026, before any model was trained, so that the results cannot shape them.</p>
+
+<figure class="wide">
+<div class="pipe">
+  <div class="col"><div class="box in"><b>Audio clip</b>one spoken phrase</div></div>
+  <div class="arr">→</div>
+  <div class="col"><div class="box"><b>Pre-processing</b>mono, 16 kHz<br>trim silence<br>peak-normalise</div></div>
+  <div class="arr">→</div>
+  <div class="rows">
+    <div class="rowx"><span class="tag">1</span><div class="box"><b>MFCC statistics</b>13 + Δ + ΔΔ, mean and std: 78 values</div><div class="arr">→</div><div class="box"><b>Traditional classifiers</b>k-NN · SVM · Random Forest · XGBoost</div></div>
+    <div class="rowx"><span class="tag">2</span><div class="box"><b>wav2vec 2.0, pre-trained and frozen</b>raw waveform, padded to 6 s</div><div class="arr">→</div><div class="box"><b>Untrained head</b> (baseline) · <b>linear probe</b></div></div>
+    <div class="rowx"><span class="tag">3</span><div class="box"><b>wav2vec 2.0, fine-tuned</b>3 / 8 / 15 epochs · white-noise augmentation</div><div class="arr">→</div><div class="box"><b>50-class head</b>best epoch chosen on validation data</div></div>
+    <div class="rowx"><span class="tag">4</span><div class="box"><b>Whisper small, zero-shot</b>speech-to-text, no training on our data</div><div class="arr">→</div><div class="box"><b>Phrase matching</b>phrase with the lowest WER to the transcript</div></div>
+  </div>
+  <div class="arr">→</div>
+  <div class="col"><div class="box out"><b>Predicted phrase</b>1 of 50,<br>with confidence</div><div class="box out"><b>Shared evaluation</b>random split and<br>5 speaker-independent folds</div></div>
+</div>
+<figcaption><b>Fig. 1.</b> The four stages of the project. Every model receives the same pre-processed clips and is scored by the same evaluation code on the same splits.</figcaption>
+</figure>
+
+<h2>II. Work Completed</h2>
+<p><b>Data.</b> We do not record our own speakers. TenVoices is two 10-speaker subsets of published corpora, selected by a script with a fixed seed. TenVoices-FSC, the main dataset, has 10 speakers (5 female, 5 male) × 50 smart-home commands × 2 takes = 1,000 clips from Fluent Speech Commands [4]. TenVoices-L2 has 10 non-native speakers of five first languages × 50 read sentences = 500 clips from L2-ARCTIC [5]. An automatic check of readability, length and clipping passes 997 of the 1,000 clips of TenVoices-FSC (three are flagged for slight clipping and kept) and all 500 of TenVoices-L2. A team member listened to 100 clips of TenVoices-FSC, and all matched their transcript. The datasheet, the subset lists and their checksums are prepared for release; the audio itself is not published, as its licences require.</p>
+<p><b>Code.</b> One shared module exists for each step: pre-processing, MFCC features, the runner for classical models, the wav2vec 2.0 training script (also as a Colab notebook), the Whisper pipeline, evaluation, noise tests, inference (<code>main.py</code>) and figures. A new run is a new set of command-line options, never a new script. Unit tests cover every module and run on each push, and tests of the splits confirm that no speaker of a test fold appears in its training data.</p>
+<p><b>Runs.</b> Ten model settings are measured on TenVoices-FSC (Table I), and Random Forest and Whisper also on TenVoices-L2. Each run stores its predictions, metrics and confusion matrices in the repository, in the folder of the member who ran it.</p>
+<p><b>Demo and presentation.</b> A demo application records or loads a clip and shows the five most likely commands with their confidence and Whisper's transcript. A poster and a first set of slides are generated from the result files, so no number in them is typed by hand.</p>
+
+<h2>III. Results So Far</h2>
+<figure>
+<figcaption class="tab"><span class="t">TABLE I</span><span class="d">TenVoices-FSC: accuracy on seen and unseen speakers (%)</span></figcaption>
+{{table:update:fsc}}
+<figcaption>Seen: random 80/20 split. Unseen: the five speaker-independent folds pooled. Drop: seen minus unseen, in points. Chance level is 2%.</figcaption>
+</figure>
+<p>Table I shows four things. First, MFCC statistics with classical classifiers reach at most {{fsc:random_forest:random:accuracy}} even on speakers they have heard, and less on new ones (the Drop column: {{fsc:svm:drop}}, {{fsc:random_forest:drop}} and {{fsc:xgboost:drop}} points). Second, the pre-trained features already carry most of what is needed: a linear classifier on frozen wav2vec 2.0 features reaches {{fsc:w2v2_probe:unseen:accuracy}} on unseen speakers, while the same network with an untrained head is at chance ({{fsc:w2v2_untrained:unseen:accuracy}}). Third, fine-tuning needs time: 8 epochs give {{fsc:w2v2_8ep_noise:unseen:accuracy}} and 15 epochs {{fsc:w2v2_15ep_noise:unseen:accuracy}}; WavLM [6], trained with the same settings, has reached {{fsc:wavlm_15ep_noise:unseen:accuracy}}. Fourth, Whisper recognises {{fsc:whisper_small:unseen:accuracy}} of the commands without any training on our data, with a word error rate of {{fsc:wer:whisper_small}}.</p>
+<p><b>Noise.</b> We added white noise to the test clips of the unseen-speaker folds (Table II). The model trained with noise augmentation keeps {{fsc:noise:w2v2_15ep_noise:10}} at 10 dB and {{fsc:noise:w2v2_15ep_noise:5}} at 5 dB; the same model trained without it falls to {{fsc:noise:w2v2_15ep:10}} and {{fsc:noise:w2v2_15ep:5}}. The augmentation costs {{fsc:noise:clean_loss}} points on clean audio.</p>
+<figure>
+<figcaption class="tab"><span class="t">TABLE II</span><span class="d">TenVoices-FSC: unseen-speaker accuracy in white noise (%)</span></figcaption>
+{{table:noise:fsc}}
+</figure>
+<p><b>Non-native speech.</b> On TenVoices-L2 Whisper recognises {{l2arctic:whisper_small:unseen:accuracy}} of the sentences, but its word error rate rises from {{fsc:wer:whisper_small}} to {{l2arctic:wer:whisper_small}}. Random Forest reaches {{l2arctic:random_forest:unseen:accuracy}} on unseen speakers there.</p>
+<p><b>Speed.</b> The fine-tuned wav2vec 2.0 model needs {{fsc:ms:w2v2_15ep_noise:mps}} ms per clip on a laptop GPU and {{fsc:ms:w2v2_15ep_noise:cpu}} ms on its CPU, fast enough for live use.</p>
+<p>These are single runs with one seed, and none of the differences has been tested statistically yet; we therefore draw no conclusions about the hypotheses in this update.</p>
+
+<h2>IV. Remaining Work</h2>
+<ul>
+<li><b>Models:</b> k-NN, wav2vec 2.0 with 3 epochs and HuBERT [7] on TenVoices-FSC, and every trained model on TenVoices-L2.</li>
+<li><b>Analysis:</b> the statistics module (bootstrap intervals, McNemar's test), one table of all runs, the verdicts on the five hypotheses, and an error analysis of the most confused phrases.</li>
+<li><b>Deliverables:</b> the final aggregation on a clean copy of the repository, the eight-page report, the final slides and the one-minute demo video.</li>
+</ul>
+<p>The main risk is training time: one 15-epoch run with five folds takes several hours on our hardware, so the remaining runs are planned one after another, and each will be committed as soon as it finishes.</p>
+
+<h2>V. Team</h2>
+<figure>
+<figcaption class="tab"><span class="t">TABLE III</span><span class="d">Workstreams of the four members</span></figcaption>
+<table>
+<thead><tr><th>Member</th><th>Workstream</th></tr></thead>
+<tbody>
+<tr><td>Tanvir Ahmed</td><td style="text-align:left">Data preparation, shared code, Whisper pipeline, noise tests, inference; Random Forest; wav2vec 2.0, 15 epochs</td></tr>
+<tr><td>Md. Shahriar Rakib Rabbi</td><td style="text-align:left">Datasheet, listen-check, subset release; XGBoost; wav2vec 2.0, 8 epochs; WavLM</td></tr>
+<tr><td>Shafil Ahmed</td><td style="text-align:left">Figures, demo application, poster, slides; SVM; untrained baseline; linear probe</td></tr>
+<tr><td>Mahir Ahmed</td><td style="text-align:left">Analysis plan, statistics, results table, hypothesis tests, error analysis; k-NN; wav2vec 2.0, 3 epochs; HuBERT (the remaining work of Section IV)</td></tr>
+</tbody>
+</table>
+</figure>
+<p class="note">Every member works on their own branch, and the branches are merged into <code>main</code> after review; the task board in <code>docs/STATUS.md</code> records what is merged. All four authors used Claude [8] as an AI coding agent while writing the code and the documents of this project.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] S. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences," <i>IEEE Trans. Acoustics, Speech, and Signal Processing</i>, vol. 28, no. 4, pp. 357–366, 1980.</p>
+<p>[2] A. Baevski, Y. Zhou, A. Mohamed and M. Auli, "wav2vec 2.0: A framework for self-supervised learning of speech representations," in <i>NeurIPS</i>, 2020.</p>
+<p>[3] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in <i>Proc. ICML</i>, 2023.</p>
+<p>[4] L. Lugosch, M. Ravanelli, P. Ignoto, V. S. Tomar and Y. Bengio, "Speech model pre-training for end-to-end spoken language understanding," in <i>Proc. Interspeech</i>, 2019.</p>
+<p>[5] G. Zhao <i>et al.</i>, "L2-ARCTIC: A non-native English speech corpus," in <i>Proc. Interspeech</i>, 2018, pp. 2783–2787.</p>
+<p>[6] S. Chen <i>et al.</i>, "WavLM: Large-scale self-supervised pre-training for full stack speech processing," <i>IEEE J. Selected Topics in Signal Processing</i>, vol. 16, 2022.</p>
+<p>[7] W.-N. Hsu <i>et al.</i>, "HuBERT: Self-supervised speech representation learning by masked prediction of hidden units," <i>IEEE/ACM Trans. Audio, Speech, and Language Processing</i>, vol. 29, 2021.</p>
+<p>[8] Anthropic, "Claude Code" (the Claude language model used as a coding agent), 2026. [Online]. Available: https://claude.com/product/claude-code (accessed Dec. 14, 2026).</p>
+</div>
+
+</div>
+</body>
+</html>

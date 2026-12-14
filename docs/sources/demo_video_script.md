@@ -30,12 +30,12 @@ After new results are merged, or to change the clips:
 
 ```bash
 pip install playwright && python -m playwright install ffmpeg        # once; Chrome must be installed
-python others/demo_video/make_voices.py outputs/demo_voices          # the 14 test clips (macOS)
+python docs/sources/demo_video/make_voices.py outputs/demo_voices          # the 14 test clips (macOS)
 python app.py --check-list outputs/demo_voices/clips.csv --whisper --device cpu \
     --out results/demo_voices/system_voices.csv                      # what every recogniser answers
 python app.py --port 7863                                            # in a second terminal; wait until Whisper is "ready"
-python others/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/demo_voices
-python others/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
+python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/demo_voices
+python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
 ```
 
 Which clips are shown is the list `SHOWN` at the top of `record_demo.py`; how long each answer stays is `HOLD`. Keep the result under 60 s.

@@ -27,6 +27,8 @@
 | Final report (8 pages) | [others/final_report.pdf](others/final_report.pdf) |
 | Final presentation | [others/final_presentation.pptx](others/final_presentation.pptx) |
 | One-minute demo video | [others/demo_video.mp4](others/demo_video.mp4) |
+| Project update report (2 pages) | [others/update_report.pdf](others/update_report.pdf) |
+| Project update presentation | [others/update_presentation.pptx](others/update_presentation.pptx) |
 | Every model in one table | [results/all_results.csv](results/all_results.csv) · [image](images/all_results_table.png) |
 | Verdicts of the five hypotheses | [results/hypotheses.csv](results/hypotheses.csv) |
 | Each member's work | [contributions/](contributions/) |
@@ -220,8 +222,10 @@ Voices-Speech-Recognition-445/
 |   |-- M3_mahir/           The M3 runs (k-NN, wav2vec 2.0 3 epochs, HuBERT)
 |   `-- M4_shafil/          Shafil's runs and figures
 |-- images/                 posters, figures of the report (images/report/), other figures
-|-- others/                 final report (PDF), final presentation (PPTX), demo video, poster and slide sources
+|-- others/                 the five files the course asks for: final and update report (PDF),
+|                           final and update presentation (PPTX), one-minute demo video
 `-- docs/
+    |-- sources/            templates of the reports, slides and posters; demo video scripts
     |-- team/               ONE PAGE PER MEMBER: role, files, tasks, faculty update, task cards
     |-- STATUS.md           task board and merge log
     |-- PROJECT_PLAN.md     design, hypotheses, evaluation protocol, file ownership, risks
@@ -283,6 +287,7 @@ Run every command from the repository root; scripts in `support/` run as modules
 | `python -m support.error_analysis --all` | Most-confused phrases, accuracy per category, speaker and first language → `results/errors/` |
 | `python -m support.report_figures` · `python -m support.report` | Figures of the report (`images/report/`) and the report itself (`others/final_report.pdf`); `--readme` rewrites the results block of this page |
 | `python -m support.presentation` · `python -m support.slides_pptx` | Poster and slides filled from `results/`, then `others/final_presentation.pptx` |
+| `python -m support.report --update` · `python -m support.slides_pptx --update` | The project update report and presentation (`others/update_report.pdf`, `others/update_presentation.pptx`) |
 | `python -m support.contributions` | One page per member in `contributions/`: tasks, results, files and commits, from the repository (T50) |
 
 ---

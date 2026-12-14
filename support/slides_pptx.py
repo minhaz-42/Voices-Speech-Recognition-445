@@ -1,18 +1,20 @@
-"""The final presentation as a PowerPoint file (tasks T27, T28): ``others/final_presentation.pptx``.
+"""The presentations as PowerPoint files (tasks T27, T28): ``others/final_presentation.pptx`` and
+``others/update_presentation.pptx``.
 
 The course asks for a PPTX file whose every slide has a footer with the group number and the
-names of all members. The slides themselves are written once, in ``others/slides.template.html``
+names of all members. The slides themselves are written once, in ``docs/sources/slides.template.html``
 (numbers filled from ``results/`` by ``support/presentation.py``, which also writes the footer on
 every slide from the ``course`` and ``team`` sections of the config). This module turns the
-rendered ``others/slides.pdf`` into a PPTX with one full-size picture per slide, so the PowerPoint
+rendered ``docs/sources/slides.pdf`` into a PPTX with one full-size picture per slide, so the PowerPoint
 file always shows exactly the slides of the PDF.
 
 Needs ``pdftoppm`` (Poppler: ``brew install poppler`` / ``apt install poppler-utils``).
 
 Usage::
 
-    python -m support.presentation      # fill the slides from results/ and render others/slides.pdf
-    python -m support.slides_pptx       # others/slides.pdf -> others/final_presentation.pptx
+    python -m support.presentation      # fill the slides from results/ and render docs/sources/slides.pdf
+    python -m support.slides_pptx       # docs/sources/slides.pdf -> others/final_presentation.pptx
+    python -m support.slides_pptx --update   # docs/sources/update_slides.pdf -> others/update_presentation.pptx
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from typing import Any
 
 from support.config import PROJECT_ROOT, load_config
 
-SLIDE_WIDTH_PX, SLIDE_HEIGHT_PX = 1280, 720      # the size of one slide in others/slides.template.html
+SLIDE_WIDTH_PX, SLIDE_HEIGHT_PX = 1280, 720      # the size of one slide in docs/sources/slides.template.html
 EMU_PER_PX = 9525                                # PowerPoint units per CSS pixel (96 dpi)
 
 
@@ -83,9 +85,9 @@ def images_to_pptx(images: list[Path], out: Path, notes: str = "") -> Path:
     return out
 
 
-def build(pdf: str | Path = "others/slides.pdf", out: str | Path = "others/final_presentation.pptx",
+def build(pdf: str | Path = "docs/sources/slides.pdf", out: str | Path = "others/final_presentation.pptx",
           cfg: dict[str, Any] | None = None) -> Path:
-    """``others/slides.pdf`` → ``others/final_presentation.pptx``; returns the file written."""
+    """``docs/sources/slides.pdf`` → ``others/final_presentation.pptx``; returns the file written."""
     pdf = PROJECT_ROOT / pdf if not Path(pdf).is_absolute() else Path(pdf)
     out = PROJECT_ROOT / out if not Path(out).is_absolute() else Path(out)
     if not pdf.exists():
@@ -96,10 +98,14 @@ def build(pdf: str | Path = "others/slides.pdf", out: str | Path = "others/final
 
 def main() -> None:
     """Write the final presentation as a PPTX file."""
-    parser = argparse.ArgumentParser(description="others/slides.pdf -> others/final_presentation.pptx")
-    parser.add_argument("--pdf", default="others/slides.pdf", help="the rendered slides (default: others/slides.pdf)")
+    parser = argparse.ArgumentParser(description="docs/sources/slides.pdf -> others/final_presentation.pptx")
+    parser.add_argument("--pdf", default="docs/sources/slides.pdf", help="the rendered slides (default: docs/sources/slides.pdf)")
     parser.add_argument("--out", default="others/final_presentation.pptx", help="the PPTX file to write")
+    parser.add_argument("--update", action="store_true",
+                        help="the project update slides: docs/sources/update_slides.pdf -> others/update_presentation.pptx")
     args = parser.parse_args()
+    if args.update:
+        args.pdf, args.out = "docs/sources/update_slides.pdf", "others/update_presentation.pptx"
     out = build(args.pdf, args.out)
     print(f"saved: {out.relative_to(PROJECT_ROOT) if out.is_relative_to(PROJECT_ROOT) else out} "
           f"({out.stat().st_size / 1e6:.1f} MB)")

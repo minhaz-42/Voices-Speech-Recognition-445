@@ -1,34 +1,30 @@
-# others/
+# docs/sources/
 
-Final deliverables that are not code. The course manual asks for these five files in this folder:
+The sources of the five files in [`others/`](../../others/), which holds only what the course manual asks for:
 
-| File | What |
-|---|---|
-| `final_report.pdf` | The 8-page final report (T25): `python -m support.report` |
-| `final_presentation.pptx` | The final presentation (T27, T28): `python -m support.slides_pptx` |
-| `demo_video.mp4` | The one-minute demo video of Earshot (T27); committed here because the course asks for it (58 s, 0.8 MB) |
-| `update_report.pdf` | The two-page project update report (12th class) |
-| `update_presentation.pptx` | The project update presentation (12th class) |
+| File in `others/` | What | Written by | Source here |
+|---|---|---|---|
+| `final_report.pdf` | The 8-page final report (T25) | `python -m support.report` | `report.template.html` |
+| `final_presentation.pptx` | The final presentation (T27, T28) | `python -m support.presentation`, then `python -m support.slides_pptx` | `slides.template.html` |
+| `update_report.pdf` | The two-page project update report | `python -m support.report --update` | `update_report.template.html` |
+| `update_presentation.pptx` | The project update presentation (4 minutes, one slide per member) | `python -m support.presentation`, then `python -m support.slides_pptx --update` | `update_slides.template.html` |
+| `demo_video.mp4` | The one-minute demo video of Earshot (58 s, 0.8 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
 
-Sources and generated files:
+Numbers are never typed by hand. Every `*.template.html` contains placeholders such as `{{fsc:svm:unseen:accuracy}}`; the commands above fill them from `results/` and `configs/config.yaml`, write the filled page next to the template (`report.html`, `slides.html`, …) and render it. **Edit the templates, never the filled pages.** A run that does not exist yet shows `TBD`.
 
-- `poster.html`: the poster source (**T39**, **T27**, M4); its rendered image is `images/poster.png`, shown at the top of the README,
-- the report (**T25**, M1),
-- the slides and the 1-minute demo video (**T27**, M4).
-
-### Results poster and slides (T27)
-
-Numbers are never typed by hand. The templates `poster_results.template.html` and `slides.template.html` contain placeholders such as `{{fsc:svm:unseen:accuracy}}`; one command fills them from `results/` and renders them:
+- **Reports.** `report_numbers.md` and `update_report_numbers.md` list every number of each report with the file it comes from.
+- **Project update.** The update report and the update slides describe the repository on 26 October 2026 and use only the runs that were merged by then (`UPDATE_RUNS` in `support/report.py`; their result files have not changed since). A test checks that the two templates refer to no later run.
+- **Slides.** `slides.pdf` and `update_slides.pdf` are the rendered slides; the PPTX files are made from them, one picture per slide, so they always show the same slides.
+- **Posters.** `poster.html` is the planning poster (rendered image: `images/poster.png`); `poster_results.template.html` is the results poster (`images/poster_results.png`), filled by `python -m support.presentation`.
+- **Demo video.** `demo_video/` records the running demo website and cuts the video; `demo_video_script.md` explains how.
 
 ```bash
-python -m support.visualization --results results --out images   # the results figures the slides use
-python -m support.presentation                                    # poster_results.html -> images/poster_results.png,
-                                                                  # slides.html -> slides.pdf, and the checklist below
+python -m support.visualization --results results --out images   # the results figures the poster uses
+python -m support.report_figures                                  # the figures of the report
+python -m support.report && python -m support.report --update     # both reports
+python -m support.presentation                                    # poster, final slides, update slides, checklist below
+python -m support.slides_pptx && python -m support.slides_pptx --update   # both PPTX files
 ```
-
-Edit the templates, never `poster_results.html` or `slides.html`. A run that is not merged yet shows `TBD`; rerun both commands after every merge (T28). The 1-minute demo video `demo_video.mp4` (58 s, with sound) is recorded from the running demo website, Earshot, by the scripts in `demo_video/`; `demo_video_script.md` explains how it is made.
-
-Larger media (high-resolution exports) are attached to the GitHub Release instead of being committed.
 
 <!-- numbers checklist: written by python -m support.presentation -->
 
@@ -76,7 +72,7 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `fsc:wer:whisper_small` | 3.9% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
 | `l2arctic:wer:whisper_small` | 10.0% | `results/M1_tanvir/whisper_small/l2arctic/summary.json` |
 
-**slides.html → others/slides.pdf**
+**slides.html → docs/sources/slides.pdf**
 
 | Placeholder | Value | Source |
 |---|---|---|
@@ -131,5 +127,26 @@ Larger media (high-resolution exports) are attached to the GitHub Release instea
 | `voices:any:random_forest` | 0/8 | `results/demo_voices/system_voices.csv` |
 | `fsc:wer:whisper_small` | 3.9% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
 | `l2arctic:wer:whisper_small` | 10.0% | `results/M1_tanvir/whisper_small/l2arctic/summary.json` |
+
+**update_slides.html → docs/sources/update_slides.pdf**
+
+| Placeholder | Value | Source |
+|---|---|---|
+| `course:group` | 6 | `configs/config.yaml` |
+| `course:code` | CSE445 | `configs/config.yaml` |
+| `course:section` | 7 | `configs/config.yaml` |
+| `update:date` | 26 October 2026 | `support/report.py` |
+| `fsc:svm:unseen:accuracy` | 22.3% | `results/M4_shafil/svm/fsc/summary.json` |
+| `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
+| `fsc:w2v2_15ep_noise:unseen:accuracy` | 88.5% | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
+| `fsc:noise:w2v2_15ep_noise:5` | 74.5% | `results/M1_tanvir/noise/w2v2_15ep_noise_fsc.csv` |
+| `fsc:noise:w2v2_15ep:5` | 30.7% | `results/M1_tanvir/noise/w2v2_15ep_fsc.csv` |
+| `fsc:whisper_small:unseen:accuracy` | 98.7% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
+| `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
+| `fsc:wavlm_15ep_noise:unseen:accuracy` | 33.6% | `results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json` |
+| `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
+| `fsc:w2v2_probe:unseen:accuracy` | 60.5% | `results/M4_shafil/w2v2_probe/fsc/summary.json` |
+| `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
+| `demo:svm` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
 
 <!-- end of numbers checklist -->

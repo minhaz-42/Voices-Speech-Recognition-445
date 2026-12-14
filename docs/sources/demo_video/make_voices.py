@@ -8,7 +8,7 @@ expected command was fixed here before any model heard the clip.
 
 Usage (macOS; a voice that is not installed is skipped and reported)::
 
-    python others/demo_video/make_voices.py outputs/demo_voices
+    python docs/sources/demo_video/make_voices.py outputs/demo_voices
 
     python app.py --check-list outputs/demo_voices/clips.csv --whisper --device cpu \
         --out results/demo_voices/system_voices.csv        # what every recogniser answers, as a table

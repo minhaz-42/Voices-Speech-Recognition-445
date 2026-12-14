@@ -1,6 +1,6 @@
 """Build the final report from ``results/`` (task T25): no number in it is typed by hand.
 
-``others/report.template.html`` holds the text of the report with placeholders instead of
+``docs/sources/report.template.html`` holds the text of the report with placeholders instead of
 numbers and tables; this module fills them from the result files and renders the page to PDF:
 
 - every placeholder of ``support/presentation.py`` (``{{fsc:svm:unseen:accuracy}}``,
@@ -18,7 +18,7 @@ numbers and tables; this module fills them from the result files and renders the
 The first-page header (``{{course:code}}``, ``{{course:section}}``, ``{{course:group}}``,
 ``{{member:m1:id}}`` …) comes from the ``course`` and ``team`` sections of the config.
 
-A number whose run does not exist yet becomes ``TBD``. ``others/report_numbers.md`` lists
+A number whose run does not exist yet becomes ``TBD``. ``docs/sources/report_numbers.md`` lists
 every number used with the file it comes from. Output: ``others/final_report.pdf``.
 
 Usage::
@@ -26,6 +26,10 @@ Usage::
     python -m support.results_table && python -m support.hypotheses   # refresh the inputs first
     python -m support.report [--no-render]
     python -m support.report --readme     # rewrite the results block of README.md
+    python -m support.report --update     # the two-page project update report -> others/update_report.pdf
+
+The update report (``docs/sources/update_report.template.html``) describes the project on ``UPDATE_DATE``
+and uses only the runs that were merged by then (``UPDATE_RUNS``); their result files have not changed since.
 """
 
 from __future__ import annotations
@@ -42,6 +46,14 @@ from support.config import PROJECT_ROOT, load_config, resolve_path
 from support.results_table import DATASET_NAMES, RUN_NAMES, run_name
 
 TEMPLATE, FILLED, PDF, NUMBERS = "report.template.html", "report.html", "final_report.pdf", "report_numbers.md"
+UPDATE = ("update_report.template.html", "update_report.html", "update_report.pdf", "update_report_numbers.md")
+SOURCES, DELIVERABLES = "docs/sources", "others"   # templates and filled HTML · the files the course asks for
+UPDATE_DATE = "26 October 2026"                    # the project update describes the repository on this day
+UPDATE_RUNS = {                                    # the runs that were measured and merged by then
+    "fsc": ["svm", "random_forest", "xgboost", "w2v2_untrained", "w2v2_probe", "w2v2_8ep_noise", "w2v2_15ep_noise",
+            "w2v2_15ep", "wavlm_15ep_noise", "whisper_small"],
+    "l2arctic": ["random_forest", "whisper_small"],
+}
 VERDICTS = {"pass": "holds", "fail": "does not hold", "not yet computable": "not yet computable"}
 Values = dict[str, tuple[str, str]]
 
@@ -280,6 +292,16 @@ def results_table_html(table: pd.DataFrame, dataset: str) -> str:
                        rows, "results")
 
 
+def update_table_html(table: pd.DataFrame, dataset: str) -> str:
+    """The models measured by the project update on one dataset: seen and unseen speakers, F1, drop."""
+    rows = []
+    for _, r in table[(table["dataset"] == dataset) & table["run"].isin(UPDATE_RUNS.get(dataset, []))].iterrows():
+        rows.append([r["model"], _cell(r["random_accuracy"], lambda v: f"{100 * v:.1f}"),
+                     _cell(r["unseen_accuracy"], lambda v: f"{100 * v:.1f}"),
+                     _cell(r["unseen_macro_f1"], lambda v: f"{v:.3f}"), _cell(r["drop"], _points)])
+    return _html_table(["Model", "Seen %", "Unseen %", "Macro F1", "Drop"], rows, "results")
+
+
 MEASURES = {  # what the "effect" of each hypothesis is, in words
     "H1": "accuracy: fine-tuned − MFCC",
     "H2": "drop: MFCC − fine-tuned",
@@ -352,6 +374,7 @@ def collect_tables(cfg: dict[str, Any] | None = None) -> Values:
         results = pd.read_csv(root / "all_results.csv")
         for dataset in dict.fromkeys(results["dataset"]):
             tables[f"table:results:{dataset}"] = (results_table_html(results, dataset), _relative(root / "all_results.csv"))
+            tables[f"table:update:{dataset}"] = (update_table_html(results, dataset), _relative(root / "all_results.csv"))
     if (root / "hypotheses.csv").exists():
         tables["table:hypotheses"] = (hypotheses_table_html(pd.read_csv(root / "hypotheses.csv")),
                                       _relative(root / "hypotheses.csv"))
@@ -458,11 +481,11 @@ def update_readme(path: str | Path, cfg: dict[str, Any] | None = None) -> bool:
 
 # ---------------------------------------------------------------- build
 
-def numbers_markdown(used: list[dict[str, Any]]) -> str:
-    """The numbers checklist of the report: every placeholder used, its value and its source file."""
+def numbers_markdown(used: list[dict[str, Any]], pdf: str = f"{DELIVERABLES}/{PDF}", command: str = "python -m support.report") -> str:
+    """The numbers checklist of a report: every placeholder used, its value and its source file."""
     lines = ["# Numbers in the report", "",
-             "Written by `python -m support.report`; do not edit by hand. Every number and table of "
-             "`others/final_report.pdf` with the file it comes from.", "",
+             f"Written by `{command}`; do not edit by hand. Every number and table of "
+             f"`{pdf}` with the file it comes from.", "",
              "| Placeholder | Value | Source |", "|---|---|---|"]
     for row in used:
         value = "(table)" if row["key"].startswith("table:") else row["value"]
@@ -471,9 +494,15 @@ def numbers_markdown(used: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def build(cfg: dict[str, Any] | None = None, others: str | Path = "others", do_render: bool = True,
-          chrome: str | None = None) -> tuple[list[Path], list[dict[str, Any]]]:
-    """Fill the report template, write the numbers checklist and (optionally) render the PDF.
+def build(cfg: dict[str, Any] | None = None, sources: str | Path = SOURCES, do_render: bool = True,
+          chrome: str | None = None, update: bool = False, out: str | Path = DELIVERABLES,
+          ) -> tuple[list[Path], list[dict[str, Any]]]:
+    """Fill a report template, write its numbers checklist and (optionally) render the PDF.
+
+    Args:
+        sources: Folder of the template; the filled HTML and the checklist are written next to it.
+        update: Build the two-page project update report instead of the final report.
+        out: Folder of the PDF.
 
     Returns:
         ``(files written, placeholders used)``; a placeholder without a value has the text ``TBD``.
@@ -481,21 +510,39 @@ def build(cfg: dict[str, Any] | None = None, others: str | Path = "others", do_r
     from support.presentation import fill, render
 
     cfg = cfg if cfg is not None else load_config()
-    others = PROJECT_ROOT / others if not Path(others).is_absolute() else Path(others)
-    values = collect_values(cfg) | collect_tables(cfg)
-    text, used = fill((others / TEMPLATE).read_text(encoding="utf-8"), values)
-    (others / FILLED).write_text(text, encoding="utf-8", newline="\n")
-    (others / NUMBERS).write_text(numbers_markdown(used), encoding="utf-8", newline="\n")
-    written = [others / FILLED, others / NUMBERS]
+    sources = PROJECT_ROOT / sources if not Path(sources).is_absolute() else Path(sources)
+    out = PROJECT_ROOT / out if not Path(out).is_absolute() else Path(out)
+    template, filled, pdf, numbers = UPDATE if update else (TEMPLATE, FILLED, PDF, NUMBERS)
+    values = collect_values(cfg) | collect_tables(cfg) | {"update:date": (UPDATE_DATE, "support/report.py")}
+    text, used = fill((sources / template).read_text(encoding="utf-8"), values)
+    (sources / filled).write_text(text, encoding="utf-8", newline="\n")
+    command = "python -m support.report" + (" --update" if update else "")
+    (sources / numbers).write_text(numbers_markdown(used, f"{DELIVERABLES}/{pdf}", command), encoding="utf-8", newline="\n")
+    written = [sources / filled, sources / numbers]
     if do_render:
-        render(others / FILLED, others / PDF, 794, 1123, chrome)
-        written.append(others / PDF)
+        out.mkdir(parents=True, exist_ok=True)
+        render(sources / filled, out / pdf, 794, 1123, chrome)
+        written.append(out / pdf)
     return written, used
+
+
+def update_runs_used(text: str) -> set[tuple[str, str]]:
+    """The ``(dataset, run)`` pairs a template's placeholders refer to (``{{fsc:svm:…}}``, ``{{fsc:noise:svm:5}}``)."""
+    import re
+
+    pairs = set()
+    for key in re.findall(r"\{\{([a-z0-9_:.]+)\}\}", text):
+        parts = key.split(":")
+        if parts[0] in DATASET_NAMES and len(parts) >= 3 and parts[1] not in ("wer_l1", "wer_median"):
+            pairs.add((parts[0], parts[2] if parts[1] in ("noise", "wer", "ms", "size_mb") else parts[1]))
+    return pairs
 
 
 def main() -> None:
     """Fill the report from ``results/`` and render it to PDF."""
-    parser = argparse.ArgumentParser(description="Fill others/report.template.html from results/ and render the PDF.")
+    parser = argparse.ArgumentParser(description="Fill docs/sources/report.template.html from results/ and render the PDF.")
+    parser.add_argument("--update", action="store_true",
+                        help="build the two-page project update report (others/update_report.pdf) instead")
     parser.add_argument("--no-render", action="store_true", help="only write the filled HTML and the numbers checklist")
     parser.add_argument("--chrome", default=None, help="path of Chrome / Edge (default: found automatically)")
     parser.add_argument("--config", default=None, help="config file (default: configs/config.yaml)")
@@ -506,7 +553,7 @@ def main() -> None:
         changed = update_readme(PROJECT_ROOT / "README.md", load_config(args.config))
         print("README.md: results block " + ("updated" if changed else "already up to date"))
         return
-    written, used = build(load_config(args.config), do_render=not args.no_render, chrome=args.chrome)
+    written, used = build(load_config(args.config), do_render=not args.no_render, chrome=args.chrome, update=args.update)
     for path in written:
         print(f"saved: {_relative(path)}")
     missing = [row["key"] for row in used if row["value"] == "TBD"]

@@ -1,6 +1,6 @@
 # support/: the shared code
 
-All project code lives in this folder, plus `main.py` (inference), `tests/` (unit tests) and `configs/config.yaml` (every setting). Folders such as `results/` and `others/` only hold a README until the task that fills them is done.
+All project code lives in this folder, plus `main.py` (inference), `tests/` (unit tests) and `configs/config.yaml` (every setting). `others/` holds only the five files the course asks for (reports, presentations, demo video); their sources are in `docs/sources/`.
 
 Run modules from the repository root: `python -m support.<module>`. Run all tests with `python -m unittest discover -s tests -v`.
 

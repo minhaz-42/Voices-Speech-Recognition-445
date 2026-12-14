@@ -5,7 +5,7 @@
 <title>TenVoices Results Poster</title>
 <!--
   Results-edition poster (1600x1200, 4:3), task T27. This is the TEMPLATE: every number is a
-  placeholder such as {{fsc:svm:unseen:accuracy}}, filled from results/ by
+  placeholder such as 22.3%, filled from results/ by
       python -m support.presentation
   which writes others/poster_results.html and renders images/poster_results.png (3200x2400).
   Edit this file, never the generated one. A run that is not merged yet shows TBD.
@@ -145,7 +145,7 @@
   <symbol id="person" viewBox="0 0 20 32"><circle cx="10" cy="6" r="5.5"/><path d="M2 31.5v-11a8 8 0 0 1 16 0v11z"/></symbol>
 </svg>
 
-<img class="logo" src="../images/nsu_logo.jpg" alt="North South University">
+<img class="logo" src="../../images/nsu_logo.jpg" alt="North South University">
 <div class="titleblock">
   <h1>TenVoices: Speech Recognition from Ten Voices</h1>
   <div class="authors">Tanvir Ahmed, &nbsp;Md. Shahriar Rakib Rabbi, &nbsp;Mahir Ahmed, &nbsp;Shafil Ahmed</div>
@@ -182,14 +182,14 @@
 
   <section>
     <h2>Live Demo &middot; a New Voice</h2>
-    <div class="strip" style="aspect-ratio:1350/345"><img src="../images/example_lights_overview.png" style="margin-top:-5.19%" alt="Waveform"></div>
-    <div class="strip" style="aspect-ratio:1350/342"><img src="../images/example_lights_overview.png" style="margin-top:-63.56%" alt="Log-mel spectrogram"></div>
-    <div class="strip" style="aspect-ratio:1350/343"><img src="../images/example_lights_overview.png" style="margin-top:-92.74%" alt="MFCCs"></div>
+    <div class="strip" style="aspect-ratio:1350/345"><img src="../../images/example_lights_overview.png" style="margin-top:-5.19%" alt="Waveform"></div>
+    <div class="strip" style="aspect-ratio:1350/342"><img src="../../images/example_lights_overview.png" style="margin-top:-63.56%" alt="Log-mel spectrogram"></div>
+    <div class="strip" style="aspect-ratio:1350/343"><img src="../../images/example_lights_overview.png" style="margin-top:-92.74%" alt="MFCCs"></div>
     <p class="cap">&ldquo;Turn the lights on&rdquo;, a team member on a laptop microphone (<code>python app.py</code>)</p>
     <div class="tiles">
-      <div class="tile"><b>{{demo:svm}}</b><span>MFCC + SVM</span></div>
-      <div class="tile"><b>{{demo:w2v2_probe}}</b><span>linear probe</span></div>
-      <div class="tile hi"><b>{{demo:whisper_small}}</b><span>Whisper, zero-shot</span></div>
+      <div class="tile"><b>0/3</b><span>MFCC + SVM</span></div>
+      <div class="tile"><b>0/3</b><span>linear probe</span></div>
+      <div class="tile hi"><b>3/3</b><span>Whisper, zero-shot</span></div>
     </div>
     <p class="cap">commands recognised correctly (3 clips: an illustration, not a test)</p>
   </section>
@@ -222,19 +222,19 @@
       <section>
         <h2>Accuracy on Unseen Speakers</h2>
         <div class="bars">
-          <div class="name">wav2vec 2.0, untrained</div><div class="track"><div class="fill base" style="width:{{fsc:w2v2_untrained:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_untrained:unseen:accuracy}}</div>
-          <div class="name">MFCC + XGBoost</div><div class="track"><div class="fill mfcc" style="width:{{fsc:xgboost:unseen:accuracy}}"></div></div><div class="val">{{fsc:xgboost:unseen:accuracy}}</div>
-          <div class="name">MFCC + k-NN</div><div class="track"><div class="fill mfcc" style="width:{{fsc:knn:unseen:accuracy}}"></div></div><div class="val">{{fsc:knn:unseen:accuracy}}</div>
-          <div class="name">MFCC + Random Forest</div><div class="track"><div class="fill mfcc" style="width:{{fsc:random_forest:unseen:accuracy}}"></div></div><div class="val">{{fsc:random_forest:unseen:accuracy}}</div>
-          <div class="name">MFCC + SVM</div><div class="track"><div class="fill mfcc" style="width:{{fsc:svm:unseen:accuracy}}"></div></div><div class="val">{{fsc:svm:unseen:accuracy}}</div>
-          <div class="name">wav2vec 2.0, 3 epochs</div><div class="track"><div class="fill" style="width:{{fsc:w2v2_3ep:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_3ep:unseen:accuracy}}</div>
-          <div class="name">wav2vec 2.0, 8 ep + noise</div><div class="track"><div class="fill" style="width:{{fsc:w2v2_8ep_noise:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_8ep_noise:unseen:accuracy}}</div>
-          <div class="name">WavLM Base+, 15 ep + noise</div><div class="track"><div class="fill" style="width:{{fsc:wavlm_15ep_noise:unseen:accuracy}}"></div></div><div class="val">{{fsc:wavlm_15ep_noise:unseen:accuracy}}</div>
-          <div class="name">HuBERT Base, 15 ep + noise</div><div class="track"><div class="fill" style="width:{{fsc:hubert_15ep_noise:unseen:accuracy}}"></div></div><div class="val">{{fsc:hubert_15ep_noise:unseen:accuracy}}</div>
-          <div class="name">Linear probe (frozen)</div><div class="track"><div class="fill" style="width:{{fsc:w2v2_probe:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_probe:unseen:accuracy}}</div>
-          <div class="name">wav2vec 2.0, 15 ep + noise</div><div class="track"><div class="fill" style="width:{{fsc:w2v2_15ep_noise:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_15ep_noise:unseen:accuracy}}</div>
-          <div class="name">wav2vec 2.0, 15 epochs</div><div class="track"><div class="fill" style="width:{{fsc:w2v2_15ep:unseen:accuracy}}"></div></div><div class="val">{{fsc:w2v2_15ep:unseen:accuracy}}</div>
-          <div class="name">Whisper small, zero-shot</div><div class="track"><div class="fill zero" style="width:{{fsc:whisper_small:unseen:accuracy}}"></div></div><div class="val">{{fsc:whisper_small:unseen:accuracy}}</div>
+          <div class="name">wav2vec 2.0, untrained</div><div class="track"><div class="fill base" style="width:2.8%"></div></div><div class="val">2.8%</div>
+          <div class="name">MFCC + XGBoost</div><div class="track"><div class="fill mfcc" style="width:16.9%"></div></div><div class="val">16.9%</div>
+          <div class="name">MFCC + k-NN</div><div class="track"><div class="fill mfcc" style="width:7.5%"></div></div><div class="val">7.5%</div>
+          <div class="name">MFCC + Random Forest</div><div class="track"><div class="fill mfcc" style="width:20.9%"></div></div><div class="val">20.9%</div>
+          <div class="name">MFCC + SVM</div><div class="track"><div class="fill mfcc" style="width:22.3%"></div></div><div class="val">22.3%</div>
+          <div class="name">wav2vec 2.0, 3 epochs</div><div class="track"><div class="fill" style="width:7.9%"></div></div><div class="val">7.9%</div>
+          <div class="name">wav2vec 2.0, 8 ep + noise</div><div class="track"><div class="fill" style="width:21.0%"></div></div><div class="val">21.0%</div>
+          <div class="name">WavLM Base+, 15 ep + noise</div><div class="track"><div class="fill" style="width:33.6%"></div></div><div class="val">33.6%</div>
+          <div class="name">HuBERT Base, 15 ep + noise</div><div class="track"><div class="fill" style="width:TBD"></div></div><div class="val">TBD</div>
+          <div class="name">Linear probe (frozen)</div><div class="track"><div class="fill" style="width:60.5%"></div></div><div class="val">60.5%</div>
+          <div class="name">wav2vec 2.0, 15 ep + noise</div><div class="track"><div class="fill" style="width:88.5%"></div></div><div class="val">88.5%</div>
+          <div class="name">wav2vec 2.0, 15 epochs</div><div class="track"><div class="fill" style="width:92.8%"></div></div><div class="val">92.8%</div>
+          <div class="name">Whisper small, zero-shot</div><div class="track"><div class="fill zero" style="width:98.7%"></div></div><div class="val">98.7%</div>
         </div>
         <div class="axis"><div></div><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div><div></div></div>
         <div class="legend"><span><i style="background:var(--sage)"></i>MFCC</span><span><i style="background:var(--base)"></i>untrained</span><span><i style="background:var(--moss)"></i>self-supervised</span><span><i style="background:var(--clay)"></i>zero-shot</span><span>TBD: not merged yet</span></div>
@@ -245,31 +245,31 @@
         <h2>Seen vs Unseen Speakers</h2>
         <div class="pairs">
           <div class="name">MFCC + SVM</div>
-          <div class="tracks"><div class="track"><div class="fill out" style="width:{{fsc:svm:random:accuracy}}"></div></div><div class="track"><div class="fill" style="width:{{fsc:svm:unseen:accuracy}}"></div></div></div>
-          <div class="vals"><span>{{fsc:svm:random:accuracy}}</span><span>{{fsc:svm:unseen:accuracy}}</span></div>
+          <div class="tracks"><div class="track"><div class="fill out" style="width:30.5%"></div></div><div class="track"><div class="fill" style="width:22.3%"></div></div></div>
+          <div class="vals"><span>30.5%</span><span>22.3%</span></div>
           <div class="name">MFCC + Random Forest</div>
-          <div class="tracks"><div class="track"><div class="fill out" style="width:{{fsc:random_forest:random:accuracy}}"></div></div><div class="track"><div class="fill" style="width:{{fsc:random_forest:unseen:accuracy}}"></div></div></div>
-          <div class="vals"><span>{{fsc:random_forest:random:accuracy}}</span><span>{{fsc:random_forest:unseen:accuracy}}</span></div>
+          <div class="tracks"><div class="track"><div class="fill out" style="width:31.0%"></div></div><div class="track"><div class="fill" style="width:20.9%"></div></div></div>
+          <div class="vals"><span>31.0%</span><span>20.9%</span></div>
           <div class="name">Linear probe</div>
-          <div class="tracks"><div class="track"><div class="fill out" style="width:{{fsc:w2v2_probe:random:accuracy}}"></div></div><div class="track"><div class="fill" style="width:{{fsc:w2v2_probe:unseen:accuracy}}"></div></div></div>
-          <div class="vals"><span>{{fsc:w2v2_probe:random:accuracy}}</span><span>{{fsc:w2v2_probe:unseen:accuracy}}</span></div>
+          <div class="tracks"><div class="track"><div class="fill out" style="width:69.5%"></div></div><div class="track"><div class="fill" style="width:60.5%"></div></div></div>
+          <div class="vals"><span>69.5%</span><span>60.5%</span></div>
           <div class="name">wav2vec 2.0, 15 ep + noise</div>
-          <div class="tracks"><div class="track"><div class="fill out" style="width:{{fsc:w2v2_15ep_noise:random:accuracy}}"></div></div><div class="track"><div class="fill" style="width:{{fsc:w2v2_15ep_noise:unseen:accuracy}}"></div></div></div>
-          <div class="vals"><span>{{fsc:w2v2_15ep_noise:random:accuracy}}</span><span>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</span></div>
+          <div class="tracks"><div class="track"><div class="fill out" style="width:100.0%"></div></div><div class="track"><div class="fill" style="width:88.5%"></div></div></div>
+          <div class="vals"><span>100.0%</span><span>88.5%</span></div>
           <div class="name">Whisper small</div>
-          <div class="tracks"><div class="track"><div class="fill out" style="width:{{fsc:whisper_small:random:accuracy}}"></div></div><div class="track"><div class="fill" style="width:{{fsc:whisper_small:unseen:accuracy}}"></div></div></div>
-          <div class="vals"><span>{{fsc:whisper_small:random:accuracy}}</span><span>{{fsc:whisper_small:unseen:accuracy}}</span></div>
+          <div class="tracks"><div class="track"><div class="fill out" style="width:99.0%"></div></div><div class="track"><div class="fill" style="width:98.7%"></div></div></div>
+          <div class="vals"><span>99.0%</span><span>98.7%</span></div>
         </div>
         <div class="legend"><span><i class="out"></i>random split (speakers seen)</span><span><i style="background:var(--moss)"></i>unseen speakers</span></div>
       </section>
       <section>
         <h2>Pre-training vs Fine-tuning</h2>
         <div class="steps">
-          <div class="step"><b>{{fsc:w2v2_untrained:unseen:accuracy}}</b><span>untrained<br>head</span></div>
+          <div class="step"><b>2.8%</b><span>untrained<br>head</span></div>
           <div class="arr">&#8594;</div>
-          <div class="step"><b>{{fsc:w2v2_probe:unseen:accuracy}}</b><span>frozen features<br>+ linear layer</span></div>
+          <div class="step"><b>60.5%</b><span>frozen features<br>+ linear layer</span></div>
           <div class="arr">&#8594;</div>
-          <div class="step hi"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned<br>15 ep + noise</span></div>
+          <div class="step hi"><b>88.5%</b><span>fine-tuned<br>15 ep + noise</span></div>
         </div>
         <p class="cap">the same wav2vec 2.0 Base model on unseen speakers</p>
       </section>
@@ -279,12 +279,12 @@
   <section>
     <h2>Where the Errors Go</h2>
     <div class="cms">
-      <div><div class="t">MFCC + Random Forest &middot; <span>{{fsc:random_forest:unseen:accuracy}}</span></div>
-        <div class="cm"><img src="../results/M1_tanvir/figures/confusion/random_forest_fsc_folds.png" alt="Confusion matrix, Random Forest"></div></div>
-      <div><div class="t">wav2vec 2.0, 15 ep + noise &middot; <span>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</span></div>
-        <div class="cm"><img src="../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_fsc_folds.png" alt="Confusion matrix, wav2vec 2.0"></div></div>
-      <div><div class="t">Whisper small, zero-shot &middot; <span>{{fsc:whisper_small:unseen:accuracy}}</span></div>
-        <div class="cm"><img src="../results/M1_tanvir/figures/confusion/whisper_small_fsc_folds.png" alt="Confusion matrix, Whisper"></div></div>
+      <div><div class="t">MFCC + Random Forest &middot; <span>20.9%</span></div>
+        <div class="cm"><img src="../../results/M1_tanvir/figures/confusion/random_forest_fsc_folds.png" alt="Confusion matrix, Random Forest"></div></div>
+      <div><div class="t">wav2vec 2.0, 15 ep + noise &middot; <span>88.5%</span></div>
+        <div class="cm"><img src="../../results/M1_tanvir/figures/confusion/w2v2_15ep_noise_fsc_folds.png" alt="Confusion matrix, wav2vec 2.0"></div></div>
+      <div><div class="t">Whisper small, zero-shot &middot; <span>98.7%</span></div>
+        <div class="cm"><img src="../../results/M1_tanvir/figures/confusion/whisper_small_fsc_folds.png" alt="Confusion matrix, Whisper"></div></div>
     </div>
     <p class="cap">TenVoices-FSC, unseen speakers, 50 &times; 50 phrases: rows spoken, columns predicted. A clean diagonal means correct.</p>
   </section>
@@ -303,36 +303,36 @@
       <div class="chance"></div>
       <svg><g transform="translate(0 220) scale(1 -1)" stroke-width="2.4" fill="none">
         <g style="stroke:var(--sage)">
-          <line x1="6%" y1="{{fsc:noise:random_forest:clean}}" x2="35.3%" y2="{{fsc:noise:random_forest:20}}"/>
-          <line x1="35.3%" y1="{{fsc:noise:random_forest:20}}" x2="64.7%" y2="{{fsc:noise:random_forest:10}}"/>
-          <line x1="64.7%" y1="{{fsc:noise:random_forest:10}}" x2="94%" y2="{{fsc:noise:random_forest:5}}"/>
+          <line x1="6%" y1="20.9%" x2="35.3%" y2="4.9%"/>
+          <line x1="35.3%" y1="4.9%" x2="64.7%" y2="2.3%"/>
+          <line x1="64.7%" y1="2.3%" x2="94%" y2="2.2%"/>
         </g>
         <g style="fill:var(--sage);stroke:none">
-          <circle cx="6%" cy="{{fsc:noise:random_forest:clean}}" r="4.5"/><circle cx="35.3%" cy="{{fsc:noise:random_forest:20}}" r="4.5"/>
-          <circle cx="64.7%" cy="{{fsc:noise:random_forest:10}}" r="4.5"/><circle cx="94%" cy="{{fsc:noise:random_forest:5}}" r="4.5"/>
+          <circle cx="6%" cy="20.9%" r="4.5"/><circle cx="35.3%" cy="4.9%" r="4.5"/>
+          <circle cx="64.7%" cy="2.3%" r="4.5"/><circle cx="94%" cy="2.2%" r="4.5"/>
         </g>
         <g style="stroke:var(--moss)" stroke-dasharray="5 4">
-          <line x1="6%" y1="{{fsc:noise:w2v2_15ep:clean}}" x2="35.3%" y2="{{fsc:noise:w2v2_15ep:20}}"/>
-          <line x1="35.3%" y1="{{fsc:noise:w2v2_15ep:20}}" x2="64.7%" y2="{{fsc:noise:w2v2_15ep:10}}"/>
-          <line x1="64.7%" y1="{{fsc:noise:w2v2_15ep:10}}" x2="94%" y2="{{fsc:noise:w2v2_15ep:5}}"/>
+          <line x1="6%" y1="92.8%" x2="35.3%" y2="92.1%"/>
+          <line x1="35.3%" y1="92.1%" x2="64.7%" y2="65.5%"/>
+          <line x1="64.7%" y1="65.5%" x2="94%" y2="30.7%"/>
         </g>
         <g style="fill:#fff;stroke:var(--moss)" stroke-width="2">
-          <circle cx="6%" cy="{{fsc:noise:w2v2_15ep:clean}}" r="4.5"/><circle cx="35.3%" cy="{{fsc:noise:w2v2_15ep:20}}" r="4.5"/>
-          <circle cx="64.7%" cy="{{fsc:noise:w2v2_15ep:10}}" r="4.5"/><circle cx="94%" cy="{{fsc:noise:w2v2_15ep:5}}" r="4.5"/>
+          <circle cx="6%" cy="92.8%" r="4.5"/><circle cx="35.3%" cy="92.1%" r="4.5"/>
+          <circle cx="64.7%" cy="65.5%" r="4.5"/><circle cx="94%" cy="30.7%" r="4.5"/>
         </g>
         <g style="stroke:var(--moss)">
-          <line x1="6%" y1="{{fsc:noise:w2v2_15ep_noise:clean}}" x2="35.3%" y2="{{fsc:noise:w2v2_15ep_noise:20}}"/>
-          <line x1="35.3%" y1="{{fsc:noise:w2v2_15ep_noise:20}}" x2="64.7%" y2="{{fsc:noise:w2v2_15ep_noise:10}}"/>
-          <line x1="64.7%" y1="{{fsc:noise:w2v2_15ep_noise:10}}" x2="94%" y2="{{fsc:noise:w2v2_15ep_noise:5}}"/>
+          <line x1="6%" y1="88.5%" x2="35.3%" y2="86.8%"/>
+          <line x1="35.3%" y1="86.8%" x2="64.7%" y2="82.1%"/>
+          <line x1="64.7%" y1="82.1%" x2="94%" y2="74.5%"/>
         </g>
         <g style="fill:var(--moss);stroke:#fff" stroke-width="1.5">
-          <circle cx="6%" cy="{{fsc:noise:w2v2_15ep_noise:clean}}" r="5"/><circle cx="35.3%" cy="{{fsc:noise:w2v2_15ep_noise:20}}" r="5"/>
-          <circle cx="64.7%" cy="{{fsc:noise:w2v2_15ep_noise:10}}" r="5"/><circle cx="94%" cy="{{fsc:noise:w2v2_15ep_noise:5}}" r="5"/>
+          <circle cx="6%" cy="88.5%" r="5"/><circle cx="35.3%" cy="86.8%" r="5"/>
+          <circle cx="64.7%" cy="82.1%" r="5"/><circle cx="94%" cy="74.5%" r="5"/>
         </g>
       </g></svg>
-      <span class="end" style="bottom:{{fsc:noise:w2v2_15ep_noise:5}}">{{fsc:noise:w2v2_15ep_noise:5}}</span>
-      <span class="end" style="bottom:{{fsc:noise:w2v2_15ep:5}}">{{fsc:noise:w2v2_15ep:5}}</span>
-      <span class="end" style="bottom:{{fsc:noise:random_forest:5}}">{{fsc:noise:random_forest:5}}</span>
+      <span class="end" style="bottom:74.5%">74.5%</span>
+      <span class="end" style="bottom:30.7%">30.7%</span>
+      <span class="end" style="bottom:2.2%">2.2%</span>
     </div>
     <div class="lcx"><span style="left:6%">clean</span><span style="left:35.3%">20 dB</span><span style="left:64.7%">10 dB</span><span style="left:94%">5 dB</span></div>
     <div class="legend"><span><i class="ln"></i>wav2vec 2.0 + noise</span><span><i class="ln" style="border-top-style:dashed"></i>wav2vec 2.0</span><span><i class="ln" style="border-top-color:var(--sage)"></i>MFCC + RF</span></div>
@@ -343,14 +343,14 @@
     <h2>Accents: Native vs Non-native</h2>
     <div class="pairs">
       <div class="name">MFCC + RF, accuracy</div>
-      <div class="tracks"><div class="track"><div class="fill" style="width:{{fsc:random_forest:unseen:accuracy}}"></div></div><div class="track"><div class="fill hatch" style="width:{{l2arctic:random_forest:unseen:accuracy}}"></div></div></div>
-      <div class="vals two"><span>{{fsc:random_forest:unseen:accuracy}}</span><span>{{l2arctic:random_forest:unseen:accuracy}}</span></div>
+      <div class="tracks"><div class="track"><div class="fill" style="width:20.9%"></div></div><div class="track"><div class="fill hatch" style="width:17.0%"></div></div></div>
+      <div class="vals two"><span>20.9%</span><span>17.0%</span></div>
       <div class="name">Whisper, accuracy</div>
-      <div class="tracks"><div class="track"><div class="fill" style="width:{{fsc:whisper_small:unseen:accuracy}}"></div></div><div class="track"><div class="fill hatch" style="width:{{l2arctic:whisper_small:unseen:accuracy}}"></div></div></div>
-      <div class="vals two"><span>{{fsc:whisper_small:unseen:accuracy}}</span><span>{{l2arctic:whisper_small:unseen:accuracy}}</span></div>
+      <div class="tracks"><div class="track"><div class="fill" style="width:98.7%"></div></div><div class="track"><div class="fill hatch" style="width:99.6%"></div></div></div>
+      <div class="vals two"><span>98.7%</span><span>99.6%</span></div>
       <div class="name">Whisper, word error rate</div>
-      <div class="tracks"><div class="track"><div class="fill" style="width:{{fsc:wer:whisper_small}}"></div></div><div class="track"><div class="fill hatch" style="width:{{l2arctic:wer:whisper_small}}"></div></div></div>
-      <div class="vals two"><span>{{fsc:wer:whisper_small}}</span><span>{{l2arctic:wer:whisper_small}}</span></div>
+      <div class="tracks"><div class="track"><div class="fill" style="width:3.9%"></div></div><div class="track"><div class="fill hatch" style="width:10.0%"></div></div></div>
+      <div class="vals two"><span>3.9%</span><span>10.0%</span></div>
     </div>
     <div class="legend"><span><i style="background:var(--moss)"></i>FSC (native)</span><span><i class="hatch"></i>L2 (non-native)</span></div>
   </section>

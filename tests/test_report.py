@@ -220,12 +220,12 @@ class TestReport(unittest.TestCase):
             rp.update_readme(readme, cfg)
 
     def test_build_fills_the_template_and_lists_the_numbers(self):
-        others = self.root / "others"
+        others = self.root / "sources"
         others.mkdir(exist_ok=True)
         (others / rp.TEMPLATE).write_text(
             "<p>SVM {{fsc:svm:unseen:accuracy}}, H1 {{h1:fsc:verdict}}, HuBERT {{fsc:hubert_15ep_noise:unseen:accuracy}}</p>"
             "{{table:results:fsc}}", encoding="utf-8")
-        written, used = rp.build(self.cfg, others=others, do_render=False)
+        written, used = rp.build(self.cfg, sources=others, do_render=False)
         text = (others / rp.FILLED).read_text(encoding="utf-8")
         self.assertIn("SVM 30.0%, H1 holds, HuBERT TBD", text)
         self.assertIn('<table class="results">', text)
@@ -235,6 +235,48 @@ class TestReport(unittest.TestCase):
         self.assertIn("| `fsc:svm:unseen:accuracy` | 30.0% | `", numbers)
         self.assertIn("| `table:results:fsc` | (table) |", numbers)
         self.assertIn("| `fsc:hubert_15ep_noise:unseen:accuracy` | TBD | not measured yet |", numbers)
+
+    def test_update_build_writes_its_own_files(self):
+        sources = self.root / "sources_update"
+        sources.mkdir(exist_ok=True)
+        template, filled, pdf, numbers = rp.UPDATE
+        (sources / template).write_text("<p>{{update:date}}: SVM {{fsc:svm:unseen:accuracy}}</p>{{table:update:fsc}}",
+                                        encoding="utf-8")
+        written, used = rp.build(self.cfg, sources=sources, do_render=False, update=True)
+        text = (sources / filled).read_text(encoding="utf-8")
+        self.assertIn(f"{rp.UPDATE_DATE}: SVM 30.0%", text)
+        self.assertIn('<table class="results">', text)
+        self.assertEqual([p.name for p in written], [filled, numbers])
+        self.assertIn(f"`others/{pdf}`", (sources / numbers).read_text(encoding="utf-8"))
+        self.assertIn("--update", (sources / numbers).read_text(encoding="utf-8"))
+
+    def test_update_table_keeps_only_the_runs_of_the_update(self):
+        table = pd.DataFrame([
+            {"run": "svm", "model": "MFCC + SVM", "dataset": "fsc", "random_accuracy": 0.4, "unseen_accuracy": 0.3,
+             "unseen_macro_f1": 0.29, "drop": 0.1},
+            {"run": "knn", "model": "MFCC + k-NN", "dataset": "fsc", "random_accuracy": 0.2, "unseen_accuracy": 0.1,
+             "unseen_macro_f1": 0.09, "drop": 0.1},
+        ])
+        html_table = rp.update_table_html(table, "fsc")
+        self.assertIn("MFCC + SVM", html_table)
+        self.assertNotIn("k-NN", html_table)             # k-NN was measured after the update
+
+    def test_runs_named_by_placeholders(self):
+        text = ("{{fsc:svm:unseen:accuracy}} {{fsc:noise:w2v2_15ep:5}} {{l2arctic:wer:whisper_small}} "
+                "{{fsc:ms:random_forest:cpu}} {{l2arctic:wer_l1:hindi}} {{course:group}} {{table:update:fsc}}")
+        self.assertEqual(rp.update_runs_used(text), {("fsc", "svm"), ("fsc", "w2v2_15ep"), ("l2arctic", "whisper_small"),
+                                                     ("fsc", "random_forest")})
+
+    def test_update_templates_use_only_runs_that_existed_at_the_update(self):
+        for name in ("update_report.template.html", "update_slides.template.html"):
+            path = rp.PROJECT_ROOT / rp.SOURCES / name
+            if not path.exists():
+                continue
+            for dataset, run in rp.update_runs_used(path.read_text(encoding="utf-8")):
+                if run in ("noise", "clean_loss"):
+                    continue
+                self.assertIn(run, rp.UPDATE_RUNS[dataset], f"{name} uses {dataset}:{run}, measured after the update")
+
 
 
 if __name__ == "__main__":

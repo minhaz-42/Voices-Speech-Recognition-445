@@ -2,7 +2,7 @@
 
 Usage (after ``record_demo.py``)::
 
-    python others/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
+    python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
 
 For every clip, the part of the recording between "the voice has been heard" and "the answer is
 on screen" (the models computing, a few seconds on a CPU) is removed, so the answer appears as

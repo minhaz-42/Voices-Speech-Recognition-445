@@ -142,7 +142,7 @@
   section.vid h1{color:#fff} section.vid .kicker{color:#ffd68a;border-bottom-color:rgba(255,255,255,.35)} section.vid p{color:#d7e3f7}
   section.vid .num{background:#fff;color:var(--pri-dk)}
   /* Footer of every slide: group number and the names of all members (course manual) */
-  section::after{content:"Group 6  \00B7  Tanvir Ahmed  \00B7  Md. Shahriar Rakib Rabbi  \00B7  Mahir Ahmed  \00B7  Shafil Ahmed";
+  section::after{content:"Group {{course:group}}  \00B7  Tanvir Ahmed  \00B7  Md. Shahriar Rakib Rabbi  \00B7  Mahir Ahmed  \00B7  Shafil Ahmed";
     position:absolute;left:92px;right:92px;bottom:0;height:28px;border-top:1px solid var(--line);padding-top:6px;
     text-align:center;font:600 12px var(--mono);color:var(--mut);letter-spacing:.04em}
   section.vid::after{color:#d7e3f7;border-top-color:rgba(255,255,255,.25)}
@@ -153,9 +153,9 @@
 <section>
   <div class="deco a" style="right:-90px;top:-190px;width:640px;height:640px"></div><div class="deco dots" style="left:auto;right:96px;bottom:250px"></div>
   <div class="wave"><svg viewBox="0 0 520 300" width="420" height="242" xmlns="http://www.w3.org/2000/svg"><rect x="0.0" y="141.7" width="4.6" height="16.7" rx="2.3" fill="#57a6e8" opacity="0.42"/><rect x="8.1" y="134.5" width="4.6" height="31.0" rx="2.3" fill="#1d5fd1" opacity="0.43"/><rect x="16.2" y="138.6" width="4.6" height="22.8" rx="2.3" fill="#1d5fd1" opacity="0.44"/><rect x="24.4" y="135.2" width="4.6" height="29.6" rx="2.3" fill="#57a6e8" opacity="0.46"/><rect x="32.5" y="130.9" width="4.6" height="38.2" rx="2.3" fill="#1d5fd1" opacity="0.48"/><rect x="40.6" y="121.3" width="4.6" height="57.5" rx="2.3" fill="#1d5fd1" opacity="0.50"/><rect x="48.8" y="118.8" width="4.6" height="62.4" rx="2.3" fill="#57a6e8" opacity="0.53"/><rect x="56.9" y="119.7" width="4.6" height="60.6" rx="2.3" fill="#1d5fd1" opacity="0.56"/><rect x="65.0" y="116.9" width="4.6" height="66.2" rx="2.3" fill="#1d5fd1" opacity="0.60"/><rect x="73.1" y="107.0" width="4.6" height="85.9" rx="2.3" fill="#57a6e8" opacity="0.65"/><rect x="81.2" y="77.5" width="4.6" height="145.0" rx="2.3" fill="#1d5fd1" opacity="0.70"/><rect x="89.4" y="97.6" width="4.6" height="104.7" rx="2.3" fill="#1d5fd1" opacity="0.75"/><rect x="97.5" y="74.1" width="4.6" height="151.8" rx="2.3" fill="#57a6e8" opacity="0.81"/><rect x="105.6" y="89.6" width="4.6" height="120.7" rx="2.3" fill="#1d5fd1" opacity="0.86"/><rect x="113.8" y="50.8" width="4.6" height="198.5" rx="2.3" fill="#1d5fd1" opacity="0.92"/><rect x="121.9" y="58.4" width="4.6" height="183.2" rx="2.3" fill="#57a6e8" opacity="0.96"/><rect x="130.0" y="22.5" width="4.6" height="255.1" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="138.1" y="48.4" width="4.6" height="203.2" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="146.2" y="67.9" width="4.6" height="164.3" rx="2.3" fill="#57a6e8" opacity="1.00"/><rect x="154.4" y="39.0" width="4.6" height="222.0" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="162.5" y="36.2" width="4.6" height="227.7" rx="2.3" fill="#1d5fd1" opacity="1.00"/><rect x="170.6" y="14.4" width="4.6" height="271.3" rx="2.3" fill="#57a6e8" opacity="1.00"/><rect x="178.8" y="63.0" width="4.6" height="174.1" rx="2.3" fill="#1d5fd1" opacity="0.99"/><rect x="186.9" y="73.5" width="4.6" height="153.0" rx="2.3" fill="#1d5fd1" opacity="0.95"/><rect x="195.0" y="84.1" width="4.6" height="131.9" rx="2.3" fill="#57a6e8" opacity="0.91"/><rect x="203.1" y="48.2" width="4.6" height="203.6" rx="2.3" fill="#1d5fd1" opacity="0.85"/><rect x="211.2" y="88.3" width="4.6" height="123.3" rx="2.3" fill="#1d5fd1" opacity="0.80"/><rect x="219.4" y="78.0" width="4.6" height="144.0" rx="2.3" fill="#57a6e8" opacity="0.75"/><rect x="227.5" y="106.7" width="4.6" height="86.6" rx="2.3" fill="#1d5fd1" opacity="0.70"/><rect x="235.6" y="105.7" width="4.6" height="88.7" rx="2.3" fill="#1d5fd1" opacity="0.65"/><rect x="243.8" y="105.5" width="4.6" height="89.0" rx="2.3" fill="#57a6e8" opacity="0.61"/><rect x="251.9" y="109.2" width="4.6" height="81.6" rx="2.3" fill="#1d5fd1" opacity="0.58"/><rect x="260.0" y="113.0" width="4.6" height="74.0" rx="2.3" fill="#1d5fd1" opacity="0.56"/><rect x="268.1" y="125.1" width="4.6" height="49.9" rx="2.3" fill="#57a6e8" opacity="0.54"/><rect x="276.2" y="122.1" width="4.6" height="55.8" rx="2.3" fill="#1d5fd1" opacity="0.54"/><rect x="284.4" y="123.6" width="4.6" height="52.8" rx="2.3" fill="#1d5fd1" opacity="0.55"/><rect x="292.5" y="103.2" width="4.6" height="93.6" rx="2.3" fill="#57a6e8" opacity="0.57"/><rect x="300.6" y="119.5" width="4.6" height="61.1" rx="2.3" fill="#1d5fd1" opacity="0.60"/><rect x="308.8" y="106.4" width="4.6" height="87.2" rx="2.3" fill="#1d5fd1" opacity="0.64"/><rect x="316.9" y="109.1" width="4.6" height="81.9" rx="2.3" fill="#57a6e8" opacity="0.68"/><rect x="325.0" y="81.8" width="4.6" height="136.4" rx="2.3" fill="#1d5fd1" opacity="0.73"/><rect x="333.1" y="78.2" width="4.6" height="143.6" rx="2.3" fill="#1d5fd1" opacity="0.77"/><rect x="341.2" y="65.6" width="4.6" height="168.8" rx="2.3" fill="#57a6e8" opacity="0.82"/><rect x="349.4" y="74.9" width="4.6" height="150.1" rx="2.3" fill="#1d5fd1" opacity="0.85"/><rect x="357.5" y="84.5" width="4.6" height="130.9" rx="2.3" fill="#1d5fd1" opacity="0.88"/><rect x="365.6" y="55.8" width="4.6" height="188.4" rx="2.3" fill="#57a6e8" opacity="0.89"/><rect x="373.8" y="70.6" width="4.6" height="158.8" rx="2.3" fill="#1d5fd1" opacity="0.89"/><rect x="381.9" y="44.3" width="4.6" height="211.3" rx="2.3" fill="#1d5fd1" opacity="0.87"/><rect x="390.0" y="90.6" width="4.6" height="118.9" rx="2.3" fill="#57a6e8" opacity="0.84"/><rect x="398.1" y="95.3" width="4.6" height="109.5" rx="2.3" fill="#1d5fd1" opacity="0.80"/><rect x="406.2" y="98.5" width="4.6" height="103.1" rx="2.3" fill="#1d5fd1" opacity="0.76"/><rect x="414.4" y="77.6" width="4.6" height="144.8" rx="2.3" fill="#57a6e8" opacity="0.71"/><rect x="422.5" y="102.7" width="4.6" height="94.6" rx="2.3" fill="#1d5fd1" opacity="0.65"/><rect x="430.6" y="107.5" width="4.6" height="85.1" rx="2.3" fill="#1d5fd1" opacity="0.61"/><rect x="438.8" y="124.6" width="4.6" height="50.8" rx="2.3" fill="#57a6e8" opacity="0.56"/><rect x="446.9" y="123.6" width="4.6" height="52.7" rx="2.3" fill="#1d5fd1" opacity="0.52"/><rect x="455.0" y="123.2" width="4.6" height="53.6" rx="2.3" fill="#1d5fd1" opacity="0.49"/><rect x="463.1" y="131.3" width="4.6" height="37.5" rx="2.3" fill="#57a6e8" opacity="0.47"/><rect x="471.2" y="132.8" width="4.6" height="34.5" rx="2.3" fill="#1d5fd1" opacity="0.45"/><rect x="479.4" y="140.1" width="4.6" height="19.7" rx="2.3" fill="#1d5fd1" opacity="0.43"/><rect x="487.5" y="138.5" width="4.6" height="23.0" rx="2.3" fill="#57a6e8" opacity="0.42"/><rect x="495.6" y="142.3" width="4.6" height="15.4" rx="2.3" fill="#1d5fd1" opacity="0.41"/><rect x="503.8" y="137.4" width="4.6" height="25.2" rx="2.3" fill="#1d5fd1" opacity="0.41"/><rect x="511.9" y="142.2" width="4.6" height="15.5" rx="2.3" fill="#57a6e8" opacity="0.41"/></svg></div>
-  <img class="logo" src="../images/nsu_logo.jpg" alt="North South University">
+  <img class="logo" src="../../images/nsu_logo.jpg" alt="North South University">
   <div style="margin-top:64px;max-width:700px">
-    <div class="kicker">CSE445 &middot; SECTION 7 &middot; GROUP 6 &middot; NORTH SOUTH UNIVERSITY</div>
+    <div class="kicker">{{course:code}} &middot; SECTION {{course:section}} &middot; GROUP {{course:group}} &middot; NORTH SOUTH UNIVERSITY</div>
     <h1>TenVoices: which of <em>50 phrases</em> was spoken, by a voice never heard?</h1>
     <p class="mut" style="margin-top:16px;font-size:24px">Traditional ML vs fine-tuned wav2vec 2.0 vs zero-shot Whisper,<br>on two 10-speaker datasets</p>
   </div>
@@ -191,24 +191,24 @@
     <div>
       <div class="sub">TENVOICES-FSC &middot; 1,000 CLIPS &middot; CHANCE 2%</div>
       <div class="bars">
-        <div class="brow"><span>Best MFCC model (SVM)</span><div class="track"><div class="fill old" style="width:22.3%"></div></div><b>22.3%</b></div>
-        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:88.5%"></div></div><b>88.5%</b></div>
-        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:98.7%"></div></div><b>98.7%</b></div>
+        <div class="brow"><span>Best MFCC model (SVM)</span><div class="track"><div class="fill old" style="width:{{fsc:svm:unseen:accuracy}}"></div></div><b>{{fsc:svm:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:{{fsc:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:{{fsc:whisper_small:unseen:accuracy}}"></div></div><b>{{fsc:whisper_small:unseen:accuracy}}</b></div>
       </div>
       <div class="sub" style="margin-top:26px">TENVOICES-L2 &middot; 500 CLIPS &middot; NON-NATIVE SPEAKERS</div>
       <div class="bars">
-        <div class="brow"><span>Best MFCC model (Random Forest)</span><div class="track"><div class="fill old" style="width:17.0%"></div></div><b>17.0%</b></div>
-        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:30.8%"></div></div><b>30.8%</b></div>
-        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:99.6%"></div></div><b>99.6%</b></div>
+        <div class="brow"><span>Best MFCC model (Random Forest)</span><div class="track"><div class="fill old" style="width:{{l2arctic:random_forest:unseen:accuracy}}"></div></div><b>{{l2arctic:random_forest:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}"></div></div><b>{{l2arctic:w2v2_15ep_noise:unseen:accuracy}}</b></div>
+        <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill clay" style="width:{{l2arctic:whisper_small:unseen:accuracy}}"></div></div><b>{{l2arctic:whisper_small:unseen:accuracy}}</b></div>
       </div>
     </div>
     <div class="card clay">
       <h3>HEAVY NOISE &middot; 5 dB &middot; FSC</h3>
       <table>
         <tr><th></th><th>clean</th><th>5 dB</th></tr>
-        <tr><td>trained with noise</td><td>88.5%</td><td class="hi">74.5%</td></tr>
-        <tr><td>trained without</td><td>92.8%</td><td class="lo">30.7%</td></tr>
-        <tr><td>Random Forest</td><td>20.9%</td><td class="lo">2.2%</td></tr>
+        <tr><td>trained with noise</td><td>{{fsc:noise:w2v2_15ep_noise:clean}}</td><td class="hi">{{fsc:noise:w2v2_15ep_noise:5}}</td></tr>
+        <tr><td>trained without</td><td>{{fsc:noise:w2v2_15ep:clean}}</td><td class="lo">{{fsc:noise:w2v2_15ep:5}}</td></tr>
+        <tr><td>Random Forest</td><td>{{fsc:noise:random_forest:clean}}</td><td class="lo">{{fsc:noise:random_forest:5}}</td></tr>
       </table>
       <p class="mut" style="margin-top:14px;font-size:19px">Noise training keeps the model usable in noise, at a cost on clean audio.</p>
     </div>
@@ -236,7 +236,7 @@
         <li><em>100 of 100</em> listened clips match their transcript</li>
       </ul>
     </div>
-    <img class="fig" src="../images/dataset_fsc.png" style="width:100%">
+    <img class="fig" src="../../images/dataset_fsc.png" style="width:100%">
   </div>
   <div class="src">source: data/README.md (datasheet) &middot; data/subsets/qc_fsc_summary.json &middot; data/listen_check_fsc.csv</div>
   <div class="num">4</div>
@@ -248,27 +248,27 @@
   <h2>3, 8 and 15 epochs of wav2vec 2.0</h2>
   <p class="mut" style="font-size:21px">Accuracy on unseen speakers, TenVoices-FSC</p>
   <div class="row" style="margin-top:16px">
-    <div class="stat" style="width:27%"><b class="cold">7.9%</b><span>3 epochs</span></div>
+    <div class="stat" style="width:27%"><b class="cold">{{fsc:w2v2_3ep:unseen:accuracy}}</b><span>3 epochs</span></div>
     <div class="arrow">&#8594;</div>
-    <div class="stat" style="width:27%"><b class="warm">21.0%</b><span>8 epochs + noise</span></div>
+    <div class="stat" style="width:27%"><b class="warm">{{fsc:w2v2_8ep_noise:unseen:accuracy}}</b><span>8 epochs + noise</span></div>
     <div class="arrow">&#8594;</div>
-    <div class="stat" style="width:27%"><b>88.5%</b><span>15 epochs + noise</span></div>
+    <div class="stat" style="width:27%"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>15 epochs + noise</span></div>
   </div>
   <div class="cols" style="margin-top:30px;grid-template-columns:1.25fr 1fr">
     <div class="card clay">
       <h3>H4 &middot; DIMINISHING RETURNS?</h3>
       <table>
-        <tr><td>TenVoices-FSC</td><td class="v" data-v="does not hold">does not hold</td></tr>
-        <tr><td>TenVoices-L2</td><td class="v" data-v="does not hold">does not hold</td></tr>
+        <tr><td>TenVoices-FSC</td><td class="v" data-v="{{h4:fsc:verdict}}">{{h4:fsc:verdict}}</td></tr>
+        <tr><td>TenVoices-L2</td><td class="v" data-v="{{h4:l2arctic:verdict}}">{{h4:l2arctic:verdict}}</td></tr>
       </table>
       <p class="mut" style="margin-top:10px;font-size:19px">The model only starts to learn after about 3 epochs, so short runs stop too early.</p>
     </div>
     <div class="card leaf">
       <h3>ALSO MEASURED &middot; UNSEEN SPEAKERS</h3>
       <table>
-        <tr><td>XGBoost on MFCC</td><td>16.9%</td></tr>
-        <tr><td>WavLM Base+, 15 epochs</td><td>33.6%</td></tr>
-        <tr><td>HuBERT Base, 15 epochs</td><td>TBD</td></tr>
+        <tr><td>XGBoost on MFCC</td><td>{{fsc:xgboost:unseen:accuracy}}</td></tr>
+        <tr><td>WavLM Base+, 15 epochs</td><td>{{fsc:wavlm_15ep_noise:unseen:accuracy}}</td></tr>
+        <tr><td>HuBERT Base, 15 epochs</td><td>{{fsc:hubert_15ep_noise:unseen:accuracy}}</td></tr>
       </table>
     </div>
   </div>
@@ -295,10 +295,10 @@
       <h3>DROP FROM SEEN TO UNSEEN &middot; FSC</h3>
       <table>
         <tr><th></th><th>seen</th><th>unseen</th><th>drop</th></tr>
-        <tr><td>SVM</td><td>30.5%</td><td>22.3%</td><td>+8.2</td></tr>
-        <tr><td>Random Forest</td><td>31.0%</td><td>20.9%</td><td>+10.1</td></tr>
-        <tr><td>wav2vec 2.0</td><td>100.0%</td><td>88.5%</td><td>+11.5</td></tr>
-        <tr><td>Whisper</td><td>99.0%</td><td>98.7%</td><td>+0.3</td></tr>
+        <tr><td>SVM</td><td>{{fsc:svm:random:accuracy}}</td><td>{{fsc:svm:unseen:accuracy}}</td><td>{{fsc:svm:drop}}</td></tr>
+        <tr><td>Random Forest</td><td>{{fsc:random_forest:random:accuracy}}</td><td>{{fsc:random_forest:unseen:accuracy}}</td><td>{{fsc:random_forest:drop}}</td></tr>
+        <tr><td>wav2vec 2.0</td><td>{{fsc:w2v2_15ep_noise:random:accuracy}}</td><td>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</td><td>{{fsc:w2v2_15ep_noise:drop}}</td></tr>
+        <tr><td>Whisper</td><td>{{fsc:whisper_small:random:accuracy}}</td><td>{{fsc:whisper_small:unseen:accuracy}}</td><td>{{fsc:whisper_small:drop}}</td></tr>
       </table>
       <p class="mut" style="margin-top:12px;font-size:18px">drop in percentage points</p>
     </div>
@@ -314,11 +314,11 @@
   <div class="card" style="padding:14px 22px 10px">
   <table>
     <tr><th></th><th class="c">TENVOICES-FSC</th><th class="c">TENVOICES-L2</th></tr>
-    <tr><td><span class="hx">H1</span>Fine-tuned wav2vec 2.0 beats the best MFCC model by 20+ points</td><td class="v" data-v="holds">holds</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H2</span>MFCC models lose more on unseen speakers</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H3</span>Noise training: better in noise, at most 2 points lost on clean</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="not yet computable">not yet computable</td></tr>
-    <tr><td><span class="hx">H4</span>Diminishing returns from longer fine-tuning</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H5</span>Whisper makes more word errors on non-native speech</td><td class="v" colspan="2" data-v="holds">holds &nbsp;(p = 0.003)</td></tr>
+    <tr><td><span class="hx">H1</span>Fine-tuned wav2vec 2.0 beats the best MFCC model by 20+ points</td><td class="v" data-v="{{h1:fsc:verdict}}">{{h1:fsc:verdict}}</td><td class="v" data-v="{{h1:l2arctic:verdict}}">{{h1:l2arctic:verdict}}</td></tr>
+    <tr><td><span class="hx">H2</span>MFCC models lose more on unseen speakers</td><td class="v" data-v="{{h2:fsc:verdict}}">{{h2:fsc:verdict}}</td><td class="v" data-v="{{h2:l2arctic:verdict}}">{{h2:l2arctic:verdict}}</td></tr>
+    <tr><td><span class="hx">H3</span>Noise training: better in noise, at most 2 points lost on clean</td><td class="v" data-v="{{h3:fsc:verdict}}">{{h3:fsc:verdict}}</td><td class="v" data-v="{{h3:l2arctic:verdict}}">{{h3:l2arctic:verdict}}</td></tr>
+    <tr><td><span class="hx">H4</span>Diminishing returns from longer fine-tuning</td><td class="v" data-v="{{h4:fsc:verdict}}">{{h4:fsc:verdict}}</td><td class="v" data-v="{{h4:l2arctic:verdict}}">{{h4:l2arctic:verdict}}</td></tr>
+    <tr><td><span class="hx">H5</span>Whisper makes more word errors on non-native speech</td><td class="v" colspan="2" data-v="{{h5:verdict}}">{{h5:verdict}} &nbsp;(p = {{h5:p}})</td></tr>
   </table>
   </div>
   <div class="quote">Typical error of the MFCC models: &ldquo;increase the temperature in the <em>bathroom</em>&rdquo; heard as &ldquo;&hellip; in the <em>washroom</em>&rdquo;.</div>
@@ -332,13 +332,13 @@
   <h2>The same wav2vec 2.0 model, <em>three ways</em></h2>
   <p class="mut" style="font-size:21px">Accuracy on unseen speakers, TenVoices-FSC</p>
   <div class="row" style="margin-top:26px">
-    <div class="stat" style="width:27%"><b class="cold">2.8%</b><span>untrained head<br>(chance is 2%)</span></div>
+    <div class="stat" style="width:27%"><b class="cold">{{fsc:w2v2_untrained:unseen:accuracy}}</b><span>untrained head<br>(chance is 2%)</span></div>
     <div class="arrow">&#8594;</div>
-    <div class="stat" style="width:27%"><b class="warm">60.5%</b><span>frozen features +<br>logistic regression</span></div>
+    <div class="stat" style="width:27%"><b class="warm">{{fsc:w2v2_probe:unseen:accuracy}}</b><span>frozen features +<br>logistic regression</span></div>
     <div class="arrow">&#8594;</div>
-    <div class="stat" style="width:27%"><b>88.5%</b><span>fine-tuned,<br>15 epochs + noise</span></div>
+    <div class="stat" style="width:27%"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned,<br>15 epochs + noise</span></div>
   </div>
-  <div class="quote" style="margin-top:36px">Pre-training alone already beats every MFCC model (best: SVM, 22.3%); fine-tuning adds the rest.</div>
+  <div class="quote" style="margin-top:36px">Pre-training alone already beats every MFCC model (best: SVM, {{fsc:svm:unseen:accuracy}}); fine-tuning adds the rest.</div>
   <div class="src">source: results/M4_shafil/{w2v2_untrained,w2v2_probe,svm}/fsc &middot; results/M1_tanvir/w2v2_15ep_noise/fsc</div>
   <div class="num">8</div>
 </section>
@@ -348,14 +348,14 @@
   <div class="kicker">PART 4 &middot; THE DEMO</div>
   <h2>Earshot: say a command, <em>see what each model heard</em></h2>
   <div class="cols" style="grid-template-columns:1.62fr 1fr;gap:26px;align-items:start">
-    <img class="fig" src="../images/earshot.png" style="width:100%">
+    <img class="fig" src="../../images/earshot.png" style="width:100%">
     <div>
       <div class="card clay" style="padding:14px 20px 8px">
         <h3>NEW VOICES &middot; CORRECT</h3>
         <table style="font-size:19px">
           <tr><th></th><th>Whisper</th><th>wav2vec</th><th>MFCC+RF</th></tr>
-          <tr><td>6 English</td><td class="hi">6/6</td><td class="hi">6/6</td><td class="lo">0/6</td></tr>
-          <tr><td>8 other</td><td class="hi">6/8</td><td class="lo">1/8</td><td class="lo">0/8</td></tr>
+          <tr><td>{{voices:english:n}} English</td><td class="hi">{{voices:english:whisper_small}}</td><td class="hi">{{voices:english:w2v2_15ep}}</td><td class="lo">{{voices:english:random_forest}}</td></tr>
+          <tr><td>{{voices:any:n}} other</td><td class="hi">{{voices:any:whisper_small}}</td><td class="lo">{{voices:any:w2v2_15ep}}</td><td class="lo">{{voices:any:random_forest}}</td></tr>
         </table>
       </div>
       <ul style="margin-top:18px">
@@ -384,10 +384,10 @@
   <div class="kicker">TAKEAWAYS</div>
   <h2>What we learned</h2>
   <div class="cols" style="gap:20px 24px">
-    <div class="card"><div class="take"><b>88.5%</b><span>fine-tuned wav2vec 2.0 on unseen speakers; the best MFCC model reaches 22.3%</span></div></div>
-    <div class="card clay"><div class="take"><b class="warm">98.7%</b><span>zero-shot Whisper, with no training at all; its word errors rise from 3.9% to 10.0% on non-native speech</span></div></div>
-    <div class="card"><div class="take"><b>74.5%</b><span>at 5 dB with noise training, 30.7% without; it costs accuracy on clean audio</span></div></div>
-    <div class="card leaf"><div class="take"><b class="sky">60.5%</b><span>from frozen pre-trained features alone: pre-training does most of the work</span></div></div>
+    <div class="card"><div class="take"><b>{{fsc:w2v2_15ep_noise:unseen:accuracy}}</b><span>fine-tuned wav2vec 2.0 on unseen speakers; the best MFCC model reaches {{fsc:svm:unseen:accuracy}}</span></div></div>
+    <div class="card clay"><div class="take"><b class="warm">{{fsc:whisper_small:unseen:accuracy}}</b><span>zero-shot Whisper, with no training at all; its word errors rise from {{fsc:wer:whisper_small}} to {{l2arctic:wer:whisper_small}} on non-native speech</span></div></div>
+    <div class="card"><div class="take"><b>{{fsc:noise:w2v2_15ep_noise:5}}</b><span>at 5 dB with noise training, {{fsc:noise:w2v2_15ep:5}} without; it costs accuracy on clean audio</span></div></div>
+    <div class="card leaf"><div class="take"><b class="sky">{{fsc:w2v2_probe:unseen:accuracy}}</b><span>from frozen pre-trained features alone: pre-training does most of the work</span></div></div>
   </div>
   <p style="margin-top:22px;font-size:22px">Hypotheses were fixed before training and are reported <em>whether they hold or not</em>.</p>
   <p class="mut" style="margin-top:10px;font-size:20px">Code, subset lists, results and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>

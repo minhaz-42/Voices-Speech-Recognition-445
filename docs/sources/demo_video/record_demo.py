@@ -15,11 +15,11 @@ that table and stops with an error if one differs, so the video cannot disagree 
 Needs Playwright, which is not in requirements.txt (only this script uses it)::
 
     pip install playwright && python -m playwright install ffmpeg
-    python others/demo_video/make_voices.py outputs/demo_voices          # the test clips (macOS voices)
+    python docs/sources/demo_video/make_voices.py outputs/demo_voices          # the test clips (macOS voices)
     python app.py --check-list outputs/demo_voices/clips.csv --whisper --out results/demo_voices/system_voices.csv
     python app.py --port 7863                                            # in another terminal
-    python others/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/demo_voices
-    python others/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
+    python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/demo_voices
+    python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/demo_voices others/demo_video.mp4
 
 Chrome must be installed. It runs as a normal window placed off-screen, because headless
 recording can show half-repainted frames after scrolling.

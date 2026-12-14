@@ -499,7 +499,7 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
         clips_csv: A CSV next to the audio files with the columns ``file, expected`` and
             optionally ``voice, language, spoken, mode`` (``mode`` ``any``: Whisper detects the
             language and translates, otherwise English), e.g. the ``clips.csv`` written by
-            ``others/demo_video/make_voices.py``.
+            ``docs/sources/demo_video/make_voices.py``.
 
     Returns:
         The :func:`check_files` table with the clip's ``voice, language, spoken, mode`` in front.
