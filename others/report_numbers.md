@@ -6,11 +6,11 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 |---|---|---|
 | `course:code` | CSE445 | `configs/config.yaml` |
 | `course:section` | TBD | not measured yet |
-| `course:group` | TBD | not measured yet |
-| `member:m1:id` | TBD | not measured yet |
-| `member:m2:id` | TBD | not measured yet |
-| `member:m4:id` | TBD | not measured yet |
-| `member:m3:id` | TBD | not measured yet |
+| `course:group` | 6 | `configs/config.yaml` |
+| `member:m1:id` | 2231047642 | `configs/config.yaml` |
+| `member:m2:id` | 2321937642 | `configs/config.yaml` |
+| `member:m4:id` | 22319270420 | `configs/config.yaml` |
+| `member:m3:id` | 2232069642 | `configs/config.yaml` |
 | `table:results:fsc` | (table) | `results/all_results.csv` |
 | `table:results:l2arctic` | (table) | `results/all_results.csv` |
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |

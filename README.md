@@ -12,7 +12,7 @@
 
 | Course | Section | Group | Instructor |
 | :---: | :---: | :---: | :---: |
-| *TBD* | *TBD* | *TBD* | *TBD* |
+| CSE445 | *TBD* | 6 | *TBD* |
 
 <p align="center">
   <img src="images/poster.png" alt="TenVoices project poster" width="850">

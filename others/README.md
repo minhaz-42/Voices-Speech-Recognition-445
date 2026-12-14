@@ -81,7 +81,7 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | Placeholder | Value | Source |
 |---|---|---|
 | `fsc:svm:unseen:accuracy` | 22.3% | `results/M4_shafil/svm/fsc/summary.json` |
-| `course:group` | TBD | not merged yet |
+| `course:group` | 6 | `configs/config.yaml` |
 | `course:code` | CSE445 | `configs/config.yaml` |
 | `fsc:w2v2_15ep_noise:unseen:accuracy` | 88.5% | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |
 | `fsc:whisper_small:unseen:accuracy` | 98.7% | `results/M1_tanvir/whisper_small/fsc/summary.json` |
