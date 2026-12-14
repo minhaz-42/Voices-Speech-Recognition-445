@@ -1,0 +1,344 @@
+"""Build the final report from ``results/`` (task T25): no number in it is typed by hand.
+
+``others/report.template.html`` holds the text of the report with placeholders instead of
+numbers and tables; this module fills them from the result files and renders the page to PDF:
+
+- every placeholder of ``support/presentation.py`` (``{{fsc:svm:unseen:accuracy}}``,
+  ``{{fsc:noise:w2v2_15ep_noise:5}}``, ``{{fsc:wer:whisper_small}}``, ``{{demo:whisper_small}}``);
+- from ``results/all_results.csv``: ``{{fsc:svm:unseen:ci}}`` (95% bootstrap interval),
+  ``{{fsc:svm:drop}}`` (points lost from seen to unseen speakers), ``{{fsc:svm:fold_mean}}``,
+  ``{{fsc:svm:fold_std}}``, ``{{fsc:svm:unseen:weighted_f1}}``;
+- from ``results/hypotheses.csv``: ``{{h1:fsc:verdict}}``, ``{{h1:fsc:p}}``, ``{{h1:fsc:effect}}``
+  (points), ``{{h1:fsc:best}}`` (the best MFCC model), ``{{h5:verdict}}``, ``{{h5:p}}``;
+- Whisper: ``{{l2arctic:wer_l1:hindi}}``, ``{{fsc:wer_median}}``; speed: ``{{fsc:ms:w2v2_15ep_noise:mps}}``,
+  ``{{fsc:size_mb:w2v2_15ep_noise}}``; errors: ``{{errors:fsc:knn:same_category}}``, ``{{errors:fsc:knn:n}}``;
+- whole tables: ``{{table:results:fsc}}``, ``{{table:hypotheses}}``, ``{{table:noise:fsc}}``,
+  ``{{table:wer_l1}}``, ``{{table:pairs:fsc:w2v2_15ep_noise}}``.
+
+A number whose run does not exist yet becomes ``TBD``. ``others/report_numbers.md`` lists
+every number used with the file it comes from.
+
+Usage::
+
+    python -m support.results_table && python -m support.hypotheses   # refresh the inputs first
+    python -m support.report [--no-render]
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from support.config import PROJECT_ROOT, load_config, resolve_path
+from support.results_table import DATASET_NAMES, RUN_NAMES, run_name
+
+TEMPLATE, FILLED, PDF, NUMBERS = "report.template.html", "report.html", "report.pdf", "report_numbers.md"
+VERDICTS = {"pass": "holds", "fail": "does not hold", "not yet computable": "not yet computable"}
+Values = dict[str, tuple[str, str]]
+
+
+def _relative(path: Path) -> str:
+    """``path`` relative to the project root, with forward slashes."""
+    try:
+        return Path(path).resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def _pct(value: float, digits: int = 1) -> str:
+    return f"{100 * float(value):.{digits}f}%"
+
+
+def _points(value: float) -> str:
+    """A difference of two accuracies in percentage points, with a real minus sign."""
+    return f"{100 * float(value):+.1f}".replace("-", "−")
+
+
+def _p_value(p: float) -> str:
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def _hypothesis_key(row: pd.Series) -> str:
+    """``h1:fsc`` for H1–H4, ``h5`` for the one hypothesis that compares the datasets."""
+    name = str(row["hypothesis"]).lower()
+    return name if " vs " in str(row["dataset"]) else f"{name}:{row['dataset']}"
+
+
+def results_values(table: pd.DataFrame, source: str) -> Values:
+    """Intervals, drops and fold spread of every run, from ``all_results.csv``."""
+    values: Values = {}
+    for _, r in table.iterrows():
+        base = f"{r['dataset']}:{r['run']}"
+        for part in ("random", "unseen"):
+            if pd.notna(r[f"{part}_ci_low"]):
+                values[f"{base}:{part}:ci"] = (f"{100 * r[f'{part}_ci_low']:.1f}–{_pct(r[f'{part}_ci_high'])}", source)
+            if pd.notna(r[f"{part}_weighted_f1"]):
+                values[f"{base}:{part}:weighted_f1"] = (f"{r[f'{part}_weighted_f1']:.3f}", source)
+        if pd.notna(r["drop"]):
+            values[f"{base}:drop"] = (_points(r["drop"]), source)
+        if pd.notna(r["fold_mean_accuracy"]):
+            values[f"{base}:fold_mean"] = (_pct(r["fold_mean_accuracy"]), source)
+            values[f"{base}:fold_std"] = (f"{100 * r['fold_std_accuracy']:.1f}", source)
+    return values
+
+
+def hypothesis_values(table: pd.DataFrame, source: str) -> Values:
+    """Verdict, p-value, effect and compared runs of every hypothesis, from ``hypotheses.csv``."""
+    values: Values = {}
+    for _, r in table.iterrows():
+        key = _hypothesis_key(r)
+        values[f"{key}:verdict"] = (VERDICTS.get(str(r["verdict"]), str(r["verdict"])), source)
+        if pd.notna(r["p_value"]):
+            values[f"{key}:p"] = (_p_value(float(r["p_value"])), source)
+        if pd.notna(r["effect"]):
+            values[f"{key}:effect"] = (_points(r["effect"]), source)
+        runs = str(r["runs"]) if pd.notna(r["runs"]) else ""
+        if " vs " in runs and str(r["hypothesis"]) in ("H1", "H2") and str(r["verdict"]) != "not yet computable":
+            best = [name for name in runs.split(" vs ") if name != "w2v2_15ep_noise"][0]
+            values[f"{key}:best"] = (run_name(best).replace("MFCC + ", ""), source)
+            values[f"{key}:best_run"] = (best, source)
+    return values
+
+
+def collect_values(cfg: dict[str, Any] | None = None) -> Values:
+    """Every number the report template can use: ``{key: (text, source file)}``."""
+    from support.evaluate import list_runs
+    from support.presentation import collect_values as presentation_values
+
+    cfg = cfg if cfg is not None else load_config()
+    root = resolve_path(cfg, "results")
+    values = presentation_values(root)
+
+    if (root / "all_results.csv").exists():
+        values.update(results_values(pd.read_csv(root / "all_results.csv"), _relative(root / "all_results.csv")))
+    if (root / "hypotheses.csv").exists():
+        values.update(hypothesis_values(pd.read_csv(root / "hypotheses.csv"), _relative(root / "hypotheses.csv")))
+
+    for run in list_runs(None, cfg).itertuples():
+        folder = Path(run.path)
+        l1_file, speaker_file = folder / "wer_per_l1.csv", folder / "wer_per_speaker.csv"
+        if speaker_file.exists():
+            wer = pd.read_csv(speaker_file)["wer"].astype(float)
+            values[f"{run.dataset}:wer_median"] = (_pct(wer.median()), _relative(speaker_file))
+            values[f"{run.dataset}:wer_min"] = (_pct(wer.min()), _relative(speaker_file))
+            values[f"{run.dataset}:wer_max"] = (_pct(wer.max()), _relative(speaker_file))
+        if l1_file.exists():
+            for r in pd.read_csv(l1_file).itertuples():
+                key = str(r.l1).lower().split(" ")[0]
+                values[f"{run.dataset}:wer_l1:{key}"] = (_pct(r.wer), _relative(l1_file))
+        summary = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+        cer = (summary.get("error_rates_pooled_folds") or {}).get("cer")
+        if cer is not None:
+            values[f"{run.dataset}:cer:{run.run}"] = (_pct(cer), _relative(folder / "summary.json"))
+
+    for path in sorted(root.rglob("benchmark_*.csv")):
+        for r in pd.read_csv(path).itertuples():
+            values[f"{r.dataset}:ms:{r.run}:{r.device}"] = (f"{r.mean_ms_per_clip:.1f}", _relative(path))
+            values[f"{r.dataset}:size_mb:{r.run}"] = (f"{r.model_size_mb:.0f}", _relative(path))
+
+    for path in sorted((root / "errors").glob("*.csv")) if (root / "errors").exists() else []:
+        values.update(error_values(path, cfg))
+    return values
+
+
+def error_values(path: Path, cfg: dict[str, Any]) -> Values:
+    """Error counts of one analysed run (``results/errors/<run>_<dataset>.csv``) for the text."""
+    from support.dataset import load_labels
+    from support.error_analysis import pooled_fold_predictions, same_category_share
+
+    stem = path.stem
+    dataset = next((d for d in cfg["datasets"] if stem.endswith(f"_{d}")), None)
+    if dataset is None:
+        return {}
+    run, source = stem[: -len(dataset) - 1], _relative(path)
+    values: Values = {}
+    try:
+        pred = pooled_fold_predictions(run, dataset, cfg)
+    except FileNotFoundError:
+        return values
+    wrong = int((pred["label"] != pred["pred"]).sum())
+    values[f"errors:{dataset}:{run}:n"] = (f"{wrong:,}", source)
+    share = same_category_share(pred["label"], pred["pred"], load_labels(dataset, cfg))
+    if share is not None:
+        values[f"errors:{dataset}:{run}:same_category"] = (_pct(share), source)
+    table = pd.read_csv(path)
+    speakers = table[table["section"] == "speaker"]
+    if len(speakers):
+        values[f"errors:{dataset}:{run}:speaker_min"] = (_pct(speakers["accuracy"].min()), source)
+        values[f"errors:{dataset}:{run}:speaker_max"] = (_pct(speakers["accuracy"].max()), source)
+    for r in table[table["section"] == "l1"].itertuples():
+        values[f"errors:{dataset}:{run}:l1:{str(r.group).lower()}"] = (_pct(r.accuracy), source)
+    return values
+
+
+# ---------------------------------------------------------------- tables
+
+def _html_table(header: list[str], rows: list[list[str]], classes: str = "") -> str:
+    """A small HTML table; cell texts are escaped, the first column is left-aligned by the CSS."""
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in header)
+    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in rows)
+    return f'<table class="{classes}"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>'
+
+
+def _cell(value: Any, fmt=_pct) -> str:
+    return "–" if pd.isna(value) else fmt(value)
+
+
+def results_table_html(table: pd.DataFrame, dataset: str) -> str:
+    """Every model on one dataset: seen and unseen speakers with intervals, F1, fold spread, drop."""
+    rows = []
+    for _, r in table[table["dataset"] == dataset].iterrows():
+        ci = lambda part: ("–" if pd.isna(r[f"{part}_ci_low"])  # noqa: E731
+                           else f"{100 * r[f'{part}_ci_low']:.1f}–{100 * r[f'{part}_ci_high']:.1f}")
+        rows.append([r["model"], _cell(r["random_accuracy"], lambda v: f"{100 * v:.1f}"), ci("random"),
+                     _cell(r["unseen_accuracy"], lambda v: f"{100 * v:.1f}"), ci("unseen"),
+                     _cell(r["unseen_macro_f1"], lambda v: f"{v:.3f}"),
+                     "–" if pd.isna(r["fold_mean_accuracy"]) else f"{100 * r['fold_mean_accuracy']:.1f} ± {100 * r['fold_std_accuracy']:.1f}",
+                     _cell(r["drop"], _points)])
+    return _html_table(["Model", "Seen %", "95% CI", "Unseen %", "95% CI", "Macro F1", "Folds: mean ± SD", "Drop"],
+                       rows, "results")
+
+
+def hypotheses_table_html(table: pd.DataFrame) -> str:
+    """One row per hypothesis and dataset: what was compared, the effect, the p-value, the verdict."""
+    rows = []
+    for _, r in table.iterrows():
+        dataset = " vs ".join(DATASET_NAMES.get(d, d).replace("TenVoices-", "") for d in str(r["dataset"]).split(" vs "))
+        runs = " vs ".join(run_name(x).replace("MFCC + ", "").replace("wav2vec 2.0, ", "w2v2 ")
+                           for x in str(r["runs"]).split(" vs ")) if pd.notna(r["runs"]) and " vs " in str(r["runs"]) else "–"
+        if str(r["hypothesis"]) == "H4":
+            runs = "3 / 8 / 15 epochs"
+        if str(r["hypothesis"]) == "H5":
+            runs = "Whisper, WER per speaker"
+        rows.append([r["hypothesis"], dataset, runs, _cell(r["effect"], _points),
+                     _cell(r["p_value"], lambda p: _p_value(float(p))), VERDICTS.get(str(r["verdict"]), str(r["verdict"]))])
+    return _html_table(["", "Dataset", "Compared", "Effect (points)", "p", "Verdict"], rows, "hypotheses")
+
+
+def noise_table_html(root: Path, dataset: str) -> str:
+    """Unseen-speaker accuracy of every noise-tested run, clean and at each SNR."""
+    from support.visualization import noise_table
+
+    table = noise_table(root, dataset)
+    if table.empty:
+        return "<p><em>No noise test on this dataset yet.</em></p>"
+    levels = [l for l in ["clean", "20", "10", "5"] if l in set(table["snr_db"].astype(str))]
+    rows = []
+    for model in dict.fromkeys(table["model"]):
+        by_level = table[table["model"] == model].assign(snr_db=lambda t: t["snr_db"].astype(str)).set_index("snr_db")
+        rows.append([run_name(model)] + [f"{100 * float(by_level.loc[l, 'accuracy']):.1f}" if l in by_level.index else "–"
+                                         for l in levels])
+    order = list(RUN_NAMES.values())
+    rows.sort(key=lambda row: order.index(row[0]) if row[0] in order else len(order))
+    return _html_table(["Model"] + ["Clean" if l == "clean" else f"{l} dB" for l in levels], rows, "noise")
+
+
+def wer_l1_table_html(path: Path) -> str:
+    """Whisper on TenVoices-L2 per first language: WER, CER and phrase accuracy."""
+    if not path.exists():
+        return "<p><em>Not measured yet.</em></p>"
+    table = pd.read_csv(path).sort_values("wer")
+    rows = [[r.l1, r.n, f"{100 * r.wer:.1f}", f"{100 * r.cer:.1f}", f"{100 * r.accuracy:.1f}"] for r in table.itertuples()]
+    return _html_table(["First language", "Clips", "WER %", "CER %", "Phrase accuracy %"], rows, "wer")
+
+
+def pairs_table_html(path: Path, top: int = 5) -> str:
+    """The most-confused phrase pairs of one run (``results/errors/<run>_<dataset>.csv``)."""
+    if not path.exists():
+        return "<p><em>Not analysed yet.</em></p>"
+    table = pd.read_csv(path)
+    pairs = table[table["section"] == "confused_pair"].head(top)
+    if pairs.empty:
+        return "<p><em>No errors.</em></p>"
+    rows = [[r.true_text if isinstance(r.true_text, str) else r.true_id,
+             r.pred_text if isinstance(r.pred_text, str) else r.pred_id, f"{int(r['count'])} of {int(r.true_n)}"]
+            for _, r in pairs.iterrows()]
+    return _html_table(["Said", "Recognised as", "Clips"], rows, "pairs")
+
+
+def collect_tables(cfg: dict[str, Any] | None = None) -> Values:
+    """Every ``{{table:…}}`` block: ``{key: (html, source file)}``."""
+    from support.evaluate import run_dir
+
+    cfg = cfg if cfg is not None else load_config()
+    root = resolve_path(cfg, "results")
+    tables: Values = {}
+    if (root / "all_results.csv").exists():
+        results = pd.read_csv(root / "all_results.csv")
+        for dataset in dict.fromkeys(results["dataset"]):
+            tables[f"table:results:{dataset}"] = (results_table_html(results, dataset), _relative(root / "all_results.csv"))
+    if (root / "hypotheses.csv").exists():
+        tables["table:hypotheses"] = (hypotheses_table_html(pd.read_csv(root / "hypotheses.csv")),
+                                      _relative(root / "hypotheses.csv"))
+    for dataset in cfg["datasets"]:
+        tables[f"table:noise:{dataset}"] = (noise_table_html(root, dataset), _relative(root) + "/*/noise/")
+    l1 = run_dir("whisper_small", "l2arctic", cfg) / "wer_per_l1.csv"
+    tables["table:wer_l1"] = (wer_l1_table_html(l1), _relative(l1))
+    if (root / "errors").exists():
+        for path in sorted((root / "errors").glob("*.csv")):
+            dataset = next((d for d in cfg["datasets"] if path.stem.endswith(f"_{d}")), None)
+            if dataset:
+                run = path.stem[: -len(dataset) - 1]
+                tables[f"table:pairs:{dataset}:{run}"] = (pairs_table_html(path), _relative(path))
+    return tables
+
+
+# ---------------------------------------------------------------- build
+
+def numbers_markdown(used: list[dict[str, Any]]) -> str:
+    """The numbers checklist of the report: every placeholder used, its value and its source file."""
+    lines = ["# Numbers in the report", "",
+             "Written by `python -m support.report`; do not edit by hand. Every number and table of "
+             "`others/report.pdf` with the file it comes from.", "",
+             "| Placeholder | Value | Source |", "|---|---|---|"]
+    for row in used:
+        value = "(table)" if row["key"].startswith("table:") else row["value"]
+        source = f"`{row['source']}`" if row["source"] else "not measured yet"
+        lines.append(f"| `{row['key']}` | {value} | {source} |")
+    return "\n".join(lines) + "\n"
+
+
+def build(cfg: dict[str, Any] | None = None, others: str | Path = "others", do_render: bool = True,
+          chrome: str | None = None) -> tuple[list[Path], list[dict[str, Any]]]:
+    """Fill the report template, write the numbers checklist and (optionally) render the PDF.
+
+    Returns:
+        ``(files written, placeholders used)``; a placeholder without a value has the text ``TBD``.
+    """
+    from support.presentation import fill, render
+
+    cfg = cfg if cfg is not None else load_config()
+    others = PROJECT_ROOT / others if not Path(others).is_absolute() else Path(others)
+    values = collect_values(cfg) | collect_tables(cfg)
+    text, used = fill((others / TEMPLATE).read_text(encoding="utf-8"), values)
+    (others / FILLED).write_text(text, encoding="utf-8", newline="\n")
+    (others / NUMBERS).write_text(numbers_markdown(used), encoding="utf-8", newline="\n")
+    written = [others / FILLED, others / NUMBERS]
+    if do_render:
+        render(others / FILLED, others / PDF, 794, 1123, chrome)
+        written.append(others / PDF)
+    return written, used
+
+
+def main() -> None:
+    """Fill the report from ``results/`` and render it to PDF."""
+    parser = argparse.ArgumentParser(description="Fill others/report.template.html from results/ and render the PDF.")
+    parser.add_argument("--no-render", action="store_true", help="only write the filled HTML and the numbers checklist")
+    parser.add_argument("--chrome", default=None, help="path of Chrome / Edge (default: found automatically)")
+    parser.add_argument("--config", default=None, help="config file (default: configs/config.yaml)")
+    args = parser.parse_args()
+    written, used = build(load_config(args.config), do_render=not args.no_render, chrome=args.chrome)
+    for path in written:
+        print(f"saved: {_relative(path)}")
+    missing = [row["key"] for row in used if row["value"] == "TBD"]
+    if missing:
+        print(f"{len(missing)} placeholder(s) without a value yet: {', '.join(missing)}")
+
+
+if __name__ == "__main__":
+    main()

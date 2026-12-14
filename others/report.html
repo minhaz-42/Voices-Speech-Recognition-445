@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TenVoices: Spoken Phrase Recognition on Two 10-Speaker Datasets</title>
+<!-- Final report (T25). Edit this template, never report.html: `python -m support.report` fills every
+     placeholder from results/ and renders report.pdf. The numbers used are listed in report_numbers.md. -->
+<style>
+  @page { size: A4; margin: 16mm 14mm 17mm 14mm; }
+  * { box-sizing: border-box; }
+  html { font-size: 8.9pt; }
+  body { margin: 0; font-family: "Times New Roman", Times, "Liberation Serif", serif; line-height: 1.24; color: #111;
+         text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+  header { text-align: center; margin-bottom: 9pt; }
+  h1 { font-size: 17.5pt; line-height: 1.15; margin: 0 0 7pt 0; font-weight: bold; }
+  .authors { font-size: 10.5pt; margin-bottom: 2pt; }
+  .affil { font-size: 9pt; font-style: italic; }
+  .links { font-size: 8pt; margin-top: 3pt; font-family: "Courier New", monospace; }
+  .columns { column-count: 2; column-gap: 7mm; }
+  h2 { font-size: 10pt; margin: 9pt 0 3pt 0; text-transform: uppercase; letter-spacing: 0.03em; text-align: left;
+       break-after: avoid; }
+  h3 { font-size: 9.3pt; margin: 6pt 0 2pt 0; font-style: italic; font-weight: bold; text-align: left; break-after: avoid; }
+  p { margin: 0 0 4pt 0; text-indent: 1em; orphans: 2; widows: 2; }
+  h2 + p, h3 + p, .abstract p, figure + p, ul + p, table + p { text-indent: 0; }
+  .abstract { font-size: 8.7pt; margin-bottom: 4pt; }
+  .abstract b.lead { font-style: italic; }
+  ul { margin: 0 0 4pt 0; padding-left: 1.3em; }
+  li { margin-bottom: 1.5pt; }
+  code { font-family: "Courier New", monospace; font-size: 8pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 7.9pt; margin: 3pt 0 2pt 0; text-align: center;
+          font-family: Arial, Helvetica, sans-serif; line-height: 1.2; hyphens: none; }
+  th { border-top: 1pt solid #111; border-bottom: 0.6pt solid #111; padding: 2pt 3pt; font-weight: bold; }
+  td { padding: 1.5pt 3pt; }
+  tbody tr:last-child td { border-bottom: 1pt solid #111; }
+  td:first-child, th:first-child { text-align: left; }
+  table.pairs td:nth-child(2), table.pairs th:nth-child(2) { text-align: left; }
+  figure { margin: 5pt 0 6pt 0; break-inside: avoid; }
+  figure.wide { column-span: all; margin: 6pt 0 8pt 0; }
+  figure img { width: 100%; display: block; }
+  figure.wide img.narrow { width: 78%; margin: 0 auto; }
+  figcaption { font-size: 8.1pt; margin-top: 3pt; text-align: left; line-height: 1.2; }
+  figcaption b { font-weight: bold; }
+  .two { display: flex; gap: 5mm; align-items: flex-start; }
+  .two > div { flex: 1; }
+  .refs { font-size: 7.9pt; text-align: left; }
+  .refs p { text-indent: -1.6em; margin: 0 0 1.6pt 1.6em; hyphens: none; }
+  .note { font-size: 8.1pt; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TenVoices: Spoken Phrase Recognition on Two 10-Speaker Datasets<br>with Traditional, Self-Supervised and Zero-Shot Models</h1>
+  <div class="authors">Tanvir Ahmed &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi &nbsp;·&nbsp; Mahir Ahmed &nbsp;·&nbsp; Shafil Ahmed</div>
+  <div class="affil">Department of Electrical &amp; Computer Engineering, North South University, Dhaka, Bangladesh</div>
+  <div class="links">github.com/minhaz-42/Voices-Speech-Recognition-445</div>
+</header>
+
+<div class="columns">
+
+<div class="abstract">
+<p><b class="lead">Abstract.</b> <!--ABSTRACT--></p>
+</div>
+
+<h2>1. Introduction</h2>
+<p>Recognising a fixed set of spoken phrases is the task behind voice-controlled devices, and it is a compact test bed for comparing speech recognition methods. The brief of this project is to build a system that recognises which of 50 phrases was spoken, to evaluate it on the voices of ten people, and to show how a modern method compares with traditional machine learning. We call the evaluation data <b>TenVoices</b>.</p>
+<p>We compare four stages on the same clips: (1) traditional machine learning on MFCC features with k-nearest neighbours, a support vector machine, Random Forest and XGBoost; (2) a baseline, wav2vec 2.0 with an untrained classification head, which marks chance level; (3) our approach, wav2vec 2.0 fine-tuned for 3, 8 and 15 epochs with white-noise augmentation; and (4) an open-vocabulary pipeline, Whisper speech-to-text used without any training, whose transcript is matched to the nearest phrase.</p>
+<p>Three choices shape the study. First, we do not record our own speakers: TenVoices is two 10-speaker subsets of published corpora, selected by a script with fixed rules, so that anyone with the source data obtains exactly our clips. <b>TenVoices-FSC</b> holds spoken smart-home commands and <b>TenVoices-L2</b> holds sentences read by non-native speakers of English. Second, every model is tested twice: on a random split, where the test speakers were also heard in training, and with speaker-independent cross-validation, where they were not. The second is the headline, because a deployed recogniser meets new voices. Third, the research questions, the five hypotheses and every analysis decision were fixed before any model was trained, and each hypothesis is reported whether it holds or not.</p>
+<p>The research questions are: how accurately MFCC-based models recognise the 50 phrases (RQ1); how much fine-tuning wav2vec 2.0 improves on them and how 3, 8 and 15 epochs compare (RQ2); how much accuracy is lost on unseen speakers (RQ3); whether white-noise augmentation makes the model robust to noisy audio (RQ4); how zero-shot Whisper compares and how much non-native accents hurt it (RQ5); and whether the answers hold on both datasets (RQ6).</p>
+<p>Our contributions are: two reproducible 10-speaker benchmarks with quality control and a datasheet; one shared code base in which every model passes through the same pre-processing, splits and evaluation; thirteen model settings measured on both protocols; hypothesis tests fixed in advance and decided by code; and an inference tool and live demo. All code, subset lists and result files are public; every number in this report is filled in from those result files by a script.</p>
+
+<h2>2. Related Work</h2>
+<p><b>MFCC features and classical classifiers.</b> Mel-frequency cepstral coefficients became the standard description of speech for recognition after Davis and Mermelstein [1] showed that they outperform linear-frequency and linear-prediction parameters for word recognition. Once a clip is reduced to a fixed-length vector of such features, general-purpose classifiers apply directly: the nearest-neighbour rule [2], support-vector machines [3], random forests [4] and gradient-boosted trees [5]. These four form our traditional stage. Summarising a clip by the mean and standard deviation of its coefficients discards the order of the sounds, which matters when phrases share most of their words.</p>
+<p><b>Self-supervised speech models.</b> wav2vec 2.0 [6] learns speech representations from unlabelled audio by masking parts of the latent signal and solving a contrastive task, and can then be fine-tuned with little labelled data. HuBERT [7] instead predicts cluster labels of masked frames, and WavLM [8] adds denoising and overlapped-speech objectives. The SUPERB benchmark [9] compares such models across tasks with small heads on frozen encoders. We fine-tune wav2vec 2.0 Base as our approach and run HuBERT Base, WavLM Base+ and a linear probe on frozen features as exploratory comparisons.</p>
+<p><b>General-purpose speech-to-text.</b> Whisper [10] is trained on 680,000 hours of weakly labelled audio and transcribes speech in many conditions without task-specific training. We ask how far such a model gets on a closed phrase set when its transcript is simply matched to the nearest phrase.</p>
+<p><b>Datasets.</b> Speech Commands [11] is the common benchmark for single-word keyword spotting. Fluent Speech Commands [12] contains multi-word smart-home commands from 97 speakers and is distributed with splits in which no speaker appears in more than one part. L2-ARCTIC [13] contains the same prompt sentences read by non-native speakers of several first languages.</p>
+<p><b>Evaluation and statistics.</b> When one person contributes many recordings, a random split lets the same voice appear in training and test and can greatly overestimate accuracy; subject-wise splits avoid this [14]. For comparing two classifiers trained once on the same data, Dietterich [15] found McNemar's test [16] to have acceptable type I error, and the bootstrap [17] gives intervals without distributional assumptions. Our protocol follows these recommendations, and the datasets are documented with a datasheet [18].</p>
+
+<h2>3. The TenVoices Subsets</h2>
+<p>Both subsets are selected by <code>support/select_subsets.py</code> with seed 42, before any model is trained. The audio itself stays with its publishers; we release the subset lists, the selection script and checksums.</p>
+<table>
+<thead><tr><th></th><th>TenVoices-FSC</th><th>TenVoices-L2</th></tr></thead>
+<tbody>
+<tr><td>Source</td><td>Fluent Speech Commands [12]</td><td>L2-ARCTIC [13]</td></tr>
+<tr><td>Content</td><td>smart-home commands</td><td>read sentences</td></tr>
+<tr><td>Speakers</td><td>10 (5 F, 5 M), US English</td><td>10 (5 F, 5 M), non-native</td></tr>
+<tr><td>Classes</td><td>50 commands</td><td>50 sentences</td></tr>
+<tr><td>Takes per speaker, class</td><td>2</td><td>1</td></tr>
+<tr><td>Clips</td><td>1,000</td><td>500</td></tr>
+<tr><td>Words per phrase (mean)</td><td>4.1 (1–7)</td><td>8.3 (3–13)</td></tr>
+<tr><td>Clip length (mean)</td><td>1.4 s</td><td>3.1 s</td></tr>
+<tr><td>Licence</td><td>CC BY-NC-ND 4.0</td><td>CC BY-NC 4.0</td></tr>
+</tbody>
+</table>
+<p><b>TenVoices-FSC.</b> From the 97 speakers of Fluent Speech Commands the script keeps the 50 phrasings recorded twice by the most speakers and chooses five female and five male speakers from the corpus demographics file. Each speaker says each command twice, giving 1,000 clips. Many commands share most of their words ("increase the temperature in the bathroom" and "… in the washroom"), and several wordings express the same request, which makes the task harder than keyword spotting. The 50 commands fall into six kinds of request: increase (17 phrases), activate (13), decrease (9), deactivate (9), bring (1) and change language (1).</p>
+<p><b>TenVoices-L2.</b> From a free copy of L2-ARCTIC the script takes one female and one male speaker for each of five first languages (Hindi, Mandarin, Spanish, Korean, Vietnamese) and 50 sentences read by all ten, giving 500 clips with a single take per speaker and sentence. The corpus has no Bangla speakers; Hindi is its closest accent to Bangladeshi English.</p>
+<p><b>Quality control.</b> Every clip is checked automatically for readability, a length of 0.5–6 s after trimming and clipping. On TenVoices-FSC 997 of 1,000 clips pass every check and three are flagged for slight clipping and kept; on TenVoices-L2 all 500 pass. In addition, 100 clips of TenVoices-FSC (10%, stratified) were listened to by a team member, and all 100 matched their transcript. Both designs are balanced, so chance level is 2% and no class or speaker dominates the accuracy.</p>
+
+<h2>4. Methodology</h2>
+<h3>4.1 Pre-processing</h3>
+<p>Every clip is converted to mono 16 kHz, trimmed of leading and trailing silence (30 dB below the peak, keeping a 0.1 s margin), and peak-normalised to −1 dBFS. No speech is ever cut: clips are padded to 6 s for the neural models, and clips longer than 6 s after trimming are excluded at selection.</p>
+<h3>4.2 Traditional models</h3>
+<p>From each clip we compute 13 MFCCs with their first and second differences (32 ms window, 10 ms hop, 40 mel bands) and summarise each of the 39 tracks by its mean and standard deviation, giving 78 values that are standardised on the training part. Four classifiers are trained on them: k-NN (k ∈ {1, 3, 5, 7}, uniform or distance weights), an RBF support vector machine (C ∈ {1, 10, 100}, two kernel widths), Random Forest (300 trees, two depths, two leaf sizes) and XGBoost (300 trees, two depths, two learning rates). Every combination is scored on the validation part and the best is tested once.</p>
+<h3>4.3 Untrained baseline and fine-tuning</h3>
+<p>The baseline is <code>facebook/wav2vec2-base</code> with a new, untrained 50-class head, evaluated without training. For our approach the same model is fine-tuned end to end, with the convolutional feature encoder frozen: AdamW, learning rate 3·10<sup>−5</sup> with 10% linear warm-up and linear decay, batch size 4 accumulated to 8, and no weight decay. We run 3 epochs (no augmentation), 8 and 15 epochs with white-noise augmentation, and 15 epochs without it as an ablation. With augmentation, white noise at a signal-to-noise ratio drawn uniformly from 5–30 dB is added to half of the training clips; validation and test clips are never augmented. After every epoch the model is scored on the validation part, and the epoch with the best validation accuracy is kept.</p>
+<p>Three exploratory comparisons use the same code and splits: WavLM Base+ and HuBERT Base fine-tuned with the 15-epoch recipe, and a linear probe, a logistic regression on mean-pooled features of the frozen pre-trained wav2vec 2.0.</p>
+<h3>4.4 Zero-shot Whisper with phrase matching</h3>
+<p><code>openai/whisper-small</code> transcribes each test clip in English with no training on our data. Transcript and phrase texts are normalised with Whisper's English text normaliser, and the predicted phrase is the one with the smallest word-level edit distance to the transcript (ties broken by character distance). Whisper therefore fits the same tables and tests as the other models, and we additionally report the word and character error rates (WER, CER) of its transcripts.</p>
+<h3>4.5 Evaluation protocol</h3>
+<p>Each dataset is evaluated separately on two protocols. The <i>random split</i> is a stratified 80/20 split by phrase with 10% of the training part held out for validation; its test speakers were heard in training (seen speakers). The <i>speaker-independent</i> protocol has 5 folds, each with two test speakers (one female, one male), one validation speaker and seven training speakers, so every speaker is tested exactly once. On TenVoices-L2 the two test speakers of a fold share a first language, so each fold tests an accent never heard in training. The headline numbers pool the test predictions of the five folds, so every clip is predicted once by a model that never heard its speaker; the mean and standard deviation over folds are reported alongside. Unit tests guarantee that no speaker appears in more than one part of a fold.</p>
+<p>We report accuracy (primary), macro and weighted F1, confusion matrices and per-speaker accuracy, with 95% percentile bootstrap intervals (10,000 resamples of clips). Two models on the same clips are compared with the exact two-sided McNemar test; per-speaker values of the two datasets with an exact Mann–Whitney U test. For the noise tests, white noise at 20, 10 and 5 dB SNR is added to the clean test clips, identically for every model.</p>
+<h3>4.6 Hypotheses</h3>
+<p>The hypotheses and their pass criteria were frozen on 17 October 2026, before the first model was trained (α = 0.05; one primary test per hypothesis and dataset). "Fine-tuned wav2vec 2.0" always means the 15-epoch run with noise augmentation, and "the best traditional model" the MFCC model with the highest unseen-speaker accuracy on that dataset.</p>
+<ul>
+<li><b>H1.</b> Fine-tuned wav2vec 2.0 beats the best traditional model on unseen speakers: at least 20 points higher accuracy and McNemar p &lt; 0.05.</li>
+<li><b>H2.</b> Traditional models depend more on knowing the speaker: their accuracy drop from the random split to unseen speakers is larger than that of wav2vec 2.0.</li>
+<li><b>H3.</b> Noise augmentation improves robustness: higher accuracy at 10 dB and 5 dB than the same run without it, with at most 2 points lost on clean audio.</li>
+<li><b>H4.</b> Longer fine-tuning has diminishing returns: the gain from 8 to 15 epochs is smaller than from 3 to 8.</li>
+<li><b>H5.</b> Whisper struggles more with non-native speech: its per-speaker WER is higher on TenVoices-L2 than on TenVoices-FSC (one-sided Mann–Whitney U, p &lt; 0.05).</li>
+</ul>
+
+<h2>5. Experiments and Results</h2>
+<h3>5.1 All models on both protocols</h3>
+<p>Tables 2 and 3 list every model on seen speakers (random split) and unseen speakers (five folds pooled), with 95% bootstrap intervals. Chance level is 2% on both datasets.</p>
+
+<figure class="wide">
+<figcaption><b>Table 2.</b> TenVoices-FSC (1,000 clips): accuracy in % on seen speakers (random split, 200 test clips) and unseen speakers (5 folds pooled, 1,000 test clips) with 95% bootstrap intervals; macro F1 on unseen speakers; mean ± standard deviation of the five folds; drop = seen − unseen, in points.</figcaption>
+<table class="results"><thead><tr><th>Model</th><th>Seen %</th><th>95% CI</th><th>Unseen %</th><th>95% CI</th><th>Macro F1</th><th>Folds: mean ± SD</th><th>Drop</th></tr></thead><tbody><tr><td>MFCC + k-NN</td><td>16.0</td><td>11.0–21.5</td><td>7.5</td><td>5.9–9.2</td><td>0.067</td><td>7.5 ± 2.1</td><td>+8.5</td></tr><tr><td>MFCC + SVM</td><td>30.5</td><td>24.5–37.0</td><td>22.3</td><td>19.7–24.8</td><td>0.219</td><td>22.3 ± 2.7</td><td>+8.2</td></tr><tr><td>MFCC + Random Forest</td><td>31.0</td><td>24.5–37.5</td><td>20.9</td><td>18.5–23.5</td><td>0.199</td><td>20.9 ± 3.8</td><td>+10.1</td></tr><tr><td>MFCC + XGBoost</td><td>22.0</td><td>16.5–28.0</td><td>16.9</td><td>14.6–19.3</td><td>0.158</td><td>16.9 ± 1.6</td><td>+5.1</td></tr><tr><td>wav2vec 2.0, untrained head</td><td>2.5</td><td>0.5–5.0</td><td>2.8</td><td>1.8–3.8</td><td>0.006</td><td>2.8 ± 0.6</td><td>−0.3</td></tr><tr><td>wav2vec 2.0 frozen + linear probe</td><td>69.5</td><td>63.0–76.0</td><td>60.5</td><td>57.6–63.5</td><td>0.610</td><td>60.5 ± 14.6</td><td>+9.0</td></tr><tr><td>wav2vec 2.0, 8 epochs + noise</td><td>40.5</td><td>33.5–47.5</td><td>21.0</td><td>18.5–23.5</td><td>0.198</td><td>21.0 ± 16.0</td><td>+19.5</td></tr><tr><td>wav2vec 2.0, 15 epochs + noise</td><td>100.0</td><td>100.0–100.0</td><td>88.5</td><td>86.4–90.4</td><td>0.881</td><td>88.5 ± 10.4</td><td>+11.5</td></tr><tr><td>wav2vec 2.0, 15 epochs</td><td>85.5</td><td>80.5–90.0</td><td>92.8</td><td>91.2–94.4</td><td>0.927</td><td>92.8 ± 6.5</td><td>−7.3</td></tr><tr><td>WavLM Base+, 15 epochs + noise</td><td>39.0</td><td>32.5–46.0</td><td>33.6</td><td>30.7–36.6</td><td>0.354</td><td>33.6 ± 28.0</td><td>+5.4</td></tr><tr><td>Whisper small, zero-shot</td><td>99.0</td><td>97.5–100.0</td><td>98.7</td><td>98.0–99.3</td><td>0.987</td><td>98.7 ± 0.9</td><td>+0.3</td></tr></tbody></table>
+</figure>
+
+<figure class="wide">
+<figcaption><b>Table 3.</b> TenVoices-L2 (500 clips, non-native speakers; each fold tests a first language never heard in training): the same measurements (random split 100 test clips, 5 folds pooled 500 test clips).</figcaption>
+<table class="results"><thead><tr><th>Model</th><th>Seen %</th><th>95% CI</th><th>Unseen %</th><th>95% CI</th><th>Macro F1</th><th>Folds: mean ± SD</th><th>Drop</th></tr></thead><tbody><tr><td>MFCC + k-NN</td><td>1.0</td><td>0.0–3.0</td><td>8.2</td><td>5.8–10.6</td><td>0.072</td><td>8.2 ± 2.5</td><td>−7.2</td></tr><tr><td>MFCC + SVM</td><td>11.0</td><td>5.0–17.0</td><td>15.4</td><td>12.4–18.6</td><td>0.149</td><td>15.4 ± 5.3</td><td>−4.4</td></tr><tr><td>MFCC + Random Forest</td><td>9.0</td><td>4.0–15.0</td><td>17.0</td><td>13.8–20.4</td><td>0.149</td><td>17.0 ± 2.5</td><td>−8.0</td></tr><tr><td>MFCC + XGBoost</td><td>11.0</td><td>5.0–17.0</td><td>11.0</td><td>8.4–13.8</td><td>0.103</td><td>11.0 ± 3.2</td><td>+0.0</td></tr><tr><td>wav2vec 2.0 frozen + linear probe</td><td>60.0</td><td>50.0–69.0</td><td>62.0</td><td>57.8–66.2</td><td>0.619</td><td>62.0 ± 1.2</td><td>−2.0</td></tr><tr><td>Whisper small, zero-shot</td><td>100.0</td><td>100.0–100.0</td><td>99.6</td><td>99.0–100.0</td><td>0.996</td><td>99.6 ± 0.5</td><td>+0.4</td></tr></tbody></table>
+</figure>
+
+<!--RESULTS-TEXT-->
+
+<figure class="wide">
+<img src="../results/M1_tanvir/figures/noise_robustness_fsc.png" alt="Accuracy against the level of white noise added to the test clips">
+<figcaption><b>Figure 1.</b> Noise robustness on TenVoices-FSC: accuracy when white noise is added to the test clips, for fine-tuned wav2vec 2.0 with and without noise augmentation and for Random Forest. Left: unseen speakers (band: range of the five folds). Right: seen speakers.</figcaption>
+</figure>
+
+
+<h2>6. Discussion</h2>
+<!--DISCUSSION-->
+
+<h2>7. Demo System</h2>
+<p>The inference tool <code>main.py</code> loads any saved model and recognises a WAV or MP3 file, the audio track of a video, or a microphone recording, printing the five most likely phrases with their confidence; with <code>--asr whisper</code> it also prints the transcript. The demo <code>app.py</code> is a Gradio page for the 50 TenVoices-FSC commands: the user records a command, sees the waveform before and after pre-processing, the recognised command and a bar chart of the top five. A transcript far from every phrase is reported as "not one of the 50 phrases".</p>
+<p>We checked the demo on three commands recorded by a team member on a laptop microphone, a voice and a room outside both datasets. Whisper recognised 3/3 of them, the SVM 0/3 and the linear probe 0/3. Three clips prove nothing statistically, but they point the same way as the measurements: models trained on ten studio voices transfer poorly to a new voice and microphone, while the general-purpose model does not depend on them. On the speed benchmark, fine-tuned wav2vec 2.0 needs 38.2 ms per clip on a laptop GPU and 74.9 ms on its CPU (378 MB), and Random Forest 13.7 ms, all fast enough for live use.</p>
+
+<h2>8. Conclusion and Future Work</h2>
+<!--CONCLUSION-->
+
+<h3>Reproducibility and contributions</h3>
+<p class="note">Code, subset lists, splits and every result file are in the project repository; the tables and numbers of this report are filled in from <code>results/</code> by <code>python -m support.report</code>, and <code>others/report_numbers.md</code> lists the source file of each. The work of each team member (tasks, runs, files and commits) is recorded in <code>contributions/</code>.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] S. Davis and P. Mermelstein, "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences," <i>IEEE Trans. Acoustics, Speech, and Signal Processing</i>, vol. 28, no. 4, pp. 357–366, 1980.</p>
+<p>[2] T. Cover and P. Hart, "Nearest neighbor pattern classification," <i>IEEE Trans. Information Theory</i>, vol. 13, no. 1, pp. 21–27, 1967.</p>
+<p>[3] C. Cortes and V. Vapnik, "Support-vector networks," <i>Machine Learning</i>, vol. 20, no. 3, pp. 273–297, 1995.</p>
+<p>[4] L. Breiman, "Random forests," <i>Machine Learning</i>, vol. 45, no. 1, pp. 5–32, 2001.</p>
+<p>[5] T. Chen and C. Guestrin, "XGBoost: A scalable tree boosting system," in <i>Proc. KDD</i>, 2016, pp. 785–794.</p>
+<p>[6] A. Baevski, Y. Zhou, A. Mohamed and M. Auli, "wav2vec 2.0: A framework for self-supervised learning of speech representations," in <i>NeurIPS</i>, 2020.</p>
+<p>[7] W.-N. Hsu, B. Bolte, Y.-H. H. Tsai, K. Lakhotia, R. Salakhutdinov and A. Mohamed, "HuBERT: Self-supervised speech representation learning by masked prediction of hidden units," <i>IEEE/ACM Trans. Audio, Speech, and Language Processing</i>, vol. 29, 2021.</p>
+<p>[8] S. Chen <i>et al.</i>, "WavLM: Large-scale self-supervised pre-training for full stack speech processing," <i>IEEE J. Selected Topics in Signal Processing</i>, vol. 16, 2022.</p>
+<p>[9] S. Yang <i>et al.</i>, "SUPERB: Speech processing Universal PERformance Benchmark," in <i>Proc. Interspeech</i>, 2021.</p>
+<p>[10] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey and I. Sutskever, "Robust speech recognition via large-scale weak supervision," in <i>Proc. ICML</i>, 2023.</p>
+<p>[11] P. Warden, "Speech Commands: A dataset for limited-vocabulary speech recognition," arXiv:1804.03209, 2018.</p>
+<p>[12] L. Lugosch, M. Ravanelli, P. Ignoto, V. S. Tomar and Y. Bengio, "Speech model pre-training for end-to-end spoken language understanding," in <i>Proc. Interspeech</i>, 2019.</p>
+<p>[13] G. Zhao, S. Sonsaat, A. Silpachai, I. Lucic, E. Chukharev-Hudilainen, J. Levis and R. Gutierrez-Osuna, "L2-ARCTIC: A non-native English speech corpus," in <i>Proc. Interspeech</i>, 2018, pp. 2783–2787.</p>
+<p>[14] S. Saeb, L. Lonini, A. Jayaraman, D. C. Mohr and K. P. Kording, "The need to approximate the use-case in clinical machine learning," <i>GigaScience</i>, vol. 6, no. 5, 2017.</p>
+<p>[15] T. G. Dietterich, "Approximate statistical tests for comparing supervised classification learning algorithms," <i>Neural Computation</i>, vol. 10, no. 7, pp. 1895–1923, 1998.</p>
+<p>[16] Q. McNemar, "Note on the sampling error of the difference between correlated proportions or percentages," <i>Psychometrika</i>, vol. 12, no. 2, pp. 153–157, 1947.</p>
+<p>[17] B. Efron, "Bootstrap methods: Another look at the jackknife," <i>The Annals of Statistics</i>, vol. 7, no. 1, pp. 1–26, 1979.</p>
+<p>[18] T. Gebru <i>et al.</i>, "Datasheets for datasets," <i>Communications of the ACM</i>, vol. 64, no. 12, pp. 86–92, 2021.</p>
+</div>
+
+</div>
+</body>
+</html>
