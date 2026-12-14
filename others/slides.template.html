@@ -53,6 +53,9 @@
   img.fig{display:block;max-width:100%;border-radius:10px;background:#fff}
   .src{position:absolute;left:72px;bottom:26px;font:13px var(--mono);color:var(--dim)}
   .num{position:absolute;right:48px;bottom:24px;font:13px var(--mono);color:var(--dim)}
+  /* Footer of every slide: group number and the names of all members (course manual) */
+  section::after{content:"Group {{course:group}}  \00B7  Tanvir Ahmed  \00B7  Md. Shahriar Rakib Rabbi  \00B7  Mahir Ahmed  \00B7  Shafil Ahmed";
+    position:absolute;left:0;right:0;bottom:6px;text-align:center;font:12px var(--mono);color:var(--mut);letter-spacing:.04em}
   .stage{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .stage .card b{display:block;font:700 15px var(--mono);color:var(--amber);margin-bottom:8px}
   .stage .card p{font-size:18px}

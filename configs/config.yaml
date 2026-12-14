@@ -26,7 +26,7 @@ result_folders:
 # The course (first-page header of the report, footer of every slide, README table).
 # Fill these in once; a value left null is shown as TBD.
 course:
-  code: null                     # course code, e.g. as on the course outline
+  code: CSE445                   # as on the title slide
   section: null
   group: null                    # project group number
   instructor: null

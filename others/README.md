@@ -44,7 +44,7 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
 | `fsc:xgboost:unseen:accuracy` | 16.9% | `results/M2_rabbi/xgboost/fsc/summary.json` |
-| `fsc:knn:unseen:accuracy` | TBD | not merged yet |
+| `fsc:knn:unseen:accuracy` | 7.5% | `results/M3_mahir/knn/fsc/summary.json` |
 | `fsc:random_forest:unseen:accuracy` | 20.9% | `results/M1_tanvir/random_forest/fsc/summary.json` |
 | `fsc:w2v2_3ep:unseen:accuracy` | TBD | not merged yet |
 | `fsc:w2v2_8ep_noise:unseen:accuracy` | 21.0% | `results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json` |
@@ -81,6 +81,7 @@ Large media (the video, high-resolution exports) are attached to the GitHub Rele
 | Placeholder | Value | Source |
 |---|---|---|
 | `fsc:svm:unseen:accuracy` | 22.3% | `results/M4_shafil/svm/fsc/summary.json` |
+| `course:group` | TBD | not merged yet |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
 | `fsc:w2v2_probe:unseen:accuracy` | 60.5% | `results/M4_shafil/w2v2_probe/fsc/summary.json` |
 | `fsc:w2v2_15ep_noise:unseen:accuracy` | 88.5% | `results/M1_tanvir/w2v2_15ep_noise/fsc/summary.json` |

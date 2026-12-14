@@ -27,3 +27,6 @@ accelerate==1.15.0
 
 # Demo app
 gradio==6.29.1
+
+# Final presentation as a PowerPoint file (support/slides_pptx.py)
+python-pptx==1.0.2

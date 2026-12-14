@@ -7,7 +7,8 @@ so no number is ever typed by hand and every one can be traced to its file:
   or on the ``random`` split, as a percentage; ``macro_f1`` is shown as 0.000;
 - ``{{fsc:noise:w2v2_15ep_noise:5}}``: unseen-speaker accuracy at 5 dB SNR (``clean`` too);
 - ``{{fsc:wer:whisper_small}}``: Whisper's word error rate on the unseen-speaker folds;
-- ``{{demo:whisper_small}}``: correct / total in the live check of my own voice.
+- ``{{demo:whisper_small}}``: correct / total in the live check of my own voice;
+- ``{{course:group}}``, ``{{course:code}}``: the course details of the config (slide footer).
 
 A placeholder whose run is not merged yet becomes ``TBD``.
 
@@ -55,6 +56,9 @@ def collect_values(results: str | Path | None = None) -> dict[str, tuple[str, st
     if results is not None:
         cfg["paths"]["results"] = str(Path(results).resolve())
     values: dict[str, tuple[str, str]] = {}
+    for key, value in (cfg.get("course") or {}).items():   # {{course:group}} in the slide footer
+        if value not in (None, ""):
+            values[f"course:{key}"] = (str(value), "configs/config.yaml")
 
     for run in list_runs(None, cfg).itertuples():
         path = Path(run.path) / "summary.json"
