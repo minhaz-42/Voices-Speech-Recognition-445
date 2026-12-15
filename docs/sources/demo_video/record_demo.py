@@ -1,14 +1,20 @@
 """Record the Earshot demo site (``python app.py``) as a captioned one-minute screen video (T27).
 
-Drives the real site in Chrome with Playwright. It presses six of the real voices the site
-offers (``outputs/real_voices``, see ``get_real_voices.py``): five people speaking a command in
+Drives the real site in Chrome with Playwright. It presses four of the real voices the site
+offers (``outputs/real_voices``, see ``get_real_voices.py``): three people speaking a command in
 English and one speaking German. For each, the site plays the voice and shows the command it
 detected, the language it heard and the answer of each recogniser. Then the session table, the
-signal panels and the results chart. Captions in plain words replace narration. The script
-writes the raw browser video and ``events.json`` (when each voice was pressed and answered);
-``edit_demo.py`` then lays the voices on the soundtrack, so each one is heard while it is shown.
+signal panels and the results chart. A voice-over explains each step in plain words, with the
+same words as captions. The script writes the raw browser video and ``events.json`` (when each
+voice was pressed and answered and when each line of the voice-over starts); ``edit_demo.py``
+then lays the voices and the voice-over on the soundtrack.
 
-The six voices are examples: they were chosen among the clips whose command Whisper finds and
+The voice-over is a computer voice (macOS ``say``, voice ``NARRATOR``); it never speaks while one
+of the real voices is heard. To narrate it yourselves, record each line listed in
+``<output folder>/narration/lines.json`` as ``<number>.wav`` into a folder and pass that folder
+as the fifth argument: those recordings are used instead, and the video is paced to them.
+
+The four voices are examples: they were chosen among the clips whose command Whisper finds and
 whose language it names with confidence. What every recogniser answers for all the clips,
 right or wrong, is in ``results/demo_voices/real_voices.csv``, and the last caption says so.
 
@@ -23,7 +29,8 @@ Needs Playwright, which is not in requirements.txt (only this script uses it)::
     python docs/sources/demo_video/get_real_voices.py outputs/real_voices      # the real voices
     python app.py --check-list outputs/real_voices/clips.csv --whisper --out results/demo_voices/real_voices.csv
     python app.py --port 7863                                            # in another terminal
-    python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/real_voices
+    python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/real_voices \
+        [results/demo_voices/real_voices.csv [folder with your own narration]]
     python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/real_voices others/demo_video.mp4
 
 Chrome must be installed. It runs as a normal window placed off-screen, because headless
@@ -33,17 +40,23 @@ added by ``edit_demo.py``).
 
 import csv
 import json
+import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
 
+import soundfile as sf
 from playwright.sync_api import sync_playwright
 
 URL, OUT, CLIPS = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 CHECK = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("results/demo_voices/real_voices.csv")
+OWN_NARRATION = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 W, H, BAND = 1440, 900, 92          # recorded larger and scaled to 1280x800; the caption band takes the bottom
-SHOWN = ["voice-1", "voice-2", "voice-4", "voice-5", "voice-7", "voice-15"]   # `name` in clips.csv
-HOLD = 2.5                          # seconds each answer stays on screen
+SHOWN = ["voice-1", "voice-2", "voice-5", "voice-15"]   # `name` in clips.csv
+HOLD = 2.0                          # seconds each answer stays on screen at least
+NARRATOR, RATE = "Samantha", 182    # the macOS voice of the voice-over and its words per minute
+PAUSE = 0.35                        # seconds of quiet after each line of the voice-over
 SURE = 0.5                          # as in support/web/app.js: below this the site calls the language unclear
 
 SETUP_JS = """
@@ -75,6 +88,40 @@ def language_of(code: str) -> str:
     return LANGUAGES.get(code, code).title()
 
 
+class Narration:
+    """The voice-over: one sound file per line, made before the recording starts."""
+
+    def __init__(self, folder: Path, own: Path | None = None):
+        self.folder, self.own, self.lines = folder, own, []
+        folder.mkdir(parents=True, exist_ok=True)
+
+    def add(self, text: str) -> int:
+        """Prepare one line; returns its number. Your own ``<number>.wav`` is used if it exists."""
+        number = len(self.lines) + 1
+        target = self.folder / f"{number:02d}.wav"
+        own = self.own / f"{number:02d}.wav" if self.own else None
+        if own is not None and own.exists():
+            shutil.copyfile(own, target)
+        elif shutil.which("say"):
+            subprocess.run(["say", "-v", NARRATOR, "-r", str(RATE), "-o", str(target), "--data-format=LEI16@44100", text],
+                           check=True)
+        else:
+            raise SystemExit("the voice-over needs macOS `say`, or your own recordings (see the top of this file)")
+        self.lines.append({"number": number, "text": text, "file": target.name, "seconds": round(sf.info(target).duration, 3)})
+        return number
+
+    def seconds(self, number: int) -> float:
+        return self.lines[number - 1]["seconds"]
+
+    def save(self) -> None:
+        (self.folder / "lines.json").write_text(json.dumps(self.lines, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def spoken_number(text: str) -> str:
+    """``"92.8%"`` -> ``"92.8 percent"``, for the voice-over."""
+    return text.replace("%", " percent")
+
+
 def main() -> None:
     with open(CLIPS / "clips.csv", encoding="utf-8") as handle:
         listed = {row["name"]: row for row in csv.DictReader(handle)}
@@ -104,6 +151,37 @@ def main() -> None:
         if meta["whisper"]["status"] != "ready":
             raise SystemExit("Whisper is not ready yet: wait until the site shows it as ready.")
         accuracy = {r["run"]: f"{100 * r['unseen']:.1f}%" for r in meta["results"] if r["unseen"] is not None}
+
+        # the voice-over, written from the same files as the captions; made before the recording is used
+        voice = Narration(OUT / "narration", OWN_NARRATION)
+        line = {"intro": voice.add("This is Earshot. It listens to a voice, and tells which of fifty smart home commands was said."),
+                "people": voice.add("The voices are real people. None of them is in our training data.")}
+        for index, clip in enumerate(clips):
+            saved = expected[(clip["file"], "whisper_small")]
+            said = saved["text"]                                    # the command the check found (compared on screen below)
+            person = clip["voice"].split(",")[0].lower()
+            if clip.get("mode") == "any":
+                line[f"pre{index}"] = voice.add(f"And a {clip['language']} speaker.")
+                line[f"post{index}"] = voice.add(f"Earshot hears {clip['language']}, translates it, and detects: {said}.")
+            else:
+                line[f"pre{index}"] = voice.add(f"A {person} says:" if index == 0 else f"A {person}:" if index == 1 else f"Another {person}:")
+                line[f"post{index}"] = voice.add(f"Earshot hears English, and detects: {said}." if index == 0 else f"Detected: {said}.")
+        line["log"] = voice.add("Here is every voice, with what Whisper wrote down.")
+        line["signal"] = voice.add("The models receive the sound wave, its spectrogram, and M F C C features.")
+        line["results"] = voice.add(
+            f"On speakers never heard in training: Whisper, {spoken_number(accuracy.get('whisper_small', ''))}. "
+            f"Our wave to vec, {accuracy.get('w2v2_15ep', '').rstrip('%')}. "
+            f"Random Forest, {accuracy.get('random_forest', '').rstrip('%')}.")
+        line["end"] = voice.add("The code and every result are on GitHub.")
+        voice.save()
+        events["narration"] = []
+
+        def speak(key: str, at_least: float = 0.0) -> None:
+            """Start a line of the voice-over now and wait until it has been said."""
+            number = line[key]
+            events["narration"].append({"file": f"narration/{number:02d}.wav", "at": now()})
+            page.wait_for_timeout(int(1000 * max(at_least, voice.seconds(number) + PAUSE)))
+
         page.evaluate(SETUP_JS)
         page.wait_for_timeout(1400)
         cap = lambda html: page.evaluate("(h) => { document.getElementById('demo-caption').innerHTML = `<div>${h}</div>`; }", html)
@@ -112,9 +190,9 @@ def main() -> None:
             "([s, g]) => window.scrollTo({top: document.querySelector(s).getBoundingClientRect().top + window.scrollY - g,"
             " behavior: 'instant'})", [selector, gap])
 
-        def play(clip: dict, intro: str) -> None:
+        def play(clip: dict, intro: str, index: int) -> None:
             cap(intro)
-            page.wait_for_timeout(600)
+            speak(f"pre{index}", 0.6)                    # the voice-over stops before the real voice starts
             before = page.locator("#log-body tr").count()
             pressed = now()
             page.evaluate("(n) => document.querySelector(`.sample[data-name=\"${n}\"]`).click()", clip["name"])
@@ -135,49 +213,54 @@ def main() -> None:
             if language != should:
                 differences.append(f"{clip['file']}: the site hears {language}, {CHECK.name} has {should}")
             command = page.inner_text("#phrase")
+            if command != saved.get("text"):
+                differences.append(f"{clip['file']}: the site detects {command}, the voice-over says {saved.get('text')}")
             if clip.get("mode") == "any":
                 cap(f"Earshot hears <b>{language}</b>, translates it and detects <b>&ldquo;{command}&rdquo;</b>")
             else:
                 cap(f"Earshot hears <b>{language}</b> and detects <b>&ldquo;{command}&rdquo;</b>")
-            page.wait_for_timeout(int(HOLD * 1000))
+            page.wait_for_timeout(250)
+            speak(f"post{index}", HOLD)
 
         events["start"] = now()
         cap("<b>Earshot</b> listens to a voice and tells which of <b>50 smart-home commands</b> was said")
-        page.wait_for_timeout(4200)
+        page.wait_for_timeout(300)
+        speak("intro", 3.5)
 
         page.evaluate("document.body.classList.add('demo-studio')")
         scroll("#try", 10)
         cap("The voices are <b>real people</b>, not our team and not from our training data<br>"
             "<span>Recordings: SLURP dataset and Tatoeba (CC BY-NC 4.0)</span>")
-        page.wait_for_timeout(2600)
+        speak("people", 2.4)
 
-        for number, clip in enumerate(clips, start=1):
+        for index, clip in enumerate(clips):
             if clip.get("mode") == "any":
-                play(clip, f"Real voice {number}, in <b>{clip['language']}</b>: &ldquo;{clip['spoken']}&rdquo; "
-                           f"<span>= {clip['meaning']}</span>")
+                play(clip, f"Real voice {index + 1}, in <b>{clip['language']}</b>: &ldquo;{clip['spoken']}&rdquo; "
+                           f"<span>= {clip['meaning']}</span>", index)
             else:
                 who = clip["voice"].split(",")[0].lower()
-                play(clip, f"Real voice {number} &middot; a {who} says: <b>&ldquo;{clip['spoken']}&rdquo;</b>")
+                play(clip, f"Real voice {index + 1} &middot; a {who} says: <b>&ldquo;{clip['spoken']}&rdquo;</b>", index)
 
         page.evaluate("document.body.classList.remove('demo-studio')")
         cap("Every voice of this video: what was said, the language heard, what Whisper wrote down, the command")
         scroll("#log", 84)
-        page.wait_for_timeout(3600)
+        speak("log", 3.0)
 
         cap("What the recognisers receive: the sound wave, its spectrogram and the MFCC features")
         scroll("#signal", 76)
-        page.wait_for_timeout(2700)
+        speak("signal", 2.6)
 
         cap(f"On speakers never heard in training: Whisper <b>{accuracy.get('whisper_small', 'TBD')}</b>, our fine-tuned "
             f"wav2vec&nbsp;2.0 <b>{accuracy.get('w2v2_15ep', 'TBD')}</b>, Random Forest <b>{accuracy.get('random_forest', 'TBD')}</b>")
         scroll("#results", 76)
-        page.wait_for_timeout(4200)
+        speak("results", 4.0)
 
         n_clips = len({row["file"] for row in rows})
         cap("<b>github.com/minhaz-42/Voices-Speech-Recognition-445</b><br>"
             f"<span>code, results of every model, and every answer for all {n_clips} real clips "
             "(results/demo_voices/real_voices.csv)</span>")
-        page.wait_for_timeout(3600)
+        speak("end", 3.0)
+        page.wait_for_timeout(600)
         events["end"] = now()
         video = page.video
         ctx.close()

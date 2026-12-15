@@ -1,20 +1,25 @@
 # Demo video: how it is made (T27, one minute)
 
-`others/demo_video.mp4` (53 s, 1280×800, 1.4 MB, with sound) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
+`others/demo_video.mp4` (59.5 s, 1280×800, 1.8 MB, with a voice-over) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
 
 ## What the video shows
 
-| Time | On screen | Caption |
+| Time | On screen | Voice-over (the caption says the same in short) |
 |---|---|---|
-| 0–4 s | Start page: the headline and the three steps (a voice speaks, three recognisers listen, the command appears) | Earshot listens to a voice and tells which of 50 smart-home commands was said |
-| 4–7 s | The three numbered panels: 1 the voices, 2 what Earshot heard, 3 what each recogniser answered | The voices are real people, not our team and not from our training data; where the recordings come from |
-| 7–33 s | Five real people, one English command each. The voice is heard, then the detected command appears in large type, with the language heard, Whisper's transcript and the answer of each recogniser | Who speaks and what they say; then the language Earshot hears and the command it detects |
-| 33–38 s | A real German voice ("Drehe bitte die Lautstärke herunter"). The site names the language, shows Whisper's English translation and the command | The sentence and its meaning; then that Earshot hears German, translates it and detects the command |
-| 38–42 s | The table "Voices in this session": every clip, what was said, the language heard, what Whisper wrote down, the detected command | Every voice of this video |
-| 42–45 s | Waveform, log-mel spectrogram and MFCCs of the last clip | What the recognisers receive |
-| 45–53 s | Accuracy of every run on unseen speakers | Whisper, fine-tuned wav2vec 2.0 and Random Forest on unseen speakers; then the repository address and where every answer for all real clips is kept |
+| 0–6 s | Start page: the headline and the three steps (a voice speaks, three recognisers listen, the command appears) | "This is Earshot. It listens to a voice, and tells which of fifty smart home commands was said." |
+| 6–9 s | The three numbered panels: 1 the voices, 2 what Earshot heard, 3 what each recogniser answered | "The voices are real people. None of them is in our training data." |
+| 9–27 s | Three real people, one English command each. The voice-over announces the speaker, the real voice is heard, then the detected command appears in large type, with the language heard, Whisper's transcript and the answer of each recogniser | "A man says:" … "Earshot hears English, and detects: turn the lights on." Then "A woman:" and "Another woman:", each followed by "Detected: …" |
+| 27–36 s | A real German voice ("Drehe bitte die Lautstärke herunter"). The site names the language, shows Whisper's English translation and the command | "And a German speaker." … "Earshot hears German, translates it, and detects: turn down the volume." |
+| 36–39 s | The table "Voices in this session": every clip, what was said, the language heard, what Whisper wrote down, the detected command | "Here is every voice, with what Whisper wrote down." |
+| 39–44 s | Waveform, log-mel spectrogram and MFCCs of the last clip | "The models receive the sound wave, its spectrogram, and MFCC features." |
+| 44–54 s | Accuracy of every run on unseen speakers | The accuracy of Whisper, our wav2vec 2.0 and Random Forest on speakers never heard in training |
+| 54–59.5 s | Same chart; the repository address and where every answer for all real clips is kept | "The code and every result are on GitHub." |
 
-Every voice is heard on the soundtrack while the site shows it as speaking.
+## The voice-over
+
+- The voice-over is a **computer voice** (the macOS voice "Samantha", made with `say`); the voices that are tested are real people. It never speaks while a real voice is heard: `record_demo.py` waits for each line to end before it presses a voice, and starts the next line only after the answer is on screen.
+- Its text is written by `record_demo.py` from the same files as the captions (the commands from the clip check, the accuracies from `results/`), and the script stops if the site shows a different command than the voice-over is about to say.
+- **To narrate it yourselves:** run `record_demo.py` once; `outputs/demo_video/narration/lines.json` lists the 14 lines with their numbers. Record each line as `01.wav`, `02.wav`, … into one folder, then run `record_demo.py … results/demo_voices/real_voices.csv <that folder>` and `edit_demo.py` again: your recordings are used and the video is paced to them. `edit_demo.py` fills the video up to 59.5 s and refuses to make one longer than a minute, so keep the lines short.
 
 ## What is real
 
@@ -28,7 +33,7 @@ Every voice is heard on the soundtrack while the site shows it as speaking.
 
 ## What is selected
 
-The site offers twelve of the fifteen clips as examples (all nine English voices and three of the other languages), and the video shows six of those. They were **chosen after the check**, among the clips whose command Whisper finds and whose language it names with confidence, so the video shows the system working; it is not a sample of how often it works. That is measured elsewhere: on the two datasets (the results chart at the end of the video), and for these clips in the table below.
+The site offers twelve of the fifteen clips as examples (all nine English voices and three of the other languages), and the video shows four of those. They were **chosen after the check**, among the clips whose command Whisper finds and whose language it names with confidence, so the video shows the system working; it is not a sample of how often it works. That is measured elsewhere: on the two datasets (the results chart at the end of the video), and for these clips in the table below.
 
 ## What the real voices show
 
@@ -63,7 +68,7 @@ python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/real_voic
 python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/earshot.png   # the picture in the report, slides and README
 ```
 
-Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`; how long each answer stays is `HOLD`. Keep the result under 60 s.
+Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`; the voice and speed of the voice-over are `NARRATOR` and `RATE` there, and the length the video is filled up to is `LENGTH` in `edit_demo.py`.
 
 ## Other voices
 
