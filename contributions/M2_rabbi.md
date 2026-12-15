@@ -35,6 +35,7 @@ Unseen speakers: speaker-independent 5-fold cross-validation (the headline). Ran
 | wav2vec 2.0, 8 epochs + noise | TenVoices-FSC | 21.0% | 0.198 | 40.5% | 0.287 | [summary.json](../results/M2_rabbi/w2v2_8ep_noise/fsc/summary.json) |
 | wav2vec 2.0, 8 epochs + noise | TenVoices-L2 | 13.4% | 0.088 | 14.0% | 0.074 | [summary.json](../results/M2_rabbi/w2v2_8ep_noise/l2arctic/summary.json) |
 | WavLM Base+, 15 epochs + noise | TenVoices-FSC | 33.6% | 0.354 | 39.0% | 0.332 | [summary.json](../results/M2_rabbi/wavlm_15ep_noise/fsc/summary.json) |
+| WavLM Base+, 15 epochs + noise | TenVoices-L2 | 83.6% | 0.844 | 70.0% | 0.672 | [summary.json](../results/M2_rabbi/wavlm_15ep_noise/l2arctic/summary.json) |
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 Every number on this page is read from the run's files in [results/](../../results/). **Unseen speakers:** speaker-independent 5-fold cross-validation, each fold tests speakers never heard in training (the headline). **Random split:** 80 / 20, the test speakers were also heard in training.
 
-Runs: [k-NN, TenVoices-FSC](#k-nn--tenvoices-fsc) · [k-NN, TenVoices-L2](#k-nn--tenvoices-l2) · [wav2vec 2.0, 3 epochs, TenVoices-FSC](#wav2vec-20-3-epochs--tenvoices-fsc) · [wav2vec 2.0, 3 epochs, TenVoices-L2](#wav2vec-20-3-epochs--tenvoices-l2)
+Runs: [k-NN, TenVoices-FSC](#k-nn--tenvoices-fsc) · [k-NN, TenVoices-L2](#k-nn--tenvoices-l2) · [wav2vec 2.0, 3 epochs, TenVoices-FSC](#wav2vec-20-3-epochs--tenvoices-fsc) · [wav2vec 2.0, 3 epochs, TenVoices-L2](#wav2vec-20-3-epochs--tenvoices-l2) · [HuBERT Base, 15 epochs + noise, TenVoices-FSC](#hubert-base-15-epochs--noise--tenvoices-fsc) · [HuBERT Base, 15 epochs + noise, TenVoices-L2](#hubert-base-15-epochs--noise--tenvoices-l2)
 
 ## k-NN · TenVoices-FSC
 
@@ -155,6 +155,82 @@ Accuracy per test speaker (each speaker scored by the fold that held it out):
 Confusion matrices (unseen-speaker folds · random split):
 
 <img src="../../results/M3_mahir/figures/confusion/w2v2_3ep_l2arctic_folds.png" alt="w2v2_3ep_l2arctic_folds" width="420"> <img src="../../results/M3_mahir/figures/confusion/w2v2_3ep_l2arctic_random.png" alt="w2v2_3ep_l2arctic_random" width="420">
+
+## HuBERT Base, 15 epochs + noise · TenVoices-FSC
+
+| | |
+|---|---|
+| **Model** | `facebook/hubert-base-ls960`, fine-tuned for 15 epochs |
+| **How** | white noise added to 50% of the training clips at 5–30 dB SNR; learning rate 3e-05, batch 4 × 2 accumulation steps, 10% warm-up, feature encoder frozen; the epoch with the best validation accuracy is kept; trained on `mps`. |
+| **Data** | random split 720 / 80 / 200; each fold 700 / 100 / 200 (train / validation / test clips) |
+| **Run folder** | [results/M3_mahir/hubert_15ep_noise/fsc/](../../results/M3_mahir/hubert_15ep_noise/fsc/) |
+
+| Split | Test clips | Accuracy | Macro F1 | Kept | Validation accuracy |
+|---|---:|---:|---:|---|---:|
+| Random split (seen speakers) | 200 | 54.5% | 0.477 | epoch 13 | 53.8% |
+| Fold 1 | 200 | 39.5% | 0.333 | epoch 14 | 41.0% |
+| Fold 2 | 200 | 55.0% | 0.508 | epoch 15 | 56.0% |
+| Fold 3 | 200 | 68.0% | 0.630 | epoch 13 | 63.0% |
+| Fold 4 | 200 | 47.5% | 0.403 | epoch 14 | 48.0% |
+| Fold 5 | 200 | 63.5% | 0.560 | epoch 15 | 66.0% |
+| **All folds (unseen speakers)** | 1000 | **54.7%** | **0.524** | fold mean 54.7% ± 11.6 | |
+
+Accuracy per test speaker (each speaker scored by the fold that held it out):
+
+| Speaker | Test clips | Correct | Accuracy |
+|---|---:|---:|---:|
+| `2ojo7YRL7Gck83Z3` | 100 | 65 | 65.0% |
+| `7B4XmNppyrCK977p` | 100 | 60 | 60.0% |
+| `7NqqnAOPVVSKnxyv` | 100 | 66 | 66.0% |
+| `9EWlVBQo9rtqRYdy` | 100 | 49 | 49.0% |
+| `M4ybygBlWqImBn9oZ` | 100 | 46 | 46.0% |
+| `NgXwdx5KkZI5GRWa` | 100 | 50 | 50.0% |
+| `R3mexpM2YAtdPbL7` | 100 | 70 | 70.0% |
+| `W4XOzzNEbrtZz4dW` | 100 | 38 | 38.0% |
+| `k5bqyxx2lzIbrlg9` | 100 | 62 | 62.0% |
+| `zZezMeg5XvcbRdg3` | 100 | 41 | 41.0% |
+
+Confusion matrices (unseen-speaker folds · random split):
+
+<img src="../../results/M3_mahir/figures/confusion/hubert_15ep_noise_fsc_folds.png" alt="hubert_15ep_noise_fsc_folds" width="420"> <img src="../../results/M3_mahir/figures/confusion/hubert_15ep_noise_fsc_random.png" alt="hubert_15ep_noise_fsc_random" width="420">
+
+## HuBERT Base, 15 epochs + noise · TenVoices-L2
+
+| | |
+|---|---|
+| **Model** | `facebook/hubert-base-ls960`, fine-tuned for 15 epochs |
+| **How** | white noise added to 50% of the training clips at 5–30 dB SNR; learning rate 3e-05, batch 4 × 2 accumulation steps, 10% warm-up, feature encoder frozen; the epoch with the best validation accuracy is kept; trained on `mps`. |
+| **Data** | random split 360 / 40 / 100; each fold 350 / 50 / 100 (train / validation / test clips) |
+| **Run folder** | [results/M3_mahir/hubert_15ep_noise/l2arctic/](../../results/M3_mahir/hubert_15ep_noise/l2arctic/) |
+
+| Split | Test clips | Accuracy | Macro F1 | Kept | Validation accuracy |
+|---|---:|---:|---:|---|---:|
+| Random split (seen speakers) | 100 | 30.0% | 0.230 | epoch 14 | 20.0% |
+| Fold 1 | 100 | 41.0% | 0.332 | epoch 14 | 32.0% |
+| Fold 2 | 100 | 29.0% | 0.230 | epoch 12 | 38.0% |
+| Fold 3 | 100 | 13.0% | 0.059 | epoch 8 | 24.0% |
+| Fold 4 | 100 | 23.0% | 0.146 | epoch 13 | 24.0% |
+| Fold 5 | 100 | 29.0% | 0.222 | epoch 15 | 38.0% |
+| **All folds (unseen speakers)** | 500 | **27.0%** | **0.221** | fold mean 27.0% ± 10.2 | |
+
+Accuracy per test speaker (each speaker scored by the fold that held it out):
+
+| Speaker | Test clips | Correct | Accuracy |
+|---|---:|---:|---:|
+| `ASI` | 50 | 20 | 40.0% |
+| `BWC` | 50 | 17 | 34.0% |
+| `EBVS` | 50 | 4 | 8.0% |
+| `HJK` | 50 | 7 | 14.0% |
+| `HQTV` | 50 | 10 | 20.0% |
+| `LXC` | 50 | 12 | 24.0% |
+| `NJS` | 50 | 9 | 18.0% |
+| `PNV` | 50 | 19 | 38.0% |
+| `TNI` | 50 | 21 | 42.0% |
+| `YKWK` | 50 | 16 | 32.0% |
+
+Confusion matrices (unseen-speaker folds · random split):
+
+<img src="../../results/M3_mahir/figures/confusion/hubert_15ep_noise_l2arctic_folds.png" alt="hubert_15ep_noise_l2arctic_folds" width="420"> <img src="../../results/M3_mahir/figures/confusion/hubert_15ep_noise_l2arctic_random.png" alt="hubert_15ep_noise_l2arctic_random" width="420">
 
 ---
 
