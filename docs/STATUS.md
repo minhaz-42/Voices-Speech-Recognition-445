@@ -5,9 +5,9 @@
 
 **Nobody waits for anyone.** Every member task below depends only on work that is already merged (shared code ✅, TenVoices-FSC subsets and splits ✅) or on the member's own earlier tasks. Work that needs everyone's results is split: members write and test the code; the lead runs it once on all merged results at the end (T24). TenVoices-L2 is prepared and run by the lead (T47).
 
-**Current phase:** finishing: the remaining runs, the analysis code, then aggregation, report and submission.
-**Next up:** M3 · Mahir's tasks (T10, T33, T37, T13, T17, T45, T20, T34, T40) are being completed by Tanvir, as Mahir is unavailable · M1 · Tanvir: every model on TenVoices-L2 (T47), final aggregation (T24), report (T25), submission (T28). (M2 Rabbi and M4 Shafil: all tasks completed and merged).
-**Last updated:** 2026-12-14 by Tanvir Ahmed (M1)
+**Current phase:** complete: every run on both datasets is in `results/`, the analysis is run on all of them, and the report, presentations and demo video are in `others/`. Feature freeze (T24) on 2026-12-15, tagged `v1.0`.
+**Next up:** 👤 the team submits (T28): the five files in `others/` and the repository link; every member rehearses their part of the presentation (`docs/sources/README.md`). No task is open.
+**Last updated:** 2026-12-15 by Tanvir Ahmed (M1)
 
 ## 👥 Team
 
@@ -92,15 +92,15 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 | T49 | **Figures beyond confusion matrices:** `support/figures.py` draws, from the result files only, seen vs unseen speakers, fine-tuning curves, noise robustness, accuracy per speaker, confidence (right vs wrong, rejecting uncertain answers), speed vs accuracy and Whisper's errors → `results/M1_tanvir/figures/` (gallery: `results/M1_tanvir/README.md`) | T48 | ✅ | Tanvir · 2026-10-17 |
 | T50 | **One page per member for the faculty:** `support/contributions.py` writes `contributions/README.md` and `contributions/<slot>_<name>.md` from the repository: tasks and status (this board), results (`summary.json` of each run), files created or changed and every commit (git history of `main`); plus `<slot>_<name>_runs.md`: each run's model, training settings, data sizes, every split, accuracy per speaker and confusion matrices; team in `team` of the config; rerun after every merge | — | ✅ | Tanvir · 2026-10-23 |
 | T51 | **One results folder per member:** Rabbi's runs → `results/M2_rabbi/`, Shafil's → `results/M4_shafil/`, Mahir's go to `results/M3_mahir/`, like `results/M1_tanvir/` (`result_folders` in the config; confusion matrices in `<folder>/figures/confusion/`, figures by `python -m support.figures --folder <folder>`); each folder has a `README.md` and a generated `RUNS.md` with every run in detail | T48, T50 | ✅ | Tanvir · 2026-10-23 |
-| T47 | **TenVoices-L2:** data from a free copy of L2-ARCTIC (no form) ✅: 10 speakers × 50 sentences = 500 clips, QC 500 / 500, splits (each fold holds out one first language); Random Forest ✅; Whisper ✅ (WER 0.100 vs 0.039 on FSC); next: the wav2vec 2.0 runs and every merged model on L2; H5 | — | 🟡 data ✅ | Tanvir · 2026-10-17 (data) |
+| T47 | **TenVoices-L2:** data from a free copy of L2-ARCTIC (no form): 10 speakers × 50 sentences = 500 clips, QC 500 / 500, splits (each fold holds out one first language); **all 13 models run on it** (unseen speakers: Whisper 0.996, WavLM 0.836, wav2vec 2.0 15 epochs 0.800, linear probe 0.620, wav2vec 2.0 15 epochs + noise 0.308, HuBERT 0.270, Random Forest 0.170); noise tests of Random Forest and both 15-epoch wav2vec 2.0 runs; H1–H5 decided on it | — | ✅ | Tanvir · 2026-10-17 (data) … 2026-12-15 (runs) |
 
 ### At the end (needs everyone's merged work)
 
 | ID | Task (→ done when) | Owner | Depends on | Status | Done by · date |
 |---|---|---|---|---|---|
-| T24 | Run T20 (results table), T40 (hypotheses), T34 (errors) and T23's figure command on all merged results; clean-environment reproducibility check → **feature freeze** | M1 | all runs, T20, T23, T34, T40, T47 | ⬜ | |
-| T25 | Final report (paper format, ~8 pages) and README with real results, using the T37 / T38 literature notes | M1 | T24 | ⬜ | |
-| T28 | 👤 Final checklist (every number matches `results/`), regenerate poster and slides (T27 command), tag `v1.0`, submit | all | T25, T26, T27 | ⬜ | |
+| T24 | Run T20 (results table), T40 (hypotheses), T34 (errors) and T23's figure command on all merged results; clean-environment reproducibility check → **feature freeze** | M1 | all runs, T20, T23, T34, T40, T47 | ✅ | Tanvir · 2026-12-15 |
+| T25 | Final report (paper format, exactly 8 pages, `others/final_report.pdf`) and README with real results, using the T37 / T38 literature notes; project update report (`others/update_report.pdf`, 2 pages) | M1 | T24 | ✅ | Tanvir · 2026-12-15 |
+| T28 | Final checklist (every number matches `results/`) ✅, poster and slides regenerated (T27 command) ✅, tag `v1.0` ✅; 👤 submit (the team) | all | T25, T26, T27 | ✅ · 👤 submit | Tanvir · 2026-12-15 |
 
 ### ✅ Done
 
@@ -122,6 +122,15 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 | T02, T04–T07, T31, T32 | Recorder, pilot, recording sessions, recording QC | We use published datasets (2026-10-17) |
 
 ## 📝 Handoff Log (newest first)
+
+### 2026-12-15 · Tanvir Ahmed (M1) · all runs finished; final aggregation, report and feature freeze (T45, T47, T24, T25, T28)
+
+- **Every run is in:** 13 model settings × 2 datasets = 26 runs, each on the random split and the 5 speaker-independent folds. The last ones: HuBERT on FSC (T45, the last M3 task: 0.545 seen / 0.547 unseen speakers) and, on TenVoices-L2 (T47, random split / unseen speakers): wav2vec 2.0 3 epochs 0.030 / 0.044, 8 epochs + noise 0.140 / 0.134, 15 epochs + noise 0.520 / 0.308, 15 epochs without noise 0.790 / 0.800, WavLM 0.700 / 0.836, HuBERT 0.300 / 0.270. Noise tests on L2 for both 15-epoch runs (`results/M1_tanvir/noise/`).
+- **Final verdicts (`results/hypotheses.csv`):** H1 holds on TenVoices-FSC only (on L2 the gain over the best MFCC model is 13.8 points, significant but below the 20 required); H2 holds on neither dataset; H3 holds on neither (noise training helps at 10 and 5 dB but costs 4.3 points on clean FSC audio and 49.2 on L2, more than the 2 allowed); H4 holds on neither; H5 holds (p = 0.003). The criteria frozen on 2026-10-17 were not changed.
+- **Not predicted, and reported as measured:** on TenVoices-L2 the noise-trained wav2vec 2.0 (0.308) is far below the same model without noise (0.800) and below WavLM with the same noise recipe (0.836), while on FSC WavLM (0.336) is far below wav2vec 2.0 (0.885). Every setting was trained once with one seed, so the report calls the comparisons between encoders indicative only.
+- **T24:** `support.results_table`, `support.hypotheses`, `support.error_analysis --all`, `support.report_figures`, `support.figures` for every member folder and `support.visualization` run on all 26 runs; write-up across models in `results/errors/README.md`. **Reproducibility check:** a fresh clone with a new Python 3.11 environment from `requirements.txt` passes all 294 tests, and rebuilding the results table, the hypotheses, the report page and the README block there gives files identical to the committed ones.
+- **T25:** `others/final_report.pdf` is exactly 8 pages with no open number; every number in it is listed with its source file in `docs/sources/report_numbers.md`. README results block, slides, poster and `others/final_presentation.pptx` rebuilt from the same files. The update report and update presentation still describe the repository of 26 October 2026 and did not change.
+- **T28:** numbers checklists regenerated (`docs/sources/report_numbers.md`, `docs/sources/README.md`); tag `v1.0`. **Left for the team (👤):** submit the five files in `others/` and the repository link.
 
 ### 2026-12-14 · Tanvir Ahmed (M1) · `others/` holds only the five course files; project update report and presentation (T25, T27)
 

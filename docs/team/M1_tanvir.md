@@ -36,14 +36,22 @@ The task board and handoff log for M1 are in [STATUS.md](../STATUS.md). This pag
 | T49 | Figures beyond confusion matrices (`support/figures.py`) → `results/M1_tanvir/figures/` | T48 | ✅ 2026-10-17 |
 | T50 | One page per member for the faculty (`support/contributions.py`) → `contributions/` | — | ✅ 2026-10-23 |
 | T51 | One results folder per member (`results/M2_rabbi/`, `M3_mahir/`, `M4_shafil/`), each with a README and `RUNS.md` | T48, T50 | ✅ 2026-10-23 |
-| T47 | TenVoices-L2: free copy of L2-ARCTIC (no form), select, QC, splits ✅; Random Forest ✅; Whisper, wav2vec 2.0 and the members' models on L2; H5 | — | 🟡 data ✅ |
-| T24 | Final aggregation on all merged results, reproducibility, feature freeze | all | ⬜ |
-| T25 | Final report and README | T24 | ⬜ |
+| T47 | TenVoices-L2: free copy of L2-ARCTIC (no form), select, QC, splits; all 13 models, noise tests and H1–H5 on L2 | — | ✅ 2026-12-15 |
+| T24 | Final aggregation on all merged results, reproducibility, feature freeze | all | ✅ 2026-12-15 |
+| T25 | Final report and README | T24 | ✅ 2026-12-15 |
 | — | Review and merge every member's branch | — | ongoing |
 
 ## Faculty update
 
 Plain-language summary for the weekly project update, newest week first. Only finished work; numbers only from `results/`.
+
+### Week of 2026-12-14
+- **Finished every experiment:** all 13 model settings are now measured on both datasets, 26 runs, each on seen speakers (random split) and on unseen speakers (5 folds). I ran the remaining ones on my laptop, including the M3 runs, as Mahir was unavailable. The numbers of every run are in `results/all_results.csv`.
+- **Ran every model on the accent dataset, TenVoices-L2.** On non-native speakers the models never heard, Whisper finds the right sentence for 99.6% of the clips, WavLM 83.6%, wav2vec 2.0 fine-tuned without noise 80.0%, a simple classifier on frozen wav2vec 2.0 features 62.0%, and the best traditional model (Random Forest) 17.0%. Our main recipe, wav2vec 2.0 with noise training, reaches only 30.8% there: with half as many training clips it learns too slowly in 15 epochs.
+- **Tested the models in noise on both datasets** (`results/M1_tanvir/noise/`). Training with noise keeps the model working in heavy noise (FSC at 5 dB: 74.5% against 30.7%; L2: 20.8% against 2.6%), but it costs accuracy on clean audio: 4.3 points on FSC and 49.2 points on L2.
+- **Decided the five hypotheses we fixed before training** (`results/hypotheses.csv`): fine-tuned wav2vec 2.0 beats the traditional models by the required margin on the main dataset only (H1); the traditional models do not lose more on new speakers (H2), noise training is not free on clean audio (H3) and longer training does not show diminishing returns (H4), so these three do not hold; Whisper makes more word errors on non-native speech (H5 holds, p = 0.003). We report the failed ones as they are.
+- **Wrote the final report** (`others/final_report.pdf`, 8 pages, IEEE two-column) and the **project update report** (`others/update_report.pdf`, 2 pages), and rebuilt the final and update presentations. Every number in them is filled in from the result files by one command and listed with its source in `docs/sources/report_numbers.md`.
+- **Checked that the project can be reproduced:** a fresh copy of the repository with a newly installed environment passes all 294 tests and rebuilds the results table, the hypothesis verdicts and the report page identical to the committed ones.
 
 ### Week of 2026-10-23
 - Reviewed and merged Shafil's work into the main branch: the SVM, the untrained wav2vec 2.0 baseline, the linear probe on frozen wav2vec 2.0, the visualisation module, the demo app, the literature notes and the results poster and slides. On speakers never heard in training, the untrained model is at chance (2.8%), a logistic regression on its frozen features reaches 60.5%, and our fine-tuned model 88.5% (`results/w2v2_untrained/`, `results/w2v2_probe/`, `results/M1_tanvir/w2v2_15ep_noise/`).
