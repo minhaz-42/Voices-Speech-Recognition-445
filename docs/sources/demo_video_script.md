@@ -1,27 +1,31 @@
 # Demo video: how it is made (T27, one minute)
 
-`others/demo_video.mp4` (59.5 s, 1280×800, 1.8 MB, with a voice-over) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
+`others/demo_video.mp4` (59.5 s, 1280×800, 1.7 MB, with a voice-over) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
 
-## What the video shows
+## The script
 
-| Time | On screen | Voice-over (the caption says the same in short) |
+The video tells one short story. The voice-over carries it; the caption under the picture says the same in short.
+
+| Time | On screen | Voice-over |
 |---|---|---|
-| 0–6 s | Start page: the headline and the three steps (a voice speaks, three recognisers listen, the command appears) | "This is Earshot. It listens to a voice, and tells which of fifty smart home commands was said." |
-| 6–9 s | The three numbered panels: 1 the voices, 2 what Earshot heard, 3 what each recogniser answered | "The voices are real people. None of them is in our training data." |
-| 9–27 s | Three real people, one English command each. The voice-over announces the speaker, the real voice is heard, then the detected command appears in large type, with the language heard, Whisper's transcript and the answer of each recogniser | "A man says:" … "Earshot hears English, and detects: turn the lights on." Then "A woman:" and "Another woman:", each followed by "Detected: …" |
-| 27–36 s | A real German voice ("Drehe bitte die Lautstärke herunter"). The site names the language, shows Whisper's English translation and the command | "And a German speaker." … "Earshot hears German, translates it, and detects: turn down the volume." |
-| 36–39 s | The table "Voices in this session": every clip, what was said, the language heard, what Whisper wrote down, the detected command | "Here is every voice, with what Whisper wrote down." |
-| 39–44 s | Waveform, log-mel spectrogram and MFCCs of the last clip | "The models receive the sound wave, its spectrogram, and MFCC features." |
-| 44–54 s | Accuracy of every run on unseen speakers | The accuracy of Whisper, our wav2vec 2.0 and Random Forest on speakers never heard in training |
-| 54–59.5 s | Same chart; the repository address and where every answer for all real clips is kept | "The code and every result are on GitHub." |
+| 0–5 s | Start page: the headline and the three steps | "Can a computer recognise a spoken command, from a voice it has never heard?" |
+| 5–9 s | Start page | "This is Earshot, the demo of our project, Ten Voices." |
+| 9–16 s | The three numbered panels: 1 the voices, 2 what Earshot heard, 3 what each recogniser answered | "It knows fifty smart-home commands. These voices are real people, and none of them is in our training data." |
+| 16–25 s | "Listen." Then a real man says *turn the lights on*; the command appears in large type with the language heard and Whisper's transcript | "Earshot hears English, and finds the command: turn the lights on." |
+| 25–35 s | "Another voice." A real woman says *switch off the lights*; the three recogniser cards show their answers | "Three recognisers answer: Whisper, our own fine-tuned network, and a classic model." |
+| 35–45 s | "And in German." A real German speaker says *Drehe bitte die Lautstärke herunter*; the site names the language and shows Whisper's translation | "Earshot names the language, translates it, and finds: turn down the volume." |
+| 45–54 s | The chart of every model's accuracy on unseen speakers | "On speakers it never heard, Whisper is right 98.7 percent of the time, and our fine-tuned network, 92.8 percent." |
+| 54–59.5 s | Same chart; the repository address | "The code and every result are on GitHub." |
+
+The text is `SCRIPT` in `demo_video/record_demo.py`. The commands and the two percentages are not typed in: they are filled in from the clip check and from `results/all_results.csv`, and while recording the script compares them, and every answer and language on screen, with the site. If anything differs it stops.
 
 ## The voice-over
 
-- The voice-over is made by `demo_video/narration.py`. With an ElevenLabs key it is an **ElevenLabs voice** (default: the male narrator "Brian"; set `ELEVENLABS_VOICE` for another voice of your account); without a key it is the macOS voice "Samantha". Either way it is a computer voice; the voices that are tested are real people.
-- **The key:** put one line `ELEVENLABS_API_KEY=…` into a file called `.env` in the repository root (it is in `.gitignore`, so it is never committed), or set the environment variable. Only the text of the voice-over is sent to ElevenLabs.
-- It never speaks while a real voice is heard: `record_demo.py` waits for each line to end before it presses a voice, and starts the next line only after the answer is on screen. If the lines would make the video longer than a minute, they are made again a little faster.
-- Its text is written by `record_demo.py` from the same files as the captions (the commands from the clip check, the accuracies from `results/`), and the script stops if the site shows a different command than the voice-over is about to say.
-- **To narrate it yourselves:** run `record_demo.py` once; `outputs/demo_video/narration/lines.json` lists the 14 lines with their numbers. Record each line as `01.wav`, `02.wav`, … into one folder, then run `record_demo.py … results/demo_voices/real_voices.csv <that folder>` and `edit_demo.py` again: your recordings are used and the video is paced to them. `edit_demo.py` fills the video up to 59.5 s and refuses to make one longer than a minute, so keep the lines short.
+- **Voice:** "Brian", a male narrator voice of **ElevenLabs** (elevenlabs.io), generated line by line on the ElevenLabs website with a free account. It is a synthetic voice; the voices that are *tested* in the video are real people. The free plan asks for a credit and allows non-commercial use, so the last caption of the video says "voice-over: ElevenLabs (elevenlabs.io)".
+- **Checked:** every generated line was transcribed with Whisper and compared with the script before it was used, and so was the finished soundtrack.
+- **It never speaks over a real voice:** `record_demo.py` waits for each line to end before it presses a voice, and starts the next line only after the answer is on screen.
+- **To change the script or the voice:** `python docs/sources/demo_video/record_demo.py --script-only outputs/demo_video/voice_lines.txt` writes the lines, one per line. Generate each with the voice you want (the ElevenLabs website, or your own recording) and save them as `01.wav`, `02.wav`, … in one folder, with an optional `voice.txt` naming the voice; then record with `--narration <that folder>`. The video is paced to the recordings; if they would make it longer than a minute they are played a little faster. Without a folder, `narration.py` uses the ElevenLabs API when `ELEVENLABS_API_KEY` is set (in the environment or in `.env`, never committed), otherwise the macOS voice.
+- `edit_demo.py` fills the video up to 59.5 s and refuses to make one longer than a minute.
 
 ## What is real
 
@@ -35,7 +39,7 @@
 
 ## What is selected
 
-The site offers twelve of the fifteen clips as examples (all nine English voices and three of the other languages), and the video shows four of those. They were **chosen after the check**, among the clips whose command Whisper finds and whose language it names with confidence, so the video shows the system working; it is not a sample of how often it works. That is measured elsewhere: on the two datasets (the results chart at the end of the video), and for these clips in the table below.
+The site offers twelve of the fifteen clips as examples (all nine English voices and three of the other languages), and the video shows three of those. They were **chosen after the check**, among the clips whose command Whisper finds and whose language it names with confidence, so the video shows the system working; it is not a sample of how often it works. That is measured elsewhere: on the two datasets (the results chart at the end of the video), and for these clips in the table below.
 
 ## What the real voices show
 
@@ -64,13 +68,16 @@ pip install playwright && python -m playwright install ffmpeg        # once; Chr
 python docs/sources/demo_video/get_real_voices.py outputs/real_voices      # download the 15 real clips
 python app.py --check-list outputs/real_voices/clips.csv --whisper --device cpu \
     --out results/demo_voices/real_voices.csv                        # what every recogniser answers
+python docs/sources/demo_video/record_demo.py --script-only outputs/demo_video/voice_lines.txt   # the lines of the voice-over
+#   ... generate or record the lines as 01.wav, 02.wav, … in a folder, e.g. outputs/narration_eleven
 python app.py --port 7863                                            # in a second terminal; wait until Whisper is "ready"
-python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/real_voices
+python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/real_voices \
+    --narration outputs/narration_eleven
 python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/real_voices others/demo_video.mp4
 python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/earshot.png   # the picture in the report, slides and README
 ```
 
-Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`; the voice of the voice-over is set in `narration.py`, and the length the video is filled up to is `LENGTH` in `edit_demo.py`.
+Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`, next to the script; the length the video is filled up to is `LENGTH` in `edit_demo.py`.
 
 ## Other voices
 

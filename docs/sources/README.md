@@ -8,7 +8,7 @@ The sources of the five files in [`others/`](../../others/), which holds only wh
 | `final_presentation.pptx` | The final presentation (T27, T28) | `python -m support.presentation`, then `python -m support.slides_pptx` | `slides.template.html` |
 | `update_report.pdf` | The two-page project update report | `python -m support.report --update` | `update_report.template.html` |
 | `update_presentation.pptx` | The project update presentation (4 minutes, one slide per member) | `python -m support.presentation`, then `python -m support.slides_pptx --update` | `update_slides.template.html` |
-| `demo_video.mp4` | The one-minute demo video of Earshot on real voices, with a voice-over (59.5 s, 1.8 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
+| `demo_video.mp4` | The one-minute demo video of Earshot on real voices, narrated by an ElevenLabs voice (59.5 s, 1.7 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
 
 Numbers are never typed by hand. Every `*.template.html` contains placeholders such as `{{fsc:svm:unseen:accuracy}}`; the commands above fill them from `results/` and `configs/config.yaml`, write the filled page next to the template (`report.html`, `slides.html`, …) and render it. **Edit the templates, never the filled pages.** A run that does not exist yet shows `TBD`.
 

@@ -89,6 +89,9 @@ class Narration:
         self.key = eleven_key()
         self.voice = eleven_voice(self.key) if self.key else None
         self.source = f"ElevenLabs, voice {self.voice[1]}" if self.voice else f"macOS say, voice {SAY_VOICE}"
+        if own is not None and Path(own).is_dir() and any(Path(own).glob("[0-9][0-9].wav")):
+            note = Path(own) / "voice.txt"                # who speaks in the folder, e.g. "ElevenLabs, voice Brian"
+            self.source = note.read_text(encoding="utf-8").strip() if note.exists() else "your own recordings"
         self.folder.mkdir(parents=True, exist_ok=True)
 
     def add(self, text: str) -> int:
@@ -125,7 +128,11 @@ class Narration:
             target = self.folder / f"{number:02d}.wav"
             own = self.own / f"{number:02d}.wav" if self.own else None
             if own is not None and own.exists():
-                shutil.copyfile(own, target)
+                if abs(self.speed - 1.0) < 0.005:
+                    shutil.copyfile(own, target)
+                else:   # a recording cannot be made again: play it a little faster, at the same pitch
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(own), "-af", f"atempo={self.speed:.3f}",
+                                    str(target)], check=True)
                 source = "your recording"
             elif self.voice:
                 self._eleven(number, target)
