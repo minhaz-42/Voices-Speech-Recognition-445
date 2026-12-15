@@ -8,7 +8,7 @@ Lead · data preparation, shared code, Whisper pipeline, noise tests, inference,
 | **GitHub** | [@minhaz-42](https://github.com/minhaz-42) |
 | **Branch** | `main` |
 | **Working page** | [docs/team/M1_tanvir.md](../docs/team/M1_tanvir.md) (task cards, weekly faculty update, handoff log) |
-| **In numbers** | 31 tasks done, 0 in progress · 117 commits · 4 runs with results · 608 files created |
+| **In numbers** | 31 tasks done, 0 in progress · 122 commits · 4 runs with results · 607 files created |
 
 ## Tasks
 
@@ -75,7 +75,7 @@ Created by Tanvir (files that still exist):
 - **Figures:** [images/all_results_table.png](../images/all_results_table.png) · [images/earshot.png](../images/earshot.png) · [images/nsu_logo.jpg](../images/nsu_logo.jpg) · [images/poster.png](../images/poster.png) · [images/report/learning_curves.png](../images/report/learning_curves.png) · [images/report/noise.png](../images/report/noise.png) · [images/report/overview.png](../images/report/overview.png) · [images/report/whisper_wer.png](../images/report/whisper_wer.png) · [images/results_l2arctic_noise.png](../images/results_l2arctic_noise.png)
 - **Data and settings:** [.github/workflows/tests.yml](../.github/workflows/tests.yml) · [configs/config.yaml](../configs/config.yaml) · [data/metadata/](../data/metadata/) (2 files) · [data/prompts/](../data/prompts/) (3 files) · [data/splits/](../data/splits/) (14 files) · [data/subsets/](../data/subsets/) (6 files)
 - **Results:** [results/](../results/) (5 files) · [results/M1_tanvir/](../results/M1_tanvir/) (3 files) · [results/M1_tanvir/figures/](../results/M1_tanvir/figures/) (11 files) · [results/M1_tanvir/figures/confusion/](../results/M1_tanvir/figures/confusion/) (16 files) · [results/M1_tanvir/noise/](../results/M1_tanvir/noise/) (12 files) · [results/M1_tanvir/random_forest/](../results/M1_tanvir/random_forest/) (30 files) · [results/M1_tanvir/w2v2_15ep/](../results/M1_tanvir/w2v2_15ep/) (30 files) · [results/M1_tanvir/w2v2_15ep_noise/](../results/M1_tanvir/w2v2_15ep_noise/) (30 files) · [results/M1_tanvir/whisper_small/](../results/M1_tanvir/whisper_small/) (34 files) · [results/M2_rabbi/](../results/M2_rabbi/) (2 files) · [results/M2_rabbi/figures/](../results/M2_rabbi/figures/) (7 files) · [results/M2_rabbi/figures/confusion/](../results/M2_rabbi/figures/confusion/) (6 files) · [results/M2_rabbi/w2v2_8ep_noise/](../results/M2_rabbi/w2v2_8ep_noise/) (15 files) · [results/M2_rabbi/wavlm_15ep_noise/](../results/M2_rabbi/wavlm_15ep_noise/) (15 files) · [results/M2_rabbi/xgboost/](../results/M2_rabbi/xgboost/) (15 files) · [results/M3_mahir/](../results/M3_mahir/) (2 files) · [results/M3_mahir/figures/](../results/M3_mahir/figures/) (7 files) · [results/M3_mahir/figures/confusion/](../results/M3_mahir/figures/confusion/) (12 files) · [results/M3_mahir/hubert_15ep_noise/](../results/M3_mahir/hubert_15ep_noise/) (30 files) · [results/M3_mahir/knn/](../results/M3_mahir/knn/) (30 files) · [results/M3_mahir/w2v2_3ep/](../results/M3_mahir/w2v2_3ep/) (30 files) · [results/M4_shafil/](../results/M4_shafil/) (2 files) · [results/M4_shafil/figures/](../results/M4_shafil/figures/) (5 files) · [results/M4_shafil/figures/confusion/](../results/M4_shafil/figures/confusion/) (6 files) · [results/M4_shafil/svm/](../results/M4_shafil/svm/) (15 files) · [results/M4_shafil/w2v2_probe/](../results/M4_shafil/w2v2_probe/) (15 files) · [results/M4_shafil/w2v2_untrained/](../results/M4_shafil/w2v2_untrained/) (15 files) · [results/demo_voices/](../results/demo_voices/) (2 files) · [results/errors/](../results/errors/) (53 files)
-- **Other:** [.gitignore](../.gitignore) · [LICENSE](../LICENSE) · [others/demo_video.mp4](../others/demo_video.mp4) · [others/final_presentation.pptx](../others/final_presentation.pptx) · [others/update_presentation.pptx](../others/update_presentation.pptx) · [support/web/app.js](../support/web/app.js) · [support/web/fonts/bricolage.woff2](../support/web/fonts/bricolage.woff2) · [support/web/fonts/plex-mono-400.woff2](../support/web/fonts/plex-mono-400.woff2) · [support/web/fonts/plex-mono-500.woff2](../support/web/fonts/plex-mono-500.woff2) · [support/web/fonts/plex-sans.woff2](../support/web/fonts/plex-sans.woff2) · [support/web/styles.css](../support/web/styles.css)
+- **Other:** [.gitignore](../.gitignore) · [LICENSE](../LICENSE) · [others/demo_video.mp4](../others/demo_video.mp4) · [others/final_presentation.pptx](../others/final_presentation.pptx) · [others/update_presentation.pptx](../others/update_presentation.pptx) · [support/web/app.js](../support/web/app.js) · [support/web/fonts/inter.woff2](../support/web/fonts/inter.woff2) · [support/web/fonts/jakarta.woff2](../support/web/fonts/jakarta.woff2) · [support/web/fonts/plex-mono-500.woff2](../support/web/fonts/plex-mono-500.woff2) · [support/web/styles.css](../support/web/styles.css)
 
 Also changed by Tanvir (created by someone else):
 
@@ -87,12 +87,17 @@ Also changed by Tanvir (created by someone else):
 
 ## Commits
 
-117 commits on `main` under Tanvir's name (minhaz, Tanvir Ahmed), newest first; merge commits are not counted.
+122 commits on `main` under Tanvir's name (minhaz, Tanvir Ahmed), newest first; merge commits are not counted.
 
-<details><summary>Show all 117 commits</summary>
+<details><summary>Show all 122 commits</summary>
 
 | Date | Commit | Message |
 |---|---|---|
+| 2026-12-15 | [`f37df30`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/f37df30d8450dc5d7eea5c5db3074be1ec10ac27) | T27: board and faculty update for the redesigned demo |
+| 2026-12-15 | [`f06abf1`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/f06abf17dac44865f2be993a37e5f9a0de97816a) | T25: report, slides and README describe the new demo and give the check of all 15 real clips |
+| 2026-12-15 | [`62ffe0f`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/62ffe0f2bb820e90bfc05c39de6eb9fdf52bf17d) | T27: demo video re-recorded on the new site (five English voices and a German one); six voices in other languages added to the clip check |
+| 2026-12-15 | [`8bb7741`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/8bb7741d9a56d98950692805837fa9ec699a0015) | T36: Earshot in a navy and azure theme; the answer is always one of the 50 commands; the language heard is shown |
+| 2026-12-15 | [`4f57b40`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/4f57b40d817a91d8c813e12af28afd5147d3991c) | T50: member pages regenerated |
 | 2026-12-15 | [`8760415`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/8760415e42c817cdf60eceaea6446c7691526031) | T27: board, faculty update and commands for the redesigned demo |
 | 2026-12-15 | [`22a2e8c`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/22a2e8c9058d7739c243d1d83c13e2bfd9d9856b) | T25: report, slides and README give the real-voice check of the demo (Whisper 8/9, wav2vec 2.0 4/9, Random Forest 1/9) |
 | 2026-12-15 | [`bcab9f8`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/bcab9f8ab37ae274f929e8547e3b636bf4095ba7) | T27: demo video re-recorded with real voices (SLURP volunteers, Kennedy video, a song); check of the 12 clips in results/demo_voices/real_voices.csv |
