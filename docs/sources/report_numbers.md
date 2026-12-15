@@ -107,7 +107,9 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `real:command:whisper_small` | 8/9 | `results/demo_voices/real_voices.csv` |
 | `real:command:w2v2_15ep` | 4/9 | `results/demo_voices/real_voices.csv` |
 | `real:command:random_forest` | 1/9 | `results/demo_voices/real_voices.csv` |
-| `real:other:whisper_small` | 3/3 | `results/demo_voices/real_voices.csv` |
+| `real:translated:n` | 6 | `results/demo_voices/real_voices.csv` |
+| `real:translated:whisper_small` | 1/6 | `results/demo_voices/real_voices.csv` |
+| `real:language` | 14/15 | `results/demo_voices/real_voices.csv` |
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:svm` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:w2v2_probe` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |

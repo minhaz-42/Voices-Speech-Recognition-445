@@ -106,9 +106,11 @@ def voice_check_values(root: Path) -> Values:
     """The demo's clip checks (``results/demo_voices/*.csv``): correct / total per recogniser.
 
     ``real_voices.csv`` (recordings of real people, ``docs/sources/demo_video/get_real_voices.py``):
-    ``real:command:whisper_small`` gives ``8/9`` for the clips that are commands and
-    ``real:other:whisper_small`` ``3/3`` for those that are not (Whisper rejected them);
-    ``real:command:n`` and ``real:other:n`` are the numbers of clips.
+    ``real:command:whisper_small`` gives ``8/9`` for the English commands,
+    ``real:translated:whisper_small`` ``0/2`` for the commands in other languages ("Any language"
+    mode) and ``real:other:whisper_small`` ``3/3`` for the clips that are not commands (Whisper
+    rejected them); ``real:command:n`` etc. are the numbers of clips, and ``real:language`` is in
+    how many of all clips Whisper named the spoken language (``13/14``).
 
     Any other file (the text-to-speech voices): ``voices:english:whisper_small`` or
     ``voices:any:w2v2_15ep`` give ``6/8`` per mode; ``voices:english:n`` and ``voices:any:n``
@@ -120,8 +122,16 @@ def voice_check_values(root: Path) -> Values:
         correct = table["correct"].astype(str).str.lower().eq("true")
         if path.stem == "real_voices":
             kinds = table["kind"].where(table["kind"].eq("command"), "other") if "kind" in table.columns else "command"
+            if "mode" in table.columns:
+                kinds = pd.Series(kinds, index=table.index).mask(table["mode"].eq("any") & table.get("kind", "command").eq("command"),
+                                                                 "translated")
+            if "language_right" in table.columns:
+                heard = table[table["recognizer"].eq("whisper_small")]["language_right"].astype(str).str.lower()
+                judged = heard[heard.isin(["true", "false"])]
+                if len(judged):
+                    values["real:language"] = (f"{int(judged.eq('true').sum())}/{len(judged)}", _relative(path))
             for (kind, recognizer), rows in table.assign(_ok=correct, _kind=kinds).groupby(["_kind", "recognizer"]):
-                if kind == "command" or recognizer == "whisper_small":  # only Whisper can say "not a command"
+                if kind != "other" or recognizer == "whisper_small":  # only Whisper can say "not a command"
                     values[f"real:{kind}:{recognizer}"] = (f"{int(rows['_ok'].sum())}/{len(rows)}", _relative(path))
             for kind, rows in table.assign(_kind=kinds).groupby("_kind"):
                 values[f"real:{kind}:n"] = (str(rows["file"].nunique()), _relative(path))
