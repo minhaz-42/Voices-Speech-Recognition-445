@@ -5,16 +5,18 @@ shows the detected command in large type, what each loaded model heard (zero-sho
 fine-tuned wav2vec 2.0, a traditional MFCC model) and whether they agree, the signal the
 models receive after pre-processing (waveform, log-mel spectrogram, MFCCs), the accuracy of
 every run in ``results/`` and the 50 commands. With "Any language", Whisper detects the
-language and translates the speech to English before matching (demo only).
+language and translates the speech to English before matching (demo only). When a folder of
+test clips with a ``clips.csv`` is on this computer (real voices: ``outputs/real_voices``, see
+``docs/sources/demo_video/get_real_voices.py``), the page offers them as "Try a real voice".
 
 The pages are plain HTML, CSS and JavaScript in ``support/web/``; this file is the server.
 
 Usage::
 
-    python app.py [--model <saved model> ...] [--no-whisper] [--device cpu] [--port 7860]
+    python app.py [--model <saved model> ...] [--samples <folder>] [--no-whisper] [--device cpu] [--port 7860]
     python app.py --check a.wav b.wav --expect FSC41 FSC35 --model <model> [<model> ...] [--whisper] \
         [--translate] --out results/demo_voices/<name>.csv
-    python app.py --check-list outputs/demo_voices/clips.csv --whisper --out results/demo_voices/<name>.csv
+    python app.py --check-list outputs/real_voices/clips.csv --whisper --out results/demo_voices/<name>.csv
 """
 
 from __future__ import annotations
@@ -65,12 +67,21 @@ RUN_LABELS = {
     "whisper_small": ("Whisper small", "zero-shot speech-to-text", 4),
 }
 STAGES = {1: "Traditional ML", 2: "Baseline", 3: "Fine-tuned", 4: "Open vocabulary"}
+# the same four stages in words for a visitor who has never heard of the models
+STAGES_PLAIN = {1: "Classic model on hand-made sound features",
+                2: "Pre-trained network, not yet taught the commands",
+                3: "Speech network we trained on the 50 commands",
+                4: "Speech-to-text AI, never trained on our data"}
+# Folders of test clips offered on the page as "Try a real voice": the first one that has a clips.csv
+DEFAULT_SAMPLES = ["outputs/real_voices", "outputs/demo_voices"]
+NOT_A_COMMAND = "none"  # `expected` of a test clip that is not one of the 50 commands
 
 
 def run_label(run: str) -> dict[str, Any]:
-    """``{"run", "name", "detail", "stage", "stage_name"}`` for a run name (unknown runs keep their name)."""
+    """``{"run", "name", "detail", "stage", "stage_name", "plain"}`` for a run name (unknown runs keep their name)."""
     name, detail, stage = RUN_LABELS.get(run, (run, "", 0))
-    return {"run": run, "name": name, "detail": detail, "stage": stage, "stage_name": STAGES.get(stage, "")}
+    return {"run": run, "name": name, "detail": detail, "stage": stage, "stage_name": STAGES.get(stage, ""),
+            "plain": STAGES_PLAIN.get(stage, "")}
 
 
 # ---------------------------------------------------------------- audio
@@ -260,6 +271,34 @@ def default_models() -> list[str]:
     return found
 
 
+def sample_clips(folder: str | Path | None = None) -> tuple[Path | None, list[dict[str, str]]]:
+    """The test clips the page offers as "Try a real voice".
+
+    Args:
+        folder: A folder with audio or video files and a ``clips.csv`` (columns ``file`` and
+            any of ``name, voice, language, mode, spoken, expected, meaning, kind, source,
+            licence, credit``). Default: the first folder of ``DEFAULT_SAMPLES`` that has one.
+
+    Returns:
+        ``(folder, clips)``: one dict per listed file that exists, all values strings, with
+        ``kind`` (``command``, ``speech``, ``video`` or ``music``; default ``command``).
+        ``(None, [])`` when there is no such folder.
+    """
+    import csv
+
+    candidates = [Path(folder)] if folder else [PROJECT_ROOT / path for path in DEFAULT_SAMPLES]
+    for candidate in candidates:
+        listing = candidate / "clips.csv"
+        if not listing.is_file():
+            continue
+        with open(listing, encoding="utf-8", newline="") as handle:
+            rows = [{key: (value or "").strip() for key, value in row.items() if key} for row in csv.DictReader(handle)]
+        clips = [{"kind": "command", **{k: v for k, v in row.items() if v or k != "kind"}}
+                 for row in rows if row.get("file") and (candidate / row["file"]).is_file()]
+        return candidate, clips
+    return None, []
+
+
 def language_name(code: str) -> str:
     """English name of a Whisper language code (``"bn"`` -> ``"Bengali"``); the code itself if unknown."""
     try:
@@ -339,7 +378,8 @@ def analyse(samples: np.ndarray, sample_rate: int, models: Sequence[tuple[str, A
 # ---------------------------------------------------------------- the website
 
 def build_app(model_paths: Sequence[str | Path] | None = None, recognizers: Sequence[tuple[str, Any]] | None = None,
-              whisper: Any = None, load_whisper: bool = False, device: str | None = None):
+              whisper: Any = None, load_whisper: bool = False, device: str | None = None,
+              samples: str | Path | None = None):
     """The website (built, not started).
 
     Args:
@@ -349,10 +389,12 @@ def build_app(model_paths: Sequence[str | Path] | None = None, recognizers: Sequ
         whisper: An already loaded ``WhisperRecognizer`` (used by the tests).
         load_whisper: Load Whisper in the background after start-up (a 1 GB download the first time).
         device: ``cuda``, ``mps`` or ``cpu`` for wav2vec 2.0 and Whisper (default: best available).
+        samples: Folder of test clips with a ``clips.csv`` (:func:`sample_clips`); ``""`` for none.
 
     Returns:
         A FastAPI app: ``/`` (the page), ``/static`` (its files), ``/api/meta`` (phrases, models,
-        results) and ``POST /api/analyse`` (the audio bytes in the request body).
+        results, test clips), ``/samples/<file>`` (a test clip) and ``POST /api/analyse`` (the
+        audio bytes in the request body).
     """
     from fastapi import FastAPI
     from fastapi.concurrency import run_in_threadpool
@@ -394,6 +436,9 @@ def build_app(model_paths: Sequence[str | Path] | None = None, recognizers: Sequ
     except Exception:  # noqa: BLE001 - the footer is optional
         pass
 
+    samples_dir, clips = (None, []) if samples == "" else sample_clips(samples)
+    listed = {clip["file"] for clip in clips}
+
     app = FastAPI(title=APP_NAME, docs_url=None, redoc_url=None)
     app.mount("/static", StaticFiles(directory=WEB_DIR), name="static")
 
@@ -409,7 +454,13 @@ def build_app(model_paths: Sequence[str | Path] | None = None, recognizers: Sequ
         return {"name": APP_NAME, "dataset": DATASET, "phrases": phrase_table(), "models": loaded,
                 "whisper": {**run_label("whisper_small"), "status": state["whisper_status"],
                             "unseen": accuracy.get("whisper_small")},
-                "results": results, "notes": notes, "course": course, "team": team}
+                "results": results, "notes": notes, "course": course, "team": team, "samples": clips}
+
+    @app.get("/samples/{file}")
+    def sample(file: str):
+        if samples_dir is None or file not in listed:  # only the files of clips.csv, never another path
+            return JSONResponse({"ok": False, "message": "No such test clip."}, status_code=404)
+        return FileResponse(samples_dir / file)
 
     @app.post("/api/analyse")
     async def analyse_clip(request: Request, translate: int = 0):
@@ -444,7 +495,8 @@ def check_files(paths: list[str], model_paths: list[str], expect: list[str] | No
     Args:
         paths: Audio files (e.g. your own recordings).
         model_paths: Saved models, as for ``--model``.
-        expect: The phrase ID each file should be, in the same order (optional).
+        expect: The phrase ID each file should be, in the same order (optional); ``none`` for
+            a clip that is not one of the commands.
         use_whisper: Also run zero-shot Whisper.
         translate: Whisper detects the language and translates to English (demo only); one
             value for all files or one per file.
@@ -452,12 +504,15 @@ def check_files(paths: list[str], model_paths: list[str], expect: list[str] | No
 
     Returns:
         One row per file and recogniser: ``file, recognizer, expected, phrase_id, text,
-        score, correct`` (the best phrase only); Whisper rows also have ``transcript`` and
-        ``whisper_language`` (the language Whisper used or guessed).
+        score, correct`` (the best phrase only); Whisper rows also have ``transcript``,
+        ``whisper_language`` (the language Whisper used or guessed) and ``rejected`` (the
+        transcript is too far from all phrases: the page then shows "not one of the 50
+        commands"). For a clip whose expected answer is ``none``, ``correct`` is whether
+        Whisper rejected it, and empty for the saved models, which always name a command.
     """
     import pandas as pd
 
-    from support.audio import read_audio
+    from support.inference import read_input as read_audio  # also reads MP3 and the sound of a video
 
     texts = phrase_texts()
     recognisers = []
@@ -485,9 +540,18 @@ def check_files(paths: list[str], model_paths: list[str], expect: list[str] | No
             best = heard["top"][0]
             rows.append({"file": Path(file).name, "recognizer": "whisper_small", "expected": expected,
                          "phrase_id": best["phrase_id"], "text": best["text"], "score": round(best["score"], 4),
-                         "transcript": heard["transcript"].strip(), "whisper_language": heard.get("language", "")})
+                         "transcript": heard["transcript"].strip(), "whisper_language": heard.get("language", ""),
+                         "rejected": bool(heard["rejected"])})
     table = pd.DataFrame(rows)
-    table["correct"] = (table["phrase_id"] == table["expected"]) if expect else ""
+
+    def correct(row) -> Any:
+        if not expect:
+            return ""
+        if row["expected"] == NOT_A_COMMAND:
+            return bool(row["rejected"]) if row["recognizer"] == "whisper_small" else ""
+        return row["phrase_id"] == row["expected"]
+
+    table["correct"] = table.apply(correct, axis=1) if len(table) else ""
     return table
 
 
@@ -499,7 +563,7 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
         clips_csv: A CSV next to the audio files with the columns ``file, expected`` and
             optionally ``voice, language, spoken, mode`` (``mode`` ``any``: Whisper detects the
             language and translates, otherwise English), e.g. the ``clips.csv`` written by
-            ``docs/sources/demo_video/make_voices.py``.
+            ``docs/sources/demo_video/get_real_voices.py``.
 
     Returns:
         The :func:`check_files` table with the clip's ``voice, language, spoken, mode`` in front.
@@ -511,7 +575,7 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
     modes = clips["mode"] if "mode" in clips.columns else pd.Series(["english"] * len(clips))
     table = check_files([str(folder / f) for f in clips["file"]], model_paths, list(clips["expected"]), use_whisper,
                         [m == "any" for m in modes], device)
-    described = [c for c in ("voice", "language", "spoken", "mode") if c in clips.columns]
+    described = [c for c in ("voice", "language", "spoken", "mode", "kind") if c in clips.columns]
     merged = table.merge(clips[["file", *described]], on="file", how="left")
     return merged[["file", *described, *[c for c in table.columns if c != "file"]]]
 
@@ -525,6 +589,9 @@ def main() -> None:
                         help="saved models: .joblib files or wav2vec 2.0 folders (default: the first fine-tuned and "
                              "the first traditional model found in outputs/models/)")
     parser.add_argument("--device", default=None, help="cuda, mps or cpu (default: best available)")
+    parser.add_argument("--samples", default=None, metavar="FOLDER",
+                        help="test clips offered on the page: a folder with a clips.csv (default: outputs/real_voices "
+                             "or outputs/demo_voices if present)")
     parser.add_argument("--no-whisper", action="store_true", help="do not load Whisper (it is a 1 GB download)")
     parser.add_argument("--check", nargs="+", default=None, metavar="WAV",
                         help="do not start the website: recognise these files and print the result")
@@ -554,7 +621,7 @@ def main() -> None:
 
     import uvicorn
 
-    app = build_app(args.model, load_whisper=not args.no_whisper, device=args.device)
+    app = build_app(args.model, load_whisper=not args.no_whisper, device=args.device, samples=args.samples)
     print(f"{APP_NAME} is running: http://{args.host}:{args.port}  (Ctrl+C stops it)")
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 

@@ -99,6 +99,7 @@ class TestPhrasesAndResults(unittest.TestCase):
 
     def test_run_label(self):
         self.assertEqual(app.run_label("svm")["stage_name"], "Traditional ML")
+        self.assertIn("sound features", app.run_label("svm")["plain"])
         self.assertEqual(app.run_label("whisper_small")["stage"], 4)
         self.assertEqual(app.run_label("something_new")["name"], "something_new")
         self.assertEqual(app.run_of("outputs/models/w2v2_15ep/fsc/fold5"), "w2v2_15ep")
@@ -197,6 +198,39 @@ class TestRecognise(unittest.TestCase):
         with self.assertRaises(ValueError):
             app.check_files([str(wav)], [str(Path(self.tmp.name) / "missing.joblib")])
 
+    def test_check_files_handles_clips_that_are_not_commands(self):
+        wav = Path(self.tmp.name) / "speech.wav"
+        sf.write(wav, tone(PITCHES["P02"], sr=22050), 22050)
+        phrases = [{"phrase_id": p["phrase_id"], "text": p["text"]} for p in app.phrase_table()]
+
+        class Rejecting(FakeTranscriber):   # a transcript that is far from all 50 commands
+            def __call__(self, clips):
+                return ["we choose to go to the moon in this decade"] * len(clips)
+
+        from unittest import mock
+
+        whisper = WhisperRecognizer(phrases, transcriber=Rejecting())
+        with mock.patch("support.inference.WhisperRecognizer", return_value=whisper):
+            table = app.check_files([str(wav)], [str(self.model_path)], expect=[app.NOT_A_COMMAND], use_whisper=True)
+        by_recogniser = {row["recognizer"]: row for _, row in table.iterrows()}
+        self.assertTrue(by_recogniser["whisper_small"]["rejected"])
+        self.assertTrue(by_recogniser["whisper_small"]["correct"])    # it said "not a command"
+        saved = table[table["recognizer"] != "whisper_small"].iloc[0]
+        self.assertEqual(saved["correct"], "")                        # a saved model cannot say that
+
+    def test_sample_clips_lists_only_files_that_exist(self):
+        folder = Path(self.tmp.name) / "real"
+        folder.mkdir()
+        sf.write(folder / "Voice 1 - a.wav", tone(PITCHES["P01"], sr=22050), 22050)
+        (folder / "clips.csv").write_text("file,voice,spoken,expected,kind,licence\n"
+                                          "Voice 1 - a.wav,\"Woman, native speaker\",low tone,P01,,CC BY-NC 4.0\n"
+                                          "missing.wav,Nobody,nothing,P02,music,\n", encoding="utf-8")
+        found, clips = app.sample_clips(folder)
+        self.assertEqual(found, folder)
+        self.assertEqual([c["file"] for c in clips], ["Voice 1 - a.wav"])
+        self.assertEqual((clips[0]["voice"], clips[0]["kind"]), ("Woman, native speaker", "command"))
+        self.assertEqual(app.sample_clips(Path(self.tmp.name) / "nothing here"), (None, []))
+
     def test_check_list_keeps_the_voice_and_language(self):
         folder = Path(self.tmp.name) / "voices"
         folder.mkdir()
@@ -221,7 +255,14 @@ class TestWebsite(unittest.TestCase):
         save_classical_model(model_path)
         phrases = [{"phrase_id": p["phrase_id"], "text": p["text"]} for p in app.phrase_table()]
         whisper = WhisperRecognizer(phrases, transcriber=FakeTranscriber())
-        cls.client = TestClient(app.build_app(recognizers=[("svm", load_recognizer(model_path))], whisper=whisper))
+        samples = Path(cls.tmp.name) / "samples"
+        samples.mkdir()
+        sf.write(samples / "Voice 1 - high tone.wav", tone(PITCHES["P02"], sr=22050), 22050)
+        (samples / "clips.csv").write_text("file,voice,spoken,expected\nVoice 1 - high tone.wav,Test voice,high tone,P02\n",
+                                           encoding="utf-8")
+        (samples / "secret.txt").write_text("not a listed clip", encoding="utf-8")
+        cls.client = TestClient(app.build_app(recognizers=[("svm", load_recognizer(model_path))], whisper=whisper,
+                                              samples=samples))
 
     @classmethod
     def tearDownClass(cls):
@@ -231,7 +272,7 @@ class TestWebsite(unittest.TestCase):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
         self.assertIn(app.APP_NAME, page.text)
-        for file in ("styles.css", "app.js", "fonts/fraunces.woff2"):
+        for file in ("styles.css", "app.js", "fonts/bricolage.woff2"):
             self.assertEqual(self.client.get(f"/static/{file}").status_code, 200, file)
 
     def test_meta(self):
@@ -241,6 +282,16 @@ class TestWebsite(unittest.TestCase):
         self.assertEqual([m["run"] for m in meta["models"]], ["svm"])
         self.assertEqual(meta["whisper"]["status"], "ready")
         self.assertIsInstance(meta["results"], list)
+
+    def test_test_clips_are_listed_and_served(self):
+        samples = self.client.get("/api/meta").json()["samples"]
+        self.assertEqual([s["file"] for s in samples], ["Voice 1 - high tone.wav"])
+        clip = self.client.get("/samples/Voice%201%20-%20high%20tone.wav")
+        self.assertEqual(clip.status_code, 200)
+        out = self.client.post("/api/analyse", content=clip.content).json()
+        self.assertEqual(out["models"][0]["top"][0]["phrase_id"], "P02")
+        for other in ("secret.txt", "clips.csv", "nothing.wav"):     # only the clips of clips.csv are served
+            self.assertEqual(self.client.get(f"/samples/{other}").status_code, 404, other)
 
     def test_analyse_a_clip(self):
         clip = (tone(PITCHES["P02"], sr=22050) * 32767).astype(np.int16)
@@ -261,8 +312,9 @@ class TestWebsite(unittest.TestCase):
     def test_build_app_without_models(self):
         from fastapi.testclient import TestClient
 
-        meta = TestClient(app.build_app(model_paths=[])).get("/api/meta").json()
+        meta = TestClient(app.build_app(model_paths=[], samples="")).get("/api/meta").json()
         self.assertEqual(meta["models"], [])
+        self.assertEqual(meta["samples"], [])
         self.assertEqual(meta["whisper"]["status"], "off")
 
 
