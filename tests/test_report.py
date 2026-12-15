@@ -114,6 +114,22 @@ class TestReport(unittest.TestCase):
             self.assertEqual((values["voices:english:n"][0], values["voices:any:n"][0]), ("2", "1"))
             self.assertEqual(rp.voice_check_values(Path(tmp) / "nothing"), {})
 
+    def test_real_voice_check_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "demo_voices"
+            folder.mkdir()
+            pd.DataFrame({"file": ["a.wav", "a.wav", "b.wav", "b.wav", "c.mp4", "c.mp4"],
+                          "mode": ["english"] * 6, "kind": ["command"] * 4 + ["video"] * 2,
+                          "recognizer": ["whisper_small", "w2v2_15ep"] * 3,
+                          "correct": [True, False, True, True, True, ""]}).to_csv(folder / "real_voices.csv", index=False)
+            values = rp.voice_check_values(Path(tmp))
+            self.assertEqual(values["real:command:n"][0], "2")
+            self.assertEqual(values["real:command:whisper_small"][0], "2/2")
+            self.assertEqual(values["real:command:w2v2_15ep"][0], "1/2")
+            self.assertEqual(values["real:other:whisper_small"][0], "1/1")
+            self.assertNotIn("real:other:w2v2_15ep", values)        # a saved model cannot say "not a command"
+            self.assertNotIn("voices:english:whisper_small", values)  # the real voices have their own keys
+
     def test_training_values(self):
         """Three folds of an 8-epoch run: kept epochs 8, 7 and 1; last training losses 2.0, 3.0, 4.0."""
         curve = lambda last: [{"epoch": e, "train_loss": 5.0} for e in range(1, 8)] + [{"epoch": 8, "train_loss": last}]  # noqa: E731

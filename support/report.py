@@ -103,15 +103,29 @@ def course_values(cfg: dict[str, Any], source: str = "configs/config.yaml") -> V
 
 
 def voice_check_values(root: Path) -> Values:
-    """The demo's clip checks (``results/demo_voices/*.csv``): correct / total per mode and recogniser.
+    """The demo's clip checks (``results/demo_voices/*.csv``): correct / total per recogniser.
 
-    Keys ``voices:english:whisper_small`` or ``voices:any:w2v2_15ep`` give ``6/8``;
-    ``voices:english:n`` and ``voices:any:n`` the number of clips of that mode.
+    ``real_voices.csv`` (recordings of real people, ``docs/sources/demo_video/get_real_voices.py``):
+    ``real:command:whisper_small`` gives ``8/9`` for the clips that are commands and
+    ``real:other:whisper_small`` ``3/3`` for those that are not (Whisper rejected them);
+    ``real:command:n`` and ``real:other:n`` are the numbers of clips.
+
+    Any other file (the text-to-speech voices): ``voices:english:whisper_small`` or
+    ``voices:any:w2v2_15ep`` give ``6/8`` per mode; ``voices:english:n`` and ``voices:any:n``
+    the number of clips of that mode.
     """
     values: Values = {}
     for path in sorted((Path(root) / "demo_voices").glob("*.csv")) if (Path(root) / "demo_voices").exists() else []:
         table = pd.read_csv(path)
         correct = table["correct"].astype(str).str.lower().eq("true")
+        if path.stem == "real_voices":
+            kinds = table["kind"].where(table["kind"].eq("command"), "other") if "kind" in table.columns else "command"
+            for (kind, recognizer), rows in table.assign(_ok=correct, _kind=kinds).groupby(["_kind", "recognizer"]):
+                if kind == "command" or recognizer == "whisper_small":  # only Whisper can say "not a command"
+                    values[f"real:{kind}:{recognizer}"] = (f"{int(rows['_ok'].sum())}/{len(rows)}", _relative(path))
+            for kind, rows in table.assign(_kind=kinds).groupby("_kind"):
+                values[f"real:{kind}:n"] = (str(rows["file"].nunique()), _relative(path))
+            continue
         for (mode, recognizer), rows in table.assign(_ok=correct).groupby(["mode", "recognizer"]):
             values[f"voices:{mode}:{recognizer}"] = (f"{int(rows['_ok'].sum())}/{len(rows)}", _relative(path))
         for mode, rows in table.groupby("mode"):

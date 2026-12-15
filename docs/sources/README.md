@@ -8,7 +8,7 @@ The sources of the five files in [`others/`](../../others/), which holds only wh
 | `final_presentation.pptx` | The final presentation (T27, T28) | `python -m support.presentation`, then `python -m support.slides_pptx` | `slides.template.html` |
 | `update_report.pdf` | The two-page project update report | `python -m support.report --update` | `update_report.template.html` |
 | `update_presentation.pptx` | The project update presentation (4 minutes, one slide per member) | `python -m support.presentation`, then `python -m support.slides_pptx --update` | `update_slides.template.html` |
-| `demo_video.mp4` | The one-minute demo video of Earshot (58 s, 0.8 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
+| `demo_video.mp4` | The one-minute demo video of Earshot on real voices (57 s, 1.7 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
 
 Numbers are never typed by hand. Every `*.template.html` contains placeholders such as `{{fsc:svm:unseen:accuracy}}`; the commands above fill them from `results/` and `configs/config.yaml`, write the filled page next to the template (`report.html`, `slides.html`, …) and render it. **Edit the templates, never the filled pages.** A run that does not exist yet shows `TBD`.
 
@@ -16,7 +16,7 @@ Numbers are never typed by hand. Every `*.template.html` contains placeholders s
 - **Project update.** The update report and the update slides describe the repository on 26 October 2026 and use only the runs that were merged by then (`UPDATE_RUNS` in `support/report.py`; their result files have not changed since). A test checks that the two templates refer to no later run.
 - **Slides.** `slides.pdf` and `update_slides.pdf` are the rendered slides; the PPTX files are made from them, one picture per slide, so they always show the same slides.
 - **Posters.** `poster.html` is the planning poster (rendered image: `images/poster.png`); `poster_results.template.html` is the results poster (`images/poster_results.png`), filled by `python -m support.presentation`.
-- **Demo video.** `demo_video/` records the running demo website and cuts the video; `demo_video_script.md` explains how.
+- **Demo video.** `demo_video/` downloads the real voices, records the running demo website and cuts the video; `demo_video_script.md` explains how.
 
 ```bash
 python -m support.visualization --results results --out images   # the results figures the poster uses
@@ -120,6 +120,10 @@ python -m support.slides_pptx && python -m support.slides_pptx --update   # both
 | `h5:p` | 0.003 | `results/hypotheses.csv` |
 | `fsc:w2v2_untrained:unseen:accuracy` | 2.8% | `results/M4_shafil/w2v2_untrained/fsc/summary.json` |
 | `fsc:w2v2_probe:unseen:accuracy` | 60.5% | `results/M4_shafil/w2v2_probe/fsc/summary.json` |
+| `real:command:n` | 9 | `results/demo_voices/real_voices.csv` |
+| `real:command:whisper_small` | 8/9 | `results/demo_voices/real_voices.csv` |
+| `real:command:w2v2_15ep` | 4/9 | `results/demo_voices/real_voices.csv` |
+| `real:command:random_forest` | 1/9 | `results/demo_voices/real_voices.csv` |
 | `voices:english:n` | 6 | `results/demo_voices/system_voices.csv` |
 | `voices:english:whisper_small` | 6/6 | `results/demo_voices/system_voices.csv` |
 | `voices:english:w2v2_15ep` | 6/6 | `results/demo_voices/system_voices.csv` |

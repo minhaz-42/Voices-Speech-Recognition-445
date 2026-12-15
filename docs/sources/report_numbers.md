@@ -103,6 +103,11 @@ Written by `python -m support.report`; do not edit by hand. Every number and tab
 | `fsc:wavlm_15ep_noise:fold_std` | 28.0 | `results/all_results.csv` |
 | `fsc:w2v2_15ep:random:accuracy` | 85.5% | `results/M1_tanvir/w2v2_15ep/fsc/summary.json` |
 | `fsc:w2v2_15ep:unseen:accuracy` | 92.8% | `results/M1_tanvir/w2v2_15ep/fsc/summary.json` |
+| `real:command:n` | 9 | `results/demo_voices/real_voices.csv` |
+| `real:command:whisper_small` | 8/9 | `results/demo_voices/real_voices.csv` |
+| `real:command:w2v2_15ep` | 4/9 | `results/demo_voices/real_voices.csv` |
+| `real:command:random_forest` | 1/9 | `results/demo_voices/real_voices.csv` |
+| `real:other:whisper_small` | 3/3 | `results/demo_voices/real_voices.csv` |
 | `demo:whisper_small` | 3/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:svm` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
 | `demo:w2v2_probe` | 0/3 | `results/demo_check/shafil_voice_fsc.csv` |
