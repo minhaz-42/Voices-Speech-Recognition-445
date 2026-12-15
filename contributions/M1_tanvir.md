@@ -8,7 +8,7 @@ Lead · data preparation, shared code, Whisper pipeline, noise tests, inference,
 | **GitHub** | [@minhaz-42](https://github.com/minhaz-42) |
 | **Branch** | `main` |
 | **Working page** | [docs/team/M1_tanvir.md](../docs/team/M1_tanvir.md) (task cards, weekly faculty update, handoff log) |
-| **In numbers** | 31 tasks done, 0 in progress · 122 commits · 4 runs with results · 607 files created |
+| **In numbers** | 31 tasks done, 0 in progress · 124 commits · 4 runs with results · 607 files created |
 
 ## Tasks
 
@@ -87,12 +87,14 @@ Also changed by Tanvir (created by someone else):
 
 ## Commits
 
-122 commits on `main` under Tanvir's name (minhaz, Tanvir Ahmed), newest first; merge commits are not counted.
+124 commits on `main` under Tanvir's name (minhaz, Tanvir Ahmed), newest first; merge commits are not counted.
 
-<details><summary>Show all 122 commits</summary>
+<details><summary>Show all 124 commits</summary>
 
 | Date | Commit | Message |
 |---|---|---|
+| 2026-12-15 | [`c723e44`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/c723e44519b832c0b6dee93e10c34c295e40cf75) | T27: demo video one minute long with a voice-over; the soundtrack starts with the picture |
+| 2026-12-15 | [`3484a2c`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/3484a2cf7d9f6c2e7d33228d59fd4f151319dd02) | T50: member pages regenerated |
 | 2026-12-15 | [`f37df30`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/f37df30d8450dc5d7eea5c5db3074be1ec10ac27) | T27: board and faculty update for the redesigned demo |
 | 2026-12-15 | [`f06abf1`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/f06abf17dac44865f2be993a37e5f9a0de97816a) | T25: report, slides and README describe the new demo and give the check of all 15 real clips |
 | 2026-12-15 | [`62ffe0f`](https://github.com/minhaz-42/Voices-Speech-Recognition-445/commit/62ffe0f2bb820e90bfc05c39de6eb9fdf52bf17d) | T27: demo video re-recorded on the new site (five English voices and a German one); six voices in other languages added to the clip check |
