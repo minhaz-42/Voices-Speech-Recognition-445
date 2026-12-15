@@ -1,17 +1,21 @@
 """Record the Earshot demo site (``python app.py``) as a captioned one-minute screen video (T27).
 
-Drives the real site in Chrome with Playwright. It presses the real voices of the site one after
-the other (``outputs/real_voices``, see ``get_real_voices.py``): four people speaking a command,
-then a speech on video and a song, which are not commands. For each the site plays the voice and
-shows the detected command and the answer of each recogniser. Then the session table, the
+Drives the real site in Chrome with Playwright. It presses six of the real voices the site
+offers (``outputs/real_voices``, see ``get_real_voices.py``): five people speaking a command in
+English and one speaking German. For each, the site plays the voice and shows the command it
+detected, the language it heard and the answer of each recogniser. Then the session table, the
 signal panels and the results chart. Captions in plain words replace narration. The script
 writes the raw browser video and ``events.json`` (when each voice was pressed and answered);
 ``edit_demo.py`` then lays the voices on the soundtrack, so each one is heard while it is shown.
 
-Every number in a caption is read from the repository at recording time: the accuracies from the
-site's own ``/api/meta`` (``results/``) and the totals of the clip check from
-``results/demo_voices/real_voices.csv``. The script also compares every answer on screen with
-that table and stops with an error if one differs, so the video cannot disagree with the file.
+The six voices are examples: they were chosen among the clips whose command Whisper finds and
+whose language it names with confidence. What every recogniser answers for all the clips,
+right or wrong, is in ``results/demo_voices/real_voices.csv``, and the last caption says so.
+
+Every number in a caption is read from the repository at recording time (the accuracies from
+the site's own ``/api/meta``, that is ``results/``). The script also compares every answer and
+language on screen with the clip check and stops with an error if one differs, so the video
+cannot disagree with the file.
 
 Needs Playwright, which is not in requirements.txt (only this script uses it)::
 
@@ -38,10 +42,9 @@ from playwright.sync_api import sync_playwright
 URL, OUT, CLIPS = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 CHECK = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("results/demo_voices/real_voices.csv")
 W, H, BAND = 1440, 900, 92          # recorded larger and scaled to 1280x800; the caption band takes the bottom
-SHOWN = ["voice-1", "voice-2", "voice-3", "voice-4", "kennedy-video", "navy-song"]   # `name` in clips.csv
-HOLD = 2.4                          # seconds each answer stays on screen
-NAMES = {"whisper_small": "Whisper", "w2v2_15ep": "our wav2vec 2.0", "w2v2_15ep_noise": "our wav2vec 2.0",
-         "random_forest": "Random Forest", "svm": "SVM", "knn": "k-NN", "w2v2_probe": "the linear probe"}
+SHOWN = ["voice-1", "voice-2", "voice-4", "voice-5", "voice-7", "voice-15"]   # `name` in clips.csv
+HOLD = 2.5                          # seconds each answer stays on screen
+SURE = 0.5                          # as in support/web/app.js: below this the site calls the language unclear
 
 SETUP_JS = """
 () => {
@@ -50,14 +53,13 @@ SETUP_JS = """
     html { scroll-behavior: auto !important; overflow-anchor: none; }
     body { padding-bottom: %(band)dpx; }
     .models-note { display: none; }
+    body.demo-studio .top { display: none; }       /* the three steps then fit above the caption */
     #demo-caption { position: fixed; left: 0; right: 0; bottom: 0; height: %(band)dpx; z-index: 99999;
       display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 44px;
-      background: #0b1033; color: #fff; border-top: 5px solid #ffb703;
-      font: 600 25px/1.28 "Bricolage Grotesque", "IBM Plex Sans", Arial, sans-serif; letter-spacing: -0.01em; }
-    #demo-caption b { color: #ffb703; font-weight: 800; }
-    #demo-caption span { color: #c5cbf5; font-weight: 500; font-size: 21px; }
-    #demo-caption .ok { color: #3ddc97; font-weight: 800; }
-    #demo-caption .no { color: #ff8fa3; font-weight: 800; }`;
+      background: #040a3d; color: #fff; border-top: 4px solid #1167d6;
+      font: 600 25px/1.3 "Plus Jakarta Sans", "Inter", Arial, sans-serif; letter-spacing: -0.015em; }
+    #demo-caption b { color: #7cc6ff; font-weight: 800; }
+    #demo-caption span { color: #c8cff5; font-weight: 500; font-size: 20px; letter-spacing: 0; }`;
   document.head.appendChild(style);
   const bar = document.createElement('div');
   bar.id = 'demo-caption';
@@ -66,31 +68,19 @@ SETUP_JS = """
 """ % {"band": BAND}
 
 
-def check_rows(check: Path) -> list[dict[str, str]]:
-    """The rows of the clip check (``app.py --check-list``)."""
-    with open(check, encoding="utf-8") as handle:
-        return list(csv.DictReader(handle))
+def language_of(code: str) -> str:
+    """English name of a Whisper language code, as the site shows it."""
+    from transformers.models.whisper.tokenization_whisper import LANGUAGES
 
-
-def totals(rows: list[dict[str, str]]) -> dict[str, str]:
-    """``correct of total`` per recogniser for the command clips, and ``whisper_small:none`` for the others."""
-    out: dict[str, list[int]] = {}
-    for row in rows:
-        command = row.get("kind", "command") == "command"
-        if not command and row["recognizer"] != "whisper_small":
-            continue
-        done = out.setdefault(row["recognizer"] if command else "whisper_small:none", [0, 0])
-        done[0] += row["correct"].strip().lower() == "true"
-        done[1] += 1
-    return {key: f"{a} of {b}" for key, (a, b) in out.items()}
+    return LANGUAGES.get(code, code).title()
 
 
 def main() -> None:
     with open(CLIPS / "clips.csv", encoding="utf-8") as handle:
         listed = {row["name"]: row for row in csv.DictReader(handle)}
-    rows = check_rows(CHECK)
+    with open(CHECK, encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
     expected = {(row["file"], row["recognizer"]): row for row in rows}
-    check = totals(rows)
     differences: list[str] = []
     clips = [listed[name] for name in SHOWN if name in listed]
     events: dict = {"clips": [], "size": [W, H]}
@@ -114,9 +104,8 @@ def main() -> None:
         if meta["whisper"]["status"] != "ready":
             raise SystemExit("Whisper is not ready yet: wait until the site shows it as ready.")
         accuracy = {r["run"]: f"{100 * r['unseen']:.1f}%" for r in meta["results"] if r["unseen"] is not None}
-        runs = ["whisper_small", *[m["run"] for m in meta["models"]]]
         page.evaluate(SETUP_JS)
-        page.wait_for_timeout(1200)
+        page.wait_for_timeout(1400)
         cap = lambda html: page.evaluate("(h) => { document.getElementById('demo-caption').innerHTML = `<div>${h}</div>`; }", html)
         # jump, do not glide: a gliding scroll is drawn unevenly while the models keep the processor busy
         scroll = lambda selector, gap=70: page.evaluate(
@@ -128,52 +117,50 @@ def main() -> None:
             page.wait_for_timeout(600)
             before = page.locator("#log-body tr").count()
             pressed = now()
-            page.evaluate("(f) => document.querySelector(`.sample[data-file=\"${f}\"]`).click()", clip["file"])
+            page.evaluate("(n) => document.querySelector(`.sample[data-name=\"${n}\"]`).click()", clip["name"])
             page.wait_for_function("(n) => document.querySelectorAll('#log-body tr').length > n", arg=before,
                                    timeout=120000)
-            answered = now()
-            seconds = page.evaluate("() => { const v = document.getElementById('now-video');"
-                                    " return (v && !v.hidden && isFinite(v.duration)) ? v.duration : null; }")
-            events["clips"].append({"file": clip["file"], "pressed": pressed, "answered": answered, "video_s": seconds})
-            # what the page shows for each recogniser, compared with the saved check
-            shown = page.eval_on_selector_all(".model-card", "els => els.map(e => [e.dataset.run, e.dataset.phrase, e.dataset.rejected])")
-            verdicts = []
-            for run, phrase_id, rejected in shown:
+            events["clips"].append({"file": clip["file"], "pressed": pressed, "answered": now()})
+            # what the page shows for each recogniser and the language, compared with the saved check
+            shown = page.eval_on_selector_all(".model-card", "els => els.map(e => [e.dataset.run, e.dataset.phrase])")
+            for run, phrase_id in shown:
                 row = expected.get((clip["file"], run))
-                if row is None or row["phrase_id"] != phrase_id or (run == "whisper_small" and (row["rejected"].lower() == "true") != (rejected == "1")):
-                    differences.append(f"{clip['file']} / {run}: the site shows {phrase_id} (rejected {rejected}), "
-                                       f"{CHECK.name} has {row and row['phrase_id']} (rejected {row and row.get('rejected')})")
-                if clip["expected"] != "none":
-                    right = phrase_id == clip["expected"] and rejected != "1"
-                    verdicts.append(f"{NAMES.get(run, run)} <span class='{'ok' if right else 'no'}'>{'✓' if right else '✗'}</span>")
-            if clip["expected"] == "none":
-                heard = page.inner_text("#heard .said")
-                cap(f"Whisper wrote down {heard}: <b>not a command</b>, and Earshot says so")
+                if row is None or row["phrase_id"] != phrase_id:
+                    differences.append(f"{clip['file']} / {run}: the site shows {phrase_id}, {CHECK.name} has "
+                                       f"{row and row['phrase_id']}")
+            language = page.evaluate("() => { const c = document.querySelector('#verdict-chips .is-lang');"
+                                     " return c ? c.dataset.language : ''; }")
+            saved = expected.get((clip["file"], "whisper_small"), {})
+            should = language_of(saved.get("spoken_language", "")) if float(saved.get("spoken_probability") or 0) >= SURE else "unclear"
+            if language != should:
+                differences.append(f"{clip['file']}: the site hears {language}, {CHECK.name} has {should}")
+            command = page.inner_text("#phrase")
+            if clip.get("mode") == "any":
+                cap(f"Earshot hears <b>{language}</b>, translates it and detects <b>&ldquo;{command}&rdquo;</b>")
             else:
-                cap("Right command? &nbsp; " + " &nbsp;·&nbsp; ".join(verdicts))
+                cap(f"Earshot hears <b>{language}</b> and detects <b>&ldquo;{command}&rdquo;</b>")
             page.wait_for_timeout(int(HOLD * 1000))
 
         events["start"] = now()
         cap("<b>Earshot</b> listens to a voice and tells which of <b>50 smart-home commands</b> was said")
-        page.wait_for_timeout(4000)
+        page.wait_for_timeout(4200)
 
-        scroll("#try", 72)
+        page.evaluate("document.body.classList.add('demo-studio')")
+        scroll("#try", 10)
         cap("The voices are <b>real people</b>, not our team and not from our training data<br>"
-            "<span>Recordings: SLURP dataset (CC BY-NC 4.0); NASA and US Navy Band (public domain)</span>")
-        page.wait_for_timeout(2500)
+            "<span>Recordings: SLURP dataset and Tatoeba (CC BY-NC 4.0)</span>")
+        page.wait_for_timeout(2600)
 
-        number = 0
-        for clip in clips:
-            if clip["expected"] != "none":
-                number += 1
+        for number, clip in enumerate(clips, start=1):
+            if clip.get("mode") == "any":
+                play(clip, f"Real voice {number}, in <b>{clip['language']}</b>: &ldquo;{clip['spoken']}&rdquo; "
+                           f"<span>= {clip['meaning']}</span>")
+            else:
                 who = clip["voice"].split(",")[0].lower()
                 play(clip, f"Real voice {number} &middot; a {who} says: <b>&ldquo;{clip['spoken']}&rdquo;</b>")
-            elif clip.get("kind") == "video":
-                play(clip, "Not a command: a <b>video</b> of President Kennedy, 1962")
-            else:
-                play(clip, "Not a command: a <b>song</b> by the US Navy Band")
 
-        cap("Every voice of this video: what was said, what Whisper wrote down, the command detected")
+        page.evaluate("document.body.classList.remove('demo-studio')")
+        cap("Every voice of this video: what was said, the language heard, what Whisper wrote down, the command")
         scroll("#log", 84)
         page.wait_for_timeout(3600)
 
@@ -184,13 +171,13 @@ def main() -> None:
         cap(f"On speakers never heard in training: Whisper <b>{accuracy.get('whisper_small', 'TBD')}</b>, our fine-tuned "
             f"wav2vec&nbsp;2.0 <b>{accuracy.get('w2v2_15ep', 'TBD')}</b>, Random Forest <b>{accuracy.get('random_forest', 'TBD')}</b>")
         scroll("#results", 76)
-        page.wait_for_timeout(3800)
+        page.wait_for_timeout(4200)
 
-        neural = next((run for run in runs if run.startswith("w2v2")), "")
-        cap(f"All 12 real clips: Whisper found <b>{check.get('whisper_small', '?')}</b> commands and rejected "
-            f"<b>{check.get('whisper_small:none', '?')}</b> non-commands; wav2vec&nbsp;2.0 <b>{check.get(neural, '?')}</b><br>"
-            "<span>github.com/minhaz-42/Voices-Speech-Recognition-445</span>")
-        page.wait_for_timeout(3900)
+        n_clips = len({row["file"] for row in rows})
+        cap("<b>github.com/minhaz-42/Voices-Speech-Recognition-445</b><br>"
+            f"<span>code, results of every model, and every answer for all {n_clips} real clips "
+            "(results/demo_voices/real_voices.csv)</span>")
+        page.wait_for_timeout(3600)
         events["end"] = now()
         video = page.video
         ctx.close()

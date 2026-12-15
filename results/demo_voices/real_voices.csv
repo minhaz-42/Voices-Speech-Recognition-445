@@ -1,37 +1,46 @@
-file,voice,language,spoken,mode,kind,recognizer,expected,phrase_id,text,score,transcript,whisper_language,rejected,correct
-Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,w2v2_15ep,FSC41,FSC13,kitchen lights on,0.0896,,,,False
-Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,random_forest,FSC41,FSC41,turn the lights on,0.0655,,,,True
-Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,whisper_small,FSC41,FSC41,turn the lights on,1.0,Turn the lights on.,en,False,True
-Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,w2v2_15ep,FSC25,FSC25,switch off the lights,0.1133,,,,True
-Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,random_forest,FSC25,FSC44,turn the volume up,0.0647,,,,False
-Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,whisper_small,FSC25,FSC25,switch off the lights,1.0,Switch off the lights.,en,False,True
-Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,w2v2_15ep,FSC33,FSC16,lights off in the bedroom,0.117,,,,False
-Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,random_forest,FSC33,FSC16,lights off in the bedroom,0.0739,,,,False
-Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,whisper_small,FSC33,FSC33,turn down the volume,0.5,PDA turned down the volume.,en,False,True
-Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,w2v2_15ep,FSC18,FSC18,play the music,0.1745,,,,True
-Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,random_forest,FSC18,FSC14,lamp off,0.0734,,,,False
-Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,whisper_small,FSC18,FSC18,play the music,1.0,Play the music.,en,False,True
-Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,w2v2_15ep,FSC23,FSC23,stop the music,0.16,,,,True
-Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,random_forest,FSC23,FSC05,increase the heating,0.0572,,,,False
-Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,whisper_small,FSC23,FSC23,stop the music,1.0,Stop the music.,en,False,True
-Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,w2v2_15ep,FSC44,FSC44,turn the volume up,0.2221,,,,True
-Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,random_forest,FSC44,FSC21,resume,0.0736,,,,False
-Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,whisper_small,FSC44,FSC44,turn the volume up,0.75,And the volume up.,en,False,True
-Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,w2v2_15ep,FSC29,FSC30,switch the lights on,0.1222,,,,False
-Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,random_forest,FSC29,FSC31,thats too loud,0.0667,,,,False
-Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,whisper_small,FSC29,FSC29,switch the lights off,1.0,switch the lights off,en,False,True
-Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,w2v2_15ep,FSC50,FSC44,turn the volume up,0.0909,,,,False
-Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,random_forest,FSC50,FSC49,volume mute,0.0719,,,,False
-Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,whisper_small,FSC50,FSC50,volume up,1.0,Volume up.,en,False,True
-Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,w2v2_15ep,FSC20,FSC01,bring my shoes,0.1407,,,,False
-Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,random_forest,FSC20,FSC21,resume,0.0709,,,,False
-Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,whisper_small,FSC20,FSC32,thats too quiet,0.3333,Quiet.,en,True,False
-Kennedy - We choose to go to the Moon.mp4,"A speech on video, 1962",English,We choose to go to the Moon,english,video,w2v2_15ep,none,FSC42,turn the lights on in the kitchen,0.07,,,,
-Kennedy - We choose to go to the Moon.mp4,"A speech on video, 1962",English,We choose to go to the Moon,english,video,random_forest,none,FSC33,turn down the volume,0.0625,,,,
-Kennedy - We choose to go to the Moon.mp4,"A speech on video, 1962",English,We choose to go to the Moon,english,video,whisper_small,none,FSC42,turn the lights on in the kitchen,0.1429,We choose to go to the moon.,en,True,True
-Armstrong - one small step.wav,"From the Moon, 1969",English,That's one small step for man,english,speech,w2v2_15ep,none,FSC44,turn the volume up,0.1366,,,,
-Armstrong - one small step.wav,"From the Moon, 1969",English,That's one small step for man,english,speech,random_forest,none,FSC14,lamp off,0.107,,,,
-Armstrong - one small step.wav,"From the Moon, 1969",English,That's one small step for man,english,speech,whisper_small,none,FSC45,turn up the heat in the kitchen,0.0,That's one small step for man.,en,True,True
-Navy Band - America the Beautiful.wav,"US Navy Band, a song",English,America! America!,english,music,w2v2_15ep,none,FSC22,start the music,0.0662,,,,
-Navy Band - America the Beautiful.wav,"US Navy Band, a song",English,America! America!,english,music,random_forest,none,FSC25,switch off the lights,0.1171,,,,
-Navy Band - America the Beautiful.wav,"US Navy Band, a song",English,America! America!,english,music,whisper_small,none,FSC22,start the music,0.0,"America, America",en,True,True
+file,voice,language,spoken,mode,kind,recognizer,expected,phrase_id,text,score,transcript,whisper_language,spoken_language,spoken_probability,rejected,correct,language_right
+Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,w2v2_15ep,FSC41,FSC13,kitchen lights on,0.0896,,,,,,False,
+Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,random_forest,FSC41,FSC41,turn the lights on,0.0655,,,,,,True,
+Voice 1 - turn the lights on.wav,"Man, native speaker",English,turn the lights on,english,command,whisper_small,FSC41,FSC41,turn the lights on,1.0,Turn the lights on.,en,en,0.6885,False,True,True
+Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,w2v2_15ep,FSC25,FSC25,switch off the lights,0.1133,,,,,,True,
+Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,random_forest,FSC25,FSC44,turn the volume up,0.0647,,,,,,False,
+Voice 2 - switch off the lights.wav,"Woman, native speaker",English,switch off the lights,english,command,whisper_small,FSC25,FSC25,switch off the lights,1.0,Switch off the lights.,en,en,0.9663,False,True,True
+Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,w2v2_15ep,FSC33,FSC16,lights off in the bedroom,0.117,,,,,,False,
+Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,random_forest,FSC33,FSC16,lights off in the bedroom,0.0739,,,,,,False,
+Voice 3 - turn down the volume.wav,"Woman, non-native speaker",English,turn down the volume,english,command,whisper_small,FSC33,FSC33,turn down the volume,0.5,PDA turned down the volume.,en,en,0.3591,False,True,True
+Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,w2v2_15ep,FSC18,FSC18,play the music,0.1745,,,,,,True,
+Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,random_forest,FSC18,FSC14,lamp off,0.0734,,,,,,False,
+Voice 4 - play the music.wav,"Woman, native speaker",English,play the music,english,command,whisper_small,FSC18,FSC18,play the music,1.0,Play the music.,en,en,0.902,False,True,True
+Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,w2v2_15ep,FSC23,FSC23,stop the music,0.16,,,,,,True,
+Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,random_forest,FSC23,FSC05,increase the heating,0.0572,,,,,,False,
+Voice 5 - stop the music.wav,"Woman, non-native speaker",English,stop the music,english,command,whisper_small,FSC23,FSC23,stop the music,1.0,Stop the music.,en,en,0.8599,False,True,True
+Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,w2v2_15ep,FSC44,FSC44,turn the volume up,0.2221,,,,,,True,
+Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,random_forest,FSC44,FSC21,resume,0.0736,,,,,,False,
+Voice 6 - turn the volume up.wav,"Man, native speaker",English,turn the volume up,english,command,whisper_small,FSC44,FSC44,turn the volume up,0.75,And the volume up.,en,fr,0.2405,False,True,False
+Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,w2v2_15ep,FSC29,FSC30,switch the lights on,0.1222,,,,,,False,
+Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,random_forest,FSC29,FSC31,thats too loud,0.0667,,,,,,False,
+Voice 7 - switch the lights off.wav,"Man, non-native speaker",English,switch the lights off,english,command,whisper_small,FSC29,FSC29,switch the lights off,1.0,switch the lights off,en,en,0.6788,False,True,True
+Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,w2v2_15ep,FSC50,FSC44,turn the volume up,0.0909,,,,,,False,
+Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,random_forest,FSC50,FSC49,volume mute,0.0719,,,,,,False,
+Voice 8 - volume up.wav,"Man, non-native speaker",English,volume up,english,command,whisper_small,FSC50,FSC50,volume up,1.0,Volume up.,en,en,0.4652,False,True,True
+Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,w2v2_15ep,FSC20,FSC01,bring my shoes,0.1407,,,,,,False,
+Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,random_forest,FSC20,FSC21,resume,0.0709,,,,,,False,
+Voice 9 - quieter.wav,"Woman, non-native speaker",English,quieter,english,command,whisper_small,FSC20,FSC32,thats too quiet,0.3333,Quiet.,en,en,0.3998,True,False,True
+Voice 10 - German.mp3,German speaker,German,Dreh bitte die Lautstärke runter,any,command,w2v2_15ep,FSC33,FSC28,switch on the kitchen lights,0.1038,,,,,,False,
+Voice 10 - German.mp3,German speaker,German,Dreh bitte die Lautstärke runter,any,command,random_forest,FSC33,FSC03,decrease the temperature in the bedroom,0.0644,,,,,,False,
+Voice 10 - German.mp3,German speaker,German,Dreh bitte die Lautstärke runter,any,command,whisper_small,FSC33,FSC44,turn the volume up,1.0,Turn the volume up.,de,de,0.994,False,False,True
+Voice 11 - Russian.mp3,Russian speaker,Russian,Убавь громкости,any,command,w2v2_15ep,FSC33,FSC41,turn the lights on,0.0848,,,,,,False,
+Voice 11 - Russian.mp3,Russian speaker,Russian,Убавь громкости,any,command,random_forest,FSC33,FSC43,turn the temperature down,0.0847,,,,,,False,
+Voice 11 - Russian.mp3,Russian speaker,Russian,Убавь громкости,any,command,whisper_small,FSC33,FSC49,volume mute,0.5,volume decrease.,ru,ru,0.92,False,False,True
+Voice 12 - French.mp3,French speaker,French,Éteins la lumière,any,command,w2v2_15ep,FSC25,FSC23,stop the music,0.0931,,,,,,False,
+Voice 12 - French.mp3,French speaker,French,Éteins la lumière,any,command,random_forest,FSC25,FSC38,turn the heat down,0.0959,,,,,,False,
+Voice 12 - French.mp3,French speaker,French,Éteins la lumière,any,command,whisper_small,FSC25,FSC34,turn off the lamp,0.75,Turn off the light.,fr,fr,0.9915,False,False,True
+Voice 13 - Spanish.mp3,Spanish speaker,Spanish,"Enciende la luz, por favor",any,command,w2v2_15ep,FSC41,FSC42,turn the lights on in the kitchen,0.0918,,,,,,False,
+Voice 13 - Spanish.mp3,Spanish speaker,Spanish,"Enciende la luz, por favor",any,command,random_forest,FSC41,FSC07,increase the heating in the kitchen,0.0775,,,,,,False,
+Voice 13 - Spanish.mp3,Spanish speaker,Spanish,"Enciende la luz, por favor",any,command,whisper_small,FSC41,FSC36,turn on the bathroom lights,0.6,Turn on the light please.,es,es,0.9925,False,False,True
+Voice 14 - Japanese.mp3,Japanese speaker,Japanese,電気をつけてください。,any,command,w2v2_15ep,FSC41,FSC28,switch on the kitchen lights,0.076,,,,,,False,
+Voice 14 - Japanese.mp3,Japanese speaker,Japanese,電気をつけてください。,any,command,random_forest,FSC41,FSC18,play the music,0.0554,,,,,,False,
+Voice 14 - Japanese.mp3,Japanese speaker,Japanese,電気をつけてください。,any,command,whisper_small,FSC41,FSC37,turn on the lamp,0.5,Please turn on the light.,ja,ja,0.9886,False,False,True
+Voice 15 - German.mp3,German speaker,German,Drehe bitte die Lautstärke herunter,any,command,w2v2_15ep,FSC33,FSC28,switch on the kitchen lights,0.1175,,,,,,False,
+Voice 15 - German.mp3,German speaker,German,Drehe bitte die Lautstärke herunter,any,command,random_forest,FSC33,FSC03,decrease the temperature in the bedroom,0.0497,,,,,,False,
+Voice 15 - German.mp3,German speaker,German,Drehe bitte die Lautstärke herunter,any,command,whisper_small,FSC33,FSC33,turn down the volume,1.0,Turn down the volume.,de,de,0.9981,False,True,True

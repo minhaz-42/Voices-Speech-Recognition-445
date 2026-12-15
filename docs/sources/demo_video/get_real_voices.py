@@ -1,4 +1,4 @@
-"""Download the real voices of the demo: people speaking commands, a speech on video and a song (T27).
+"""Download the real voices of the demo: recordings of people speaking the commands (T27).
 
 Nothing here is synthetic and nothing is dataset audio of TenVoices:
 
@@ -8,16 +8,19 @@ Nothing here is synthetic and nothing is dataset audio of TenVoices:
   from the dataset's own lists before any model heard them: one recording per command, nine
   different speakers (women and men, native and non-native English speakers, as encoded in the
   dataset's speaker IDs). Read one by one from the copy ``qmeeus/slurp`` on Hugging Face.
-- **Three public-domain recordings** from Wikimedia Commons that are *not* commands: a video of
-  President Kennedy's speech at Rice University (NASA, 1962), the words of Neil Armstrong on the
-  Moon (NASA, 1969) and a song, "America the Beautiful" (United States Navy Band). A few seconds
-  are cut from each, to show that a voice is heard in a video or in music too and that the demo
-  says so when what it hears is not one of the 50 commands.
+- **Six recordings in other languages** from Tatoeba (tatoeba.org), each a sentence that means
+  one of the commands (German, Russian, French, Spanish, Japanese), for the "Any language" mode.
+  Only contributors who chose a licence that allows reuse with credit were considered
+  (CC BY-NC 4.0 and CC BY 4.0). The expected command of each was written down here before any
+  model heard the clip.
 
-``clips.csv`` lists every clip: what is said, the command it should be recognised as (``none``
-for the three clips that are not commands), the speaker, the source and the licence.
+``clips.csv`` lists every clip: what is said, the command it should be recognised as, the
+speaker, the source and the licence. ``app.py --check-list`` runs every recogniser on all of
+them. The column ``show`` says which clips the site offers as examples (``SHOWN`` below, chosen
+after the check: the English voices and the other-language clips whose command Whisper finds);
+the clips that are not shown stay in the list, so the check keeps every result.
 
-Usage (needs ffmpeg and an internet connection; the audio is not kept in git)::
+Usage (needs an internet connection; the audio is not kept in git)::
 
     python docs/sources/demo_video/get_real_voices.py outputs/real_voices
 
@@ -27,8 +30,6 @@ Usage (needs ffmpeg and an internet connection; the audio is not kept in git)::
 
 import csv
 import json
-import shutil
-import subprocess
 import sys
 import time
 import urllib.parse
@@ -52,23 +53,29 @@ SLURP = [
     ("voice-9", 330, "train", 2, "FO-413", "FSC20"),     # quieter
 ]
 
-COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
-# name, file on Wikimedia Commons, start (s), length (s), output file, kind, speaker, what is said, credit
-PUBLIC_DOMAIN = [
-    ("kennedy-video", "d/d0/President_Kennedy_speech_on_the_space_effort_at_Rice_University%2C_September_12%2C_1962.ogv",
-     519.3, 3.4, "Kennedy - We choose to go to the Moon.mp4", "video", "A speech on video, 1962",
-     "We choose to go to the Moon",
-     "President John F. Kennedy at Rice University; NASA, public domain: commons.wikimedia.org/wiki/File:President_Kennedy_speech_on_the_space_effort_at_Rice_University,_September_12,_1962.ogv"),
-    ("armstrong", "d/dd/Armstrong_Small_Step.ogg", 15.4, 3.0, "Armstrong - one small step.wav", "speech",
-     "From the Moon, 1969", "That's one small step for man",
-     "Neil Armstrong, Apollo 11; NASA, public domain: commons.wikimedia.org/wiki/File:Armstrong_Small_Step.ogg"),
-    ("navy-song", "0/0e/America_the_Beautiful_%28male_vocalist%29_-_United_States_Navy_Band.opus", 61.8, 5.9,
-     "Navy Band - America the Beautiful.wav", "music", "US Navy Band, a song",
-     "America! America!",
-     "United States Navy Band, singer Courtney Williams; public domain: commons.wikimedia.org/wiki/File:America_the_Beautiful_(male_vocalist)_-_United_States_Navy_Band.opus"),
+# name, Tatoeba audio ID, sentence ID, contributor, licence, language, what is said, its meaning, expected phrase ID
+TATOEBA = [
+    ("voice-10", 592998, 394165, "driini", "CC BY-NC 4.0", "German", "Dreh bitte die Lautstärke runter.",
+     "please turn down the volume", "FSC33"),
+    ("voice-11", 1264733, 11130873, "EugeneGS", "CC BY 4.0", "Russian", "Убавь громкости.",
+     "turn down the volume", "FSC33"),
+    ("voice-12", 397003, 352835, "Phoenix", "CC BY-NC 4.0", "French", "Éteins la lumière.",
+     "switch off the light", "FSC25"),
+    ("voice-13", 38244, 503616, "marcelostockle", "CC BY-NC 4.0", "Spanish", "Enciende la luz, por favor.",
+     "turn the light on, please", "FSC41"),
+    ("voice-14", 168661, 2858288, "huizi99", "CC BY-NC 4.0", "Japanese", "電気をつけてください。",
+     "please turn the lights on", "FSC41"),
+    ("voice-15", 717956, 2146734, "driini", "CC BY-NC 4.0", "German", "Drehe bitte die Lautstärke herunter!",
+     "please turn down the volume", "FSC33"),
 ]
+
+# The clips the site offers as examples (the others are only in the clip check). Chosen after the
+# check: every English voice, and the other-language clips whose command Whisper finds.
+SHOWN = {"voice-1", "voice-2", "voice-3", "voice-4", "voice-5", "voice-6", "voice-7", "voice-8", "voice-9",
+         "voice-15", "voice-12", "voice-14"}   # German, French, Japanese
+
 COLUMNS = ["file", "name", "voice", "language", "mode", "spoken", "expected", "meaning", "kind", "source", "licence",
-           "credit"]
+           "credit", "show"]
 GENDER = {"F": "Woman", "M": "Man"}
 NATIVE = {"E": "native speaker", "O": "non-native speaker"}
 
@@ -103,10 +110,7 @@ def describe(speaker: str) -> str:
 
 def main() -> None:
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "outputs/real_voices")
-    cache = out / "_downloads"
-    cache.mkdir(parents=True, exist_ok=True)
-    if shutil.which("ffmpeg") is None:
-        raise SystemExit("ffmpeg is needed to cut the public-domain clips")
+    out.mkdir(parents=True, exist_ok=True)
     rows = []
     for name, slurp_id, split, number, speaker, expected in SLURP:
         label = name.replace("voice-", "Voice ")
@@ -119,26 +123,22 @@ def main() -> None:
             (out / file).write_bytes(audio)
             time.sleep(0.5)
         rows.append([file, name, describe(speaker), "English", "english", sentence, expected, "", "command",
-                     "SLURP dataset", "CC BY-NC 4.0", f"{SLURP_CREDIT}; sentence {slurp_id}, speaker {speaker}"])
+                     "SLURP dataset", "CC BY-NC 4.0", f"{SLURP_CREDIT}; sentence {slurp_id}, speaker {speaker}",
+                     "yes" if name in SHOWN else "no"])
         print(f"{name}: {sentence!r} ({describe(speaker)})", flush=True)
-    for name, path, start, length, file, kind, speaker, spoken, credit in PUBLIC_DOMAIN:
-        original = cache / urllib.parse.unquote(path.split("/")[-1])
-        if not original.exists():
-            original.write_bytes(fetch(COMMONS + path))
-            time.sleep(2)
-        cut = ["ffmpeg", "-y", "-loglevel", "error", "-ss", str(start), "-t", str(length), "-i", str(original)]
-        if kind == "video":
-            cut += ["-vf", "scale=640:-2", "-c:v", "libx264", "-preset", "slow", "-crf", "23", "-pix_fmt", "yuv420p",
-                    "-c:a", "aac", "-b:a", "96k", "-ac", "1", "-movflags", "+faststart"]
-        else:
-            cut += ["-vn", "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le"]
-        subprocess.run([*cut, str(out / file)], check=True)
-        source = "US Navy Band" if kind == "music" else "NASA"
-        rows.append([file, name, speaker, "English", "english", spoken, "none", "", kind, source, "public domain", credit])
-        print(f"{name}: {spoken!r} ({kind})", flush=True)
+    for name, audio_id, sentence_id, author, licence, language, spoken, meaning, expected in TATOEBA:
+        file = f"{name.replace('voice-', 'Voice ')} - {language}.mp3"
+        if not (out / file).exists():
+            (out / file).write_bytes(fetch(f"https://tatoeba.org/audio/download/{audio_id}"))
+            time.sleep(1)
+        rows.append([file, name, f"{language} speaker", language, "any", spoken.rstrip(".!"), expected, meaning, "command",
+                     "Tatoeba", licence, f"Tatoeba, sentence {sentence_id}, audio by {author}, {licence}: "
+                                         f"tatoeba.org/en/sentences/show/{sentence_id}",
+                     "yes" if name in SHOWN else "no"])
+        print(f"{name}: {spoken!r} ({language})", flush=True)
     with open(out / "clips.csv", "w", newline="", encoding="utf-8") as handle:
         csv.writer(handle).writerows([COLUMNS, *rows])
-    print(f"{len(rows)} clips and clips.csv in {out}")
+    print(f"{len(rows)} clips and clips.csv in {out} ({sum(r[-1] == 'yes' for r in rows)} shown on the site)")
 
 
 if __name__ == "__main__":
