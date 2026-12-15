@@ -80,7 +80,8 @@ if total > 60.0:
     raise SystemExit(f"the video would be {total:.1f} s long: show fewer voices or shorten the voice-over (one minute at most)")
 length = max(total, LENGTH)
 print(f"{len(segments)} segments, {total:.1f} s of recording, filled up to {length:.1f} s; "
-      f"{len(ev['clips'])} voices and {len(ev.get('narration', []))} lines of voice-over", flush=True)
+      f"{len(ev['clips'])} voices and {len(ev.get('narration', []))} lines of voice-over ({ev.get('narrator', 'no voice-over')})",
+      flush=True)
 
 video = "".join(f"[0:v]trim={a:.3f}:{b:.3f},setpts=PTS-STARTPTS[v{i}];" for i, (a, b) in enumerate(segments))
 video += ("".join(f"[v{i}]" for i in range(len(segments)))

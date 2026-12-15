@@ -17,7 +17,9 @@
 
 ## The voice-over
 
-- The voice-over is a **computer voice** (the macOS voice "Samantha", made with `say`); the voices that are tested are real people. It never speaks while a real voice is heard: `record_demo.py` waits for each line to end before it presses a voice, and starts the next line only after the answer is on screen.
+- The voice-over is made by `demo_video/narration.py`. With an ElevenLabs key it is an **ElevenLabs voice** (default: the male narrator "Brian"; set `ELEVENLABS_VOICE` for another voice of your account); without a key it is the macOS voice "Samantha". Either way it is a computer voice; the voices that are tested are real people.
+- **The key:** put one line `ELEVENLABS_API_KEY=…` into a file called `.env` in the repository root (it is in `.gitignore`, so it is never committed), or set the environment variable. Only the text of the voice-over is sent to ElevenLabs.
+- It never speaks while a real voice is heard: `record_demo.py` waits for each line to end before it presses a voice, and starts the next line only after the answer is on screen. If the lines would make the video longer than a minute, they are made again a little faster.
 - Its text is written by `record_demo.py` from the same files as the captions (the commands from the clip check, the accuracies from `results/`), and the script stops if the site shows a different command than the voice-over is about to say.
 - **To narrate it yourselves:** run `record_demo.py` once; `outputs/demo_video/narration/lines.json` lists the 14 lines with their numbers. Record each line as `01.wav`, `02.wav`, … into one folder, then run `record_demo.py … results/demo_voices/real_voices.csv <that folder>` and `edit_demo.py` again: your recordings are used and the video is paced to them. `edit_demo.py` fills the video up to 59.5 s and refuses to make one longer than a minute, so keep the lines short.
 
@@ -68,7 +70,7 @@ python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/real_voic
 python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/earshot.png   # the picture in the report, slides and README
 ```
 
-Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`; the voice and speed of the voice-over are `NARRATOR` and `RATE` there, and the length the video is filled up to is `LENGTH` in `edit_demo.py`.
+Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`; the voice of the voice-over is set in `narration.py`, and the length the video is filled up to is `LENGTH` in `edit_demo.py`.
 
 ## Other voices
 

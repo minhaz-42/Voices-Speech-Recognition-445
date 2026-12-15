@@ -9,8 +9,10 @@ same words as captions. The script writes the raw browser video and ``events.jso
 voice was pressed and answered and when each line of the voice-over starts); ``edit_demo.py``
 then lays the voices and the voice-over on the soundtrack.
 
-The voice-over is a computer voice (macOS ``say``, voice ``NARRATOR``); it never speaks while one
-of the real voices is heard. To narrate it yourselves, record each line listed in
+The voice-over is made by ``narration.py``: an ElevenLabs voice when ``ELEVENLABS_API_KEY`` is
+set (in the environment or in ``.env``), otherwise the macOS voice. It never speaks while one of
+the real voices is heard, and when it would make the video longer than a minute it is made
+again a little faster. To narrate it yourselves, record each line listed in
 ``<output folder>/narration/lines.json`` as ``<number>.wav`` into a folder and pass that folder
 as the fifth argument: those recordings are used instead, and the video is paced to them.
 
@@ -40,14 +42,14 @@ added by ``edit_demo.py``).
 
 import csv
 import json
-import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
 
-import soundfile as sf
 from playwright.sync_api import sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from narration import Narration  # noqa: E402  (the module next to this script)
 
 URL, OUT, CLIPS = sys.argv[1], Path(sys.argv[2]), Path(sys.argv[3])
 CHECK = Path(sys.argv[4]) if len(sys.argv) > 4 else Path("results/demo_voices/real_voices.csv")
@@ -55,8 +57,8 @@ OWN_NARRATION = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 W, H, BAND = 1440, 900, 92          # recorded larger and scaled to 1280x800; the caption band takes the bottom
 SHOWN = ["voice-1", "voice-2", "voice-5", "voice-15"]   # `name` in clips.csv
 HOLD = 2.0                          # seconds each answer stays on screen at least
-NARRATOR, RATE = "Samantha", 182    # the macOS voice of the voice-over and its words per minute
 PAUSE = 0.35                        # seconds of quiet after each line of the voice-over
+LIMIT = 59.0                        # seconds the recording may last (edit_demo.py fills it up to 59.5)
 SURE = 0.5                          # as in support/web/app.js: below this the site calls the language unclear
 
 SETUP_JS = """
@@ -86,35 +88,6 @@ def language_of(code: str) -> str:
     from transformers.models.whisper.tokenization_whisper import LANGUAGES
 
     return LANGUAGES.get(code, code).title()
-
-
-class Narration:
-    """The voice-over: one sound file per line, made before the recording starts."""
-
-    def __init__(self, folder: Path, own: Path | None = None):
-        self.folder, self.own, self.lines = folder, own, []
-        folder.mkdir(parents=True, exist_ok=True)
-
-    def add(self, text: str) -> int:
-        """Prepare one line; returns its number. Your own ``<number>.wav`` is used if it exists."""
-        number = len(self.lines) + 1
-        target = self.folder / f"{number:02d}.wav"
-        own = self.own / f"{number:02d}.wav" if self.own else None
-        if own is not None and own.exists():
-            shutil.copyfile(own, target)
-        elif shutil.which("say"):
-            subprocess.run(["say", "-v", NARRATOR, "-r", str(RATE), "-o", str(target), "--data-format=LEI16@44100", text],
-                           check=True)
-        else:
-            raise SystemExit("the voice-over needs macOS `say`, or your own recordings (see the top of this file)")
-        self.lines.append({"number": number, "text": text, "file": target.name, "seconds": round(sf.info(target).duration, 3)})
-        return number
-
-    def seconds(self, number: int) -> float:
-        return self.lines[number - 1]["seconds"]
-
-    def save(self) -> None:
-        (self.folder / "lines.json").write_text(json.dumps(self.lines, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def spoken_number(text: str) -> str:
@@ -173,8 +146,17 @@ def main() -> None:
             f"Our wave to vec, {accuracy.get('w2v2_15ep', '').rstrip('%')}. "
             f"Random Forest, {accuracy.get('random_forest', '').rstrip('%')}.")
         line["end"] = voice.add("The code and every result are on GitHub.")
-        voice.save()
-        events["narration"] = []
+        # everything that is not voice-over: the real voices, the pauses and the short waits between the steps
+        import soundfile as sf
+
+        other = sum(sf.info(CLIPS / clip["file"]).duration + 0.95 for clip in clips) + PAUSE * len(voice.texts) + 2.0
+        voice.make()
+        if voice.total() + other > LIMIT:              # too long for one minute: the same lines, a little faster
+            voice.speed = min(1.2, 1.02 * voice.total() / (LIMIT - other))
+            print(f"voice-over {voice.total():.1f} s is too long: made again at speed {voice.speed:.2f}", flush=True)
+            voice.make()
+        print(f"voice-over: {voice.source}, {voice.total():.1f} s in {len(voice.lines)} lines", flush=True)
+        events["narration"], events["narrator"] = [], voice.source
 
         def speak(key: str, at_least: float = 0.0) -> None:
             """Start a line of the voice-over now and wait until it has been said."""
