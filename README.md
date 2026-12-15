@@ -141,6 +141,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 | wav2vec 2.0, 15 epochs + noise | M1 | **30.8%** (26.8–35.0) | 0.256 | 30.8 ± 12.2 | 52.0% | +21.2 |
 | wav2vec 2.0, 15 epochs | M1 | **80.0%** (76.4–83.4) | 0.792 | 80.0 ± 11.2 | 79.0% | −1.0 |
 | WavLM Base+, 15 epochs + noise | M2 | **83.6%** (80.2–86.8) | 0.844 | 83.6 ± 7.2 | 70.0% | −13.6 |
+| HuBERT Base, 15 epochs + noise | M3 | **27.0%** (23.2–31.0) | 0.221 | 27.0 ± 10.2 | 30.0% | +3.0 |
 | Whisper small, zero-shot | M1 | **99.6%** (99.0–100.0) | 0.996 | 99.6 ± 0.5 | 100.0% | +0.4 |
 
 **Hypotheses** (fixed before any model was trained; decided by `python -m support.hypotheses`):
@@ -182,7 +183,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 **What the results show**
 
 * **Pre-training decides the ranking.** Zero-shot Whisper is the most accurate system on both datasets without any training on our clips; frozen wav2vec 2.0 features with a logistic regression beat every MFCC model by a wide margin; MFCC statistics with classical classifiers stay far below both on speakers they have not heard.
-* **Fine-tuning needs data and time.** On TenVoices-FSC (700 training clips per fold) fine-tuned wav2vec 2.0 clearly beats the linear probe; on TenVoices-L2 (350 clips per fold) the same recipe stays below it, and passes it only when trained without noise augmentation. The model starts to learn only after about three epochs, so the 3- and 8-epoch runs stop too early. The same 15-epoch recipe ranks the other self-supervised models differently on the two datasets (WavLM Base+ is far below wav2vec 2.0 on TenVoices-FSC and far above it on TenVoices-L2), and every setting was trained once, so these comparisons are indicative only.
+* **Fine-tuning needs data and time.** On TenVoices-FSC (700 training clips per fold) fine-tuned wav2vec 2.0 clearly beats the linear probe; on TenVoices-L2 (350 clips per fold) the same recipe stays below it, and passes it only when trained without noise augmentation. The model starts to learn only after about three epochs, so the 3- and 8-epoch runs stop too early. The same 15-epoch recipe ranks the other self-supervised models differently on the two datasets (WavLM Base+ is far below wav2vec 2.0 on TenVoices-FSC and far above it on TenVoices-L2; HuBERT Base is below it on both), and every setting was trained once, so these comparisons are indicative only.
 * **Noise training buys robustness at a price.** The model trained with white noise stays usable at 5 dB where the model trained without it collapses, but it loses more accuracy on clean audio than hypothesis H3 allowed, and far more on the small TenVoices-L2, where the augmentation slows the learning. MFCC models fall close to chance level as soon as noise is added.
 * **Accents raise Whisper's word errors, not its phrase errors.** Its word error rate is higher on the non-native speakers of TenVoices-L2, mainly for three of the five first languages, yet matching the transcript to the nearest sentence still finds the right one almost every time.
 * **Failed hypotheses are reported as they are.** The hypotheses and their pass criteria were fixed before any model was trained; the report discusses why some of them did not hold in the form we stated them.
