@@ -12,26 +12,25 @@
   const pct = (x, digits = 0) => `${(100 * x).toFixed(digits)}%`;
   const known = (x) => x !== null && x !== undefined;
   const MAX_SECONDS = 8;
-  const NOT_A_COMMAND = "none";  // `expected` of a test clip that is not one of the 50 commands
+  const SURE = 0.5;   // below this, Whisper's language guess is shown as unclear (clips of a second are hard)
   const NOTES = {
     english: "English speech is transcribed and matched, exactly as in our experiments.",
-    any: "Whisper detects the language and translates the speech to English before matching. Demo only: " +
-         "the other models were trained on English commands.",
+    any: "Whisper names the language and translates it to English before matching (demo only).",
   };
 
   // small line icons (24 x 24, drawn with the current colour)
   const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   const ICONS = {
     person: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'),
-    video: svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>'),
-    speech: svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
     music: svg('<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>'),
     light: svg('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/>'),
     volume: svg('<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
     heat: svg('<path d="M12 4a2 2 0 0 0-2 2v8.3a4 4 0 1 0 4 0V6a2 2 0 0 0-2-2z"/><path d="M12 11v6"/>'),
     language: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'),
     found: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
-    none: svg('<circle cx="12" cy="12" r="9"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/>'),
+    check: svg('<circle cx="12" cy="12" r="9"/><path d="m7.8 12.4 2.8 2.8 5.6-6"/>'),
+    other: svg('<circle cx="12" cy="12" r="9"/><path d="M8 10h8M8 14h8"/>'),
+    wait: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
   };
   const iconFor = (text) => {
     if (/light|lamp/.test(text)) return ICONS.light;
@@ -50,15 +49,17 @@
     const first = state.meta === null;
     state.meta = meta;
     drawResults(meta);
-    if (first) { drawCommands(meta.phrases); drawSamples(meta.samples || []); }
-    if (!state.log.length) drawModels(null);
+    if (first) { drawCommands(meta.phrases); drawVoices(meta.samples || []); }
+    if (!state.log.length && !state.busy) drawRecognisers(null);
     const course = meta.course || {};
     const bits = [course.code, course.section ? `section ${course.section}` : "", course.group ? `group ${course.group}` : ""].filter(Boolean);
     $("foot-course").textContent = bits.length ? ` (${bits.join(", ")})` : "";
     $("foot-team").textContent = (meta.team || []).join(" · ");
     if (meta.whisper.status === "loading") setTimeout(loadMeta, 2500);
-    const waiting = meta.whisper.status === "loading";
-    $("rec-sub").textContent = waiting ? "Whisper is still loading; the other models are ready." : "One command, up to 6 seconds.";
+    if (!state.recorder && !state.busy) {
+      $("rec-sub").textContent = meta.whisper.status === "loading" ? "Whisper is still loading; the other models are ready."
+        : "One command, up to 6 seconds.";
+    }
   }
 
   function drawResults(meta) {
@@ -70,7 +71,7 @@
     const stages = new Map();
     for (const r of rows) {
       if (r.stage) stages.set(r.stage, r.stage_name);
-      const row = el("div", "bar-row" + (live.has(r.run) ? " is-live" : ""));
+      const row = el("div", "bar-row");
       row.dataset.stage = r.stage;
       const name = el("div", "bar-name", r.name);
       if (live.has(r.run)) name.append(el("span", "tag", "answers on this page"));
@@ -93,8 +94,8 @@
     if (rows.length) box.append(el("p", "bars-note", "Guessing would be right 2.0% of the time (1 of 50 commands)."));
   }
 
-  /** The three cards under the answer: waiting (result === null) or with each recogniser's answer. */
-  function drawModels(result, listening = false) {
+  /** The cards of the recognisers: waiting (result === null) or with each one's answer. */
+  function drawRecognisers(result, listening = false) {
     const meta = state.meta;
     const list = $("model-list");
     list.replaceChildren();
@@ -110,7 +111,7 @@
       if (meta.whisper.status !== "off") entries.push({ ...meta.whisper });
       entries.push(...(meta.models || []));
     }
-    const rejected = Boolean(result && result.verdict && result.verdict.rejected);
+    const guess = Boolean(result && result.verdict && result.verdict.guess);
     for (const m of entries) {
       const card = el("li", "model-card");
       card.dataset.stage = m.stage;
@@ -121,35 +122,30 @@
       const acc = el("p", "mc-acc");
       const value = known(m.unseen) ? m.unseen : accuracy(m.run);
       if (known(value)) acc.append(el("b", "", pct(value, 1)), "on new voices");
-      body.append(el("p", "mc-plain", m.plain || m.detail), acc, el("p", "mc-answer-label", result ? "Its answer" : "Status"));
       const answer = el("p", "mc-answer");
       const mark = el("span", "mc-mark");
+      const set = (icon, words, cls) => { mark.innerHTML = icon; mark.append(words); if (cls) { mark.classList.add(cls); card.classList.add(cls); } };
       if (!result) {
         const failed = m.status === "error", loading = m.status === "loading";
         answer.classList.add("is-waiting");
         answer.textContent = failed ? "could not be loaded" : loading ? "loading the model…" : listening ? "listening…" : "waiting for a voice";
-        mark.textContent = failed ? "not loaded" : loading ? "loading" : listening ? "listening" : "ready";
-        mark.classList.add("is-ready");
+        set(ICONS.wait, failed ? "not loaded" : loading ? "loading" : listening ? "listening" : "ready");
       } else {
         const best = m.top && m.top.length ? m.top[0] : null;
-        const none = m.run === "whisper_small" && rejected;
-        answer.textContent = none ? "not one of the 50 commands" : best ? best.text : "no answer";
+        answer.textContent = best ? best.text : "no answer";
         card.dataset.phrase = best ? best.phrase_id : "";
-        card.dataset.rejected = none ? "1" : "0";
-        if (m.lead) { card.classList.add("is-lead"); mark.classList.add("is-lead"); mark.textContent = "decides the answer"; }
-        else if (rejected) { mark.textContent = "must name a command"; }
-        else if (m.agrees) { card.classList.add("is-agree"); mark.classList.add("is-agree"); mark.textContent = "✓ same answer"; }
-        else { card.classList.add("is-differ"); mark.classList.add("is-differ"); mark.textContent = "✗ different answer"; }
+        if (m.lead) set(ICONS.check, guess ? "its closest match" : "decides the answer", guess ? "" : "is-lead");
+        else if (m.agrees) set(ICONS.check, "same answer", "is-agree");
+        else set(ICONS.other, "another answer");
       }
       const foot = el("div", "mc-foot");
       foot.append(mark);
-      body.append(answer, foot);
+      body.append(el("p", "mc-plain", m.plain || m.detail), acc, el("p", "mc-answer-label", result ? "Its answer" : "Status"), answer, foot);
       card.append(head, body);
       list.append(card);
     }
-    $("models-note").textContent = rejected
-      ? "The trained models can only choose among the 50 commands. Whisper writes down the words, so it can tell that this clip is none of them."
-      : entries.length ? "The percentage is how often each one was right on speakers it never heard in training (see Results below)." : "";
+    $("models-note").textContent = entries.length
+      ? "The percentage is how often each one was right on speakers it never heard in training (see Results below)." : "";
   }
 
   function drawCommands(phrases) {
@@ -176,10 +172,13 @@
     }
   }
 
-  // ------------------------------------------------------------ the test voices
-  const titleOf = (sample) => sample.file.replace(/\.[^.]+$/, "").split(" - ")[0];
+  // ------------------------------------------------------------ the recorded voices
+  const titleOf = (sample) => (sample.mode === "any" && sample.language ? `${sample.language} voice`
+    : sample.file.replace(/\.[^.]+$/, "").split(" - ")[0]);
+  const whoOf = (sample) => (sample.mode === "any" ? "real speaker" : sample.voice || sample.language || "");
+  const sure99 = (x) => `${Math.min(99, Math.round(100 * x))}%`;   // never "100% sure"
 
-  function drawSamples(samples) {
+  function drawVoices(samples) {
     const grid = $("sample-grid");
     grid.replaceChildren();
     $("samples").hidden = samples.length === 0;
@@ -188,19 +187,18 @@
     const real = samples.some((s) => s.licence);
     $("samples-label").textContent = real ? "Real voices · press one to hear it" : "Test voices · press one to hear it";
     for (const sample of samples) {
-      const kind = sample.kind || "command";
       const card = el("button", "sample");
       card.type = "button";
-      card.dataset.kind = kind;
       card.dataset.file = sample.file;
+      card.dataset.name = sample.name || "";
+      card.dataset.mode = sample.mode === "any" ? "any" : "english";
       const avatar = el("span", "avatar");
-      avatar.innerHTML = ICONS[kind === "command" ? "person" : kind] || ICONS.person;
+      avatar.innerHTML = sample.mode === "any" ? ICONS.language : ICONS.person;
       const text = el("span");
-      const title = titleOf(sample);
-      const who = sample.voice && sample.voice !== title ? sample.voice : sample.language || "";
-      text.append(el("span", "sample-name", title), el("span", "sample-who", who));
+      text.append(el("span", "sample-name", titleOf(sample)),
+        el("span", "sample-who", sample.meaning ? `= ${sample.meaning}` : whoOf(sample)));
       if (sample.spoken) text.append(el("span", "sample-said", `“${sample.spoken}”`));
-      card.append(avatar, text, el("span", "sample-mark"));
+      card.append(avatar, text);
       card.addEventListener("click", () => playSample(sample, card));
       grid.append(card);
     }
@@ -215,23 +213,22 @@
       : "Computer voices (text to speech), not recordings of people.";
   }
 
-  /** Play a test clip aloud and analyse it; the answer appears when the voice has finished. */
+  /** Play a recorded voice aloud and analyse it; the answer appears when the voice has finished. */
   async function playSample(sample, card) {
     if (state.busy || state.recorder) return;
     let blob;
     try {
-      const response = await fetch(`/samples/${encodeURIComponent(sample.file)}`);
+      const response = await fetch(`/samples/${encodeURIComponent(sample.file)}`, { cache: "no-store" });
       if (!response.ok) throw new Error(String(response.status));
       blob = await response.blob();
     } catch (err) {
-      showError("This test clip could not be loaded from the demo server.");
+      showError("This voice could not be loaded from the demo server.");
       return;
     }
-    const mode = sample.mode === "any" ? "any" : "english";
-    if (mode !== state.mode) setMode(mode);
+    setMode(sample.mode === "any" ? "any" : "english");
     document.querySelectorAll(".sample.is-playing").forEach((c) => c.classList.remove("is-playing"));
     card.classList.add("is-playing");
-    await submit(blob, titleOf(sample), { sample, card });
+    await submit(blob, titleOf(sample), { sample });
     card.classList.remove("is-playing");
   }
 
@@ -246,6 +243,7 @@
       player.onended = finish;
       player.onerror = finish;
       player.onloadedmetadata = () => {
+        clearTimeout(timer);
         const seconds = Number.isFinite(player.duration) ? player.duration : 4;
         timer = setTimeout(finish, 1000 * seconds + 500);
       };
@@ -317,7 +315,6 @@
   // ------------------------------------------------------------ recording
   const recButton = $("rec");
   const meter = $("meter");
-
   function drawMeter(levels) {
     const g = meter.getContext("2d");
     const { width, height } = meter;
@@ -325,7 +322,7 @@
     const n = levels.length, step = width / n;
     for (let i = 0; i < n; i++) {
       const h = Math.max(2, levels[i] * height);
-      g.fillStyle = levels[i] > 0.02 ? "#ff4d6d" : "#f3b6c2";
+      g.fillStyle = levels[i] > 0.02 ? "#1167d6" : "#cbd3e3";
       g.fillRect(i * step, (height - h) / 2, Math.max(1, step - 2), h);
     }
   }
@@ -373,6 +370,7 @@
       recButton.classList.remove("is-recording");
       recButton.setAttribute("aria-label", "Start recording");
       $("rec-title").textContent = "Press and speak";
+      $("rec-sub").textContent = "One command, up to 6 seconds.";
       state.recorder = null;
       const blob = new Blob(chunks, { type: recorder.mimeType });
       await submit(blob, "Your recording", { fromMicrophone: true });
@@ -408,11 +406,11 @@
     if (file) submit(file, file.name.replace(/\.[^.]+$/, ""));
   });
 
-  $("play").addEventListener("click", () => { if (state.audioUrl) playAloud(state.audioUrl); });
+  $("play").addEventListener("click", () => { if (state.audioUrl && !state.busy) playAloud(state.audioUrl); });
 
   // ------------------------------------------------------------ analyse
   function setState(name) { $("verdict").dataset.state = name; }
-  function showError(message) { $("verdict").classList.remove("is-rejected"); $("error-text").textContent = message; setState("error"); }
+  function showError(message) { $("error-text").textContent = message; setState("error"); }
 
   async function post(body) {
     const response = await fetch(`/api/analyse?translate=${state.mode === "any" ? 1 : 0}`, {
@@ -422,30 +420,29 @@
   }
 
   /**
-   * Analyse a clip. A file (uploaded or a test clip) is sent exactly as it is, so the models
+   * Analyse a clip. A file (uploaded or a recorded voice) is sent exactly as it is, so the models
    * receive the same samples as `python app.py --check-list`; only a microphone recording
    * (WebM/Opus in most browsers) is converted to WAV here first, and so is a file the server
-   * cannot decode. A test clip is also played aloud, and its answer waits for the end of the voice.
+   * cannot decode. A recorded voice is also played aloud, and its answer waits for the end of it.
    */
   async function submit(blob, name, options = {}) {
     if (state.busy) return;
-    const { fromMicrophone = false, sample = null, card = null } = options;
+    const { fromMicrophone = false, sample = null } = options;
     state.busy = true;
     recButton.disabled = true;
     document.querySelectorAll(".sample").forEach((c) => { c.disabled = true; });
-    $("verdict").classList.remove("is-rejected");
     const video = $("now-video");
-    const isVideo = Boolean(sample && sample.kind === "video") || (!sample && /^video\//.test(blob.type || ""));
+    const isVideo = /^video\//.test(blob.type || "") && Boolean(sample);
     video.hidden = !isVideo;
+    $("play").hidden = true;
     $("busy-label").textContent = sample ? "Now speaking" : "Listening";
     $("now-name").textContent = name;
-    $("now-sub").textContent = sample ? (sample.voice && sample.voice !== name ? sample.voice : sample.language || "") : "";
-    $("busy-text").textContent = state.mode === "any"
-      ? "Detecting the language, translating to English and asking each recogniser."
-      : "The three recognisers are listening.";
-    $("clip").hidden = true;
+    $("now-sub").textContent = sample ? [whoOf(sample), "the three recognisers are listening"].filter(Boolean).join(" · ")
+      : state.mode === "any" ? "Naming the language, translating to English and asking each recogniser."
+      : "Pre-processing the clip and asking each recogniser.";
     setState("busy");
-    drawModels(null, true);
+    drawRecognisers(null, true);
+
     try {
       let body = fromMicrophone ? (await toWav(blob)) || blob : blob;
       if (state.audioUrl) URL.revokeObjectURL(state.audioUrl);
@@ -457,102 +454,89 @@
         if (wav) { body = wav; result = await post(body); }
       }
       await voice;
-      if (!result.ok) { showError(result.message || "The clip could not be analysed."); return; }
-      render(result, name, sample, card);
+      if (!result.ok) { showError(result.message || "The clip could not be analysed."); drawRecognisers(null); return; }
+      render(result, name, sample);
     } catch (err) {
       showError("The demo server did not answer. Is python app.py still running?");
     } finally {
       state.busy = false;
       recButton.disabled = false;
       document.querySelectorAll(".sample").forEach((c) => { c.disabled = false; });
-      $("rec-sub").textContent = "One command, up to 6 seconds.";
     }
   }
 
-  function render(result, name, sample, card) {
+  function render(result, name, sample) {
     const verdict = result.verdict, whisper = result.whisper;
-    const phrase = $("phrase");
-    const chips = $("verdict-chips");
-    chips.replaceChildren();
-    phrase.className = "phrase";
-
     if (!verdict) {
       showError("No model is loaded. Start the demo with --model <saved model>, or without --no-whisper.");
       return;
     }
-    $("verdict").classList.toggle("is-rejected", verdict.rejected);
-    if (verdict.rejected) {
-      $("verdict-label").textContent = "No command in this clip";
-      phrase.textContent = "Not one of the 50 commands";
-      phrase.classList.add("is-rejected");
-      $("phrase-icon").innerHTML = ICONS.none;
-      chips.append(el("span", "chip", `closest command: ${verdict.text}`));
-    } else {
-      $("verdict-label").textContent = "Command detected";
-      phrase.textContent = verdict.text;
-      if (verdict.text.length > 24) phrase.classList.add("is-long");
-      $("phrase-icon").innerHTML = iconFor(verdict.text);
-      chips.append(el("span", "chip is-strong", verdict.phrase_id));
-      if (verdict.category) chips.append(el("span", "chip", verdict.category));
-      chips.append(el("span", "chip", verdict.source === "whisper_small" ? `${pct(verdict.score)} word match` : `${pct(verdict.score)} confidence`));
-    }
-    // restart the entrance animation of the phrase
+    // the answer is always one of the 50 commands; a weak match is called the closest command
+    const phrase = $("phrase");
+    phrase.className = "phrase" + (verdict.text.length > 22 ? " is-long" : "");
+    phrase.textContent = verdict.text;
+    $("verdict-label").textContent = verdict.guess ? "Closest command" : "Command detected";
+    $("phrase-icon").innerHTML = iconFor(verdict.text);
     phrase.style.animation = "none"; void phrase.offsetWidth; phrase.style.animation = "";
+
+    const chips = $("verdict-chips");
+    chips.replaceChildren();
+    const spoken = whisper && whisper.spoken_language_name ? whisper.spoken_language_name : "";
+    const sure = whisper && known(whisper.spoken_probability) ? whisper.spoken_probability : null;
+    const clear = Boolean(spoken) && (sure === null || sure >= SURE);
+    if (spoken) {   // the language Whisper hears, with how sure it is
+      const chip = el("span", "chip is-lang");
+      chip.dataset.language = clear ? spoken : "unclear";
+      chip.innerHTML = ICONS.language;
+      if (clear) chip.append(el("b", "", spoken), el("small", "", sure === null ? "" : `${sure99(sure)} sure`));
+      else chip.append(el("b", "", "Language unclear"), el("small", "", "short clip"));
+      chip.title = `The language Whisper hears in this clip${clear ? "" : ` (its best guess: ${spoken}, ${pct(sure)})`}`;
+      chips.append(chip);
+    }
+    const match = el("span", "chip" + (verdict.guess ? "" : " is-ok"));
+    match.innerHTML = verdict.guess ? ICONS.other : ICONS.check;
+    match.append(verdict.source === "whisper_small" ? `${pct(verdict.score)} word match` : `${pct(verdict.score)} confidence`);
+    chips.append(match);
 
     const heard = $("heard");
     heard.replaceChildren();
     if (whisper) {
       const said = el("span", "said", `“${whisper.transcript}”`);
-      if (result.translate) {
-        heard.append("Whisper's language guess: ", el("b", "", whisper.language_name || "unknown"), " · its English translation: ", said);
-      } else {
+      if (result.translate) heard.append("Whisper heard ", el("b", "", whisper.language_name || "another language"), " and translated it: ", said);
+      else {
         heard.append("Whisper wrote down: ", said);
+        if (!sample && clear && spoken !== "English") {
+          heard.append(el("span", "tip", `This sounds like ${spoken}: choose “Any language” to have it translated first.`));
+        }
       }
     } else {
       heard.textContent = "Whisper is not loaded; the answer is the first model's best command.";
     }
 
-    drawModels(result);
+    drawRecognisers(result);
     setState("done");
-
-    // was a test clip recognised as it should be?
-    let right = null;
-    if (sample && sample.expected) {
-      right = sample.expected === NOT_A_COMMAND ? verdict.rejected : !verdict.rejected && verdict.phrase_id === sample.expected;
-      if (card) {
-        card.classList.toggle("is-right", right);
-        card.classList.toggle("is-wrong", !right);
-        card.querySelector(".sample-mark").textContent = right ? "✓" : "✗";
-      }
-    }
-
-    // the clip line under the recorder
-    $("clip").hidden = false;
-    $("clip-name").textContent = name;
-    $("clip-facts").textContent = `${result.clip.speech_s} s of speech`;
+    $("play").hidden = false;
+    $("clip-name").textContent = `Play ${name} again`;
 
     // the signal panels
     document.querySelector(".signal").classList.add("has-clip");
     $("signal-facts").textContent = `This clip: ${result.clip.input_s} s recorded, ` +
       `${result.clip.speech_s} s of speech after trimming, peak ${result.clip.peak_dbfs} dBFS.`;
     drawWaveform($("cv-wave"), result.signal.waveform);
-    drawHeat($("cv-mel"), result.signal.logmel, [[21, 28, 77], [45, 75, 255], [124, 58, 237], [255, 77, 109], [255, 183, 3], [255, 246, 214]]);
-    drawHeat($("cv-mfcc"), result.signal.mfcc, [[12, 157, 156], [21, 28, 77], [255, 77, 109]]);
+    drawHeat($("cv-mel"), result.signal.logmel, [[4, 10, 61], [15, 27, 134], [17, 103, 214], [79, 179, 255], [190, 230, 255], [255, 255, 255]]);
+    drawHeat($("cv-mfcc"), result.signal.mfcc, [[79, 179, 255], [8, 16, 107], [255, 255, 255]]);
 
     // the command list
     document.querySelectorAll(".group li.is-hit").forEach((li) => li.classList.remove("is-hit"));
-    if (!verdict.rejected) {
-      const hit = document.querySelector(`.group li[data-id="${verdict.phrase_id}"]`);
-      if (hit) hit.classList.add("is-hit");
-    }
+    const hit = document.querySelector(`.group li[data-id="${verdict.phrase_id}"]`);
+    if (hit) hit.classList.add("is-hit");
 
     // the session log
-    const agreeing = result.models.filter((m) => m.agrees).length;
     state.log.push({
-      name, who: sample ? (sample.voice && sample.voice !== name ? sample.voice : sample.language || "") : "",
-      said: sample ? sample.spoken || "" : "",
-      language: whisper && result.translate ? (whisper.language_name || "unknown") : "",
-      transcript: whisper ? whisper.transcript : "", verdict, agreeing, models: result.models.length, right,
+      name, who: sample ? whoOf(sample) : "", said: sample ? sample.spoken || "" : "", meaning: sample ? sample.meaning || "" : "",
+      language: clear ? spoken : spoken ? "unclear" : "", sure: clear ? sure : null,
+      transcript: whisper ? whisper.transcript : "", verdict,
+      agreeing: result.models.filter((m) => m.agrees).length, models: result.models.length,
     });
     drawLog();
   }
@@ -565,25 +549,31 @@
       const tr = el("tr", index === state.log.length - 1 ? "is-new" : "");
       const voice = el("td");
       voice.append(el("span", "who", entry.name));
-      if (entry.who || entry.language) voice.append(el("span", "who-sub", [entry.who, entry.language].filter(Boolean).join(" · ")));
+      if (entry.who) voice.append(el("span", "who-sub", entry.who));
       const said = el("td");
-      if (entry.said) said.append(el("span", "said", `“${entry.said}”`)); else said.textContent = "–";
+      if (entry.said) {
+        said.append(el("span", "said", `“${entry.said}”`));
+        if (entry.meaning) said.append(el("span", "who-sub", `= ${entry.meaning}`));
+      } else said.textContent = "–";
+      const language = el("td");
+      if (entry.language) {
+        language.append(el("span", "lang-tag", entry.language === "unclear" ? "Unclear" : entry.language));
+        if (entry.sure !== null) language.append(el("span", "who-sub", `${sure99(entry.sure)} sure`));
+      } else language.textContent = "–";
       const transcript = el("td");
       if (entry.transcript) transcript.append(el("span", "said", `“${entry.transcript}”`));
       const got = el("td");
-      const answer = el("span", "got" + (entry.verdict.rejected ? " is-none" : ""), entry.verdict.rejected ? "not one of the 50" : entry.verdict.text);
-      if (!entry.verdict.rejected) answer.append(el("small", "", entry.verdict.phrase_id));
+      const answer = el("span", "got", entry.verdict.text);
+      answer.append(el("small", "", entry.verdict.phrase_id));
       got.append(answer);
-      const agree = entry.verdict.rejected ? "–" : entry.models ? `${entry.agreeing} of ${entry.models}` : "";
-      tr.append(el("td", "num", String(index + 1)), voice, said, transcript, got, el("td", "num", agree));
+      tr.append(el("td", "num", String(index + 1)), voice, said, language, transcript, got,
+        el("td", "num", entry.models ? `${entry.agreeing} of ${entry.models}` : ""));
       body.append(tr);
     });
     const voices = state.log.length;
-    const found = state.log.filter((e) => !e.verdict.rejected).length;
-    const judged = state.log.filter((e) => e.right !== null);
-    const right = judged.filter((e) => e.right).length;
-    $("log-summary").textContent = `${voices} clip${voices === 1 ? "" : "s"} so far; a command was detected in ${found}.` +
-      (judged.length ? ` Of the ${judged.length} test clip${judged.length === 1 ? "" : "s"}, ${right} got the answer they should.` : "");
+    const languages = new Set(state.log.map((e) => e.language).filter((l) => l && l !== "unclear")).size;
+    $("log-summary").textContent = `${voices} clip${voices === 1 ? "" : "s"} so far` +
+      (languages > 1 ? `, in ${languages} languages` : "") + ". Each row is what the site heard and answered.";
   }
 
   // ------------------------------------------------------------ drawing
@@ -591,10 +581,10 @@
     const g = canvas.getContext("2d");
     const { width, height } = canvas;
     g.clearRect(0, 0, width, height);
-    g.fillStyle = "#0b1033"; g.fillRect(0, 0, width, height);
-    g.fillStyle = "#2a3170"; g.fillRect(0, height / 2, width, 1);
+    g.fillStyle = "#040a3d"; g.fillRect(0, 0, width, height);
+    g.fillStyle = "#1c2ca3"; g.fillRect(0, height / 2, width, 1);
     const step = width / pairs.length, mid = height / 2, scale = height / 2 - 6;
-    g.fillStyle = "#ffb703";
+    g.fillStyle = "#4fb3ff";
     pairs.forEach(([low, high], i) => {
       const top = mid - high * scale, bottom = mid - low * scale;
       g.fillRect(i * step, top, Math.max(1, step - 1), Math.max(1.5, bottom - top));

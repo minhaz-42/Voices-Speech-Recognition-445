@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Earshot · spoken command recognition</title>
   <meta name="description" content="Earshot recognises which of 50 spoken commands it heard and shows what each model answered.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232D4BFF'/%3E%3Ccircle cx='9' cy='23' r='3.2' fill='%23FFB703'/%3E%3Cpath d='M9 14a9 9 0 0 1 9 9M9 7a16 16 0 0 1 16 16' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b86'/%3E%3Ccircle cx='9' cy='23' r='3.2' fill='%234fb3ff'/%3E%3Cpath d='M9 14a9 9 0 0 1 9 9M9 7a16 16 0 0 1 16 16' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -34,24 +34,21 @@
         <div class="hero-copy">
           <p class="pill"><i></i>TenVoices &middot; live demo</p>
           <h1>Say a command. Earshot tells you <mark>which one</mark> it heard.</h1>
-          <p class="lede">A voice goes in. Three speech recognisers listen. Out comes the command they found,
-            one of 50 smart-home commands, and what each of them answered.</p>
+          <p class="lede">A voice goes in, three speech recognisers listen, and the command comes out: one of the
+            50 smart-home commands they were built for.</p>
         </div>
         <ol class="steps" aria-label="How it works">
           <li class="step">
             <span class="step-num">1</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <div><b>A voice speaks</b><span>A real person, your microphone or a file.</span></div>
+            <div><b>A voice speaks</b><span>A recorded person, your microphone or a file.</span></div>
           </li>
           <li class="step">
             <span class="step-num">2</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3" fill="currentColor"/><circle cx="18" cy="6" r="2.6" fill="currentColor"/><circle cx="18" cy="18" r="2.6" fill="currentColor"/><path d="M8.6 10.8 15.6 7M8.6 13.2l7 3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <div><b>Three recognisers listen</b><span>Speech-to-text AI, our trained network, a classic model.</span></div>
           </li>
           <li class="step">
             <span class="step-num">3</span>
-            <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.8 12.4 2.8 2.8 5.6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>The command appears</b><span>Or Earshot says it was not one of the 50.</span></div>
+            <div><b>The command appears</b><span>With the language Earshot heard.</span></div>
           </li>
         </ol>
       </div>
@@ -72,11 +69,11 @@
             <p class="label" id="own-label">Use your own voice</p>
             <div class="recorder">
               <button type="button" class="rec" id="rec" aria-label="Start recording">
-                <svg class="icon-mic" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                <svg class="icon-mic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                   <rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/>
                   <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
-                <svg class="icon-stop" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <svg class="icon-stop" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                   <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>
                 </svg>
               </button>
@@ -106,13 +103,10 @@
       <div class="panel panel-heard">
         <div class="panel-head">
           <h2 class="panel-title"><span class="num">2</span>What Earshot heard</h2>
-          <div class="clip" id="clip" hidden>
-            <button type="button" class="play" id="play" aria-label="Play the clip again">
-              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
-            </button>
-            <span class="clip-name" id="clip-name"></span>
-            <span class="clip-facts" id="clip-facts"></span>
-          </div>
+          <button type="button" class="again" id="play" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
+            <span id="clip-name">Play again</span>
+          </button>
         </div>
 
         <div class="verdict" id="verdict" data-state="idle" aria-live="polite">
@@ -133,12 +127,11 @@
                 <p class="now-sub" id="now-sub"></p>
               </div>
             </div>
-            <p class="v-hint" id="busy-text">Pre-processing the clip and asking each recogniser.</p>
           </div>
 
           <div class="state state-error">
             <p class="v-label">Could not use this clip</p>
-            <p class="v-line" id="error-text"></p>
+            <p class="v-error" id="error-text"></p>
           </div>
 
           <div class="state state-done">
@@ -171,7 +164,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#</th><th>Voice</th><th>What was said</th><th>Whisper heard</th><th>Detected command</th><th>Recognisers agreeing</th></tr></thead>
+            <thead><tr><th>#</th><th>Voice</th><th>What was said</th><th>Language heard</th><th>Whisper wrote down</th><th>Detected command</th><th>Agreeing</th></tr></thead>
             <tbody id="log-body"></tbody>
           </table>
         </div>
@@ -189,15 +182,15 @@
         <div class="panels">
           <figure>
             <figcaption><b>Waveform</b><span>the sound itself: input of wav2vec&nbsp;2.0</span></figcaption>
-            <canvas id="cv-wave" width="1200" height="170"></canvas>
+            <canvas id="cv-wave" width="1200" height="160"></canvas>
           </figure>
           <figure>
             <figcaption><b>Log-mel spectrogram</b><span>which pitches are loud when: what Whisper-style models see</span></figcaption>
-            <canvas id="cv-mel" width="1200" height="220"></canvas>
+            <canvas id="cv-mel" width="1200" height="210"></canvas>
           </figure>
           <figure>
             <figcaption><b>MFCCs</b><span>13 numbers per moment (2&ndash;13 shown): input of the traditional models</span></figcaption>
-            <canvas id="cv-mfcc" width="1200" height="150"></canvas>
+            <canvas id="cv-mfcc" width="1200" height="140"></canvas>
           </figure>
         </div>
         <p class="empty" id="signal-empty">Play a voice above to see its signal here.</p>

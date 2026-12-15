@@ -37,6 +37,9 @@ class FakeTranscriber:
     def translate(self, clip):
         return "Stop the music.", "es"
 
+    def detect(self, clip):
+        return "es", 0.91
+
 
 class TestProcessAudio(unittest.TestCase):
     def test_empty_audio_gives_message(self):
@@ -171,7 +174,23 @@ class TestRecognise(unittest.TestCase):
         self.assertEqual(out["verdict"]["phrase_id"], "FSC41")
         self.assertEqual(out["verdict"]["category"], "activate")
         self.assertFalse(out["verdict"]["rejected"])
+        self.assertFalse(out["verdict"]["guess"])
         self.assertFalse(out["models"][0]["agrees"])  # the toy SVM only knows P01-P03
+        # the language Whisper hears is reported next to the transcript, with how sure it is
+        self.assertEqual((out["whisper"]["spoken_language"], out["whisper"]["spoken_language_name"]), ("es", "Spanish"))
+        self.assertAlmostEqual(out["whisper"]["spoken_probability"], 0.91)
+
+    def test_analyse_always_names_a_command(self):
+        class FarAway(FakeTranscriber):   # a transcript that is far from all 50 commands
+            def __call__(self, clips):
+                return ["we choose to go to the moon in this decade"] * len(clips)
+
+        phrases = [{"phrase_id": p["phrase_id"], "text": p["text"]} for p in app.phrase_table()]
+        out = app.analyse(self.clip, 48000, [("svm", self.recognizer)], WhisperRecognizer(phrases, transcriber=FarAway()))
+        self.assertTrue(out["whisper"]["rejected"])
+        self.assertTrue(out["verdict"]["guess"])                      # shown as the closest command
+        self.assertTrue(out["verdict"]["phrase_id"].startswith("FSC"))
+        self.assertIn("text", out["verdict"])
 
     def test_analyse_any_language_translates(self):
         out = app.analyse(self.clip, 48000, [], self.whisper(), translate=True)
@@ -230,6 +249,11 @@ class TestRecognise(unittest.TestCase):
         self.assertEqual([c["file"] for c in clips], ["Voice 1 - a.wav"])
         self.assertEqual((clips[0]["voice"], clips[0]["kind"]), ("Woman, native speaker", "command"))
         self.assertEqual(app.sample_clips(Path(self.tmp.name) / "nothing here"), (None, []))
+        # a clip marked show = no stays in the list for the check but is not offered on the page
+        sf.write(folder / "hidden.wav", tone(PITCHES["P02"], sr=22050), 22050)
+        (folder / "clips.csv").write_text("file,voice,expected,show\nVoice 1 - a.wav,A,P01,yes\nhidden.wav,B,P02,no\n",
+                                          encoding="utf-8")
+        self.assertEqual([c["file"] for c in app.sample_clips(folder)[1]], ["Voice 1 - a.wav"])
 
     def test_check_list_keeps_the_voice_and_language(self):
         folder = Path(self.tmp.name) / "voices"
@@ -272,7 +296,7 @@ class TestWebsite(unittest.TestCase):
         page = self.client.get("/")
         self.assertEqual(page.status_code, 200)
         self.assertIn(app.APP_NAME, page.text)
-        for file in ("styles.css", "app.js", "fonts/bricolage.woff2"):
+        for file in ("styles.css", "app.js", "fonts/jakarta.woff2", "fonts/inter.woff2"):
             self.assertEqual(self.client.get(f"/static/{file}").status_code, 200, file)
 
     def test_meta(self):

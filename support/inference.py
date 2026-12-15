@@ -122,35 +122,77 @@ class WhisperRecognizer:
         self.transcriber = transcriber or WhisperTranscriber(w["model"], device, w["batch_size"], w["language"])
         self.phrases, self.reject_wer = list(phrases), float(w["reject_wer"])
 
-    def predict(self, samples: np.ndarray, sample_rate: int, k: int = 5, translate: bool = False) -> dict[str, Any]:
-        """``{"transcript", "top", "rejected", "language"}`` for raw audio.
+    def predict(self, samples: np.ndarray, sample_rate: int, k: int = 5, translate: bool = False,
+                detect: bool = False) -> dict[str, Any]:
+        """``{"transcript", "top", "rejected", "language", "spoken_language", "spoken_probability"}`` for raw audio.
 
         Args:
             translate: Demo only, not part of the evaluated pipeline. False: English
                 transcription, exactly as in the experiments (``language`` is the configured
                 one). True: Whisper detects the spoken language and translates the speech to
                 English, and the English text is matched to the phrases.
+            detect: Demo only. Also ask Whisper which language is spoken (always done with
+                ``translate``). The answer is ``spoken_language`` (a code such as ``"en"``)
+                with ``spoken_probability``; both are ``None`` when it was not asked. It does
+                not change the transcript.
         """
         from support.whisper_asr import rank_phrases
 
         clip = preprocess(samples, sample_rate, self.cfg["audio"], pad=False)
+        spoken, probability = detect_language(self.transcriber, clip) if (detect or translate) else (None, None)
         if translate:
-            transcript, language = translate_clip(self.transcriber, clip)
+            transcript, language = translate_clip(self.transcriber, clip, spoken)
         else:
             transcript, language = self.transcriber([clip])[0], str(self.cfg["whisper"]["language"])
         ranking = rank_phrases(transcript, self.phrases, top_k=k)
         top = [{"phrase_id": r["phrase_id"], "text": r["text"], "score": r["similarity"]} for r in ranking]
         return {"transcript": transcript, "top": top, "rejected": ranking[0]["wer"] > self.reject_wer,
-                "language": language}
+                "language": language, "spoken_language": spoken or (language if translate else None),
+                "spoken_probability": probability}
 
 
-def translate_clip(transcriber, clip: np.ndarray) -> tuple[str, str]:
+def detect_language(transcriber, clip: np.ndarray) -> tuple[str | None, float | None]:
+    """Which language Whisper hears in a clip.
+
+    Args:
+        transcriber: A ``support.whisper_asr.WhisperTranscriber`` (its model and processor are used),
+            or any object with a ``detect(clip)`` method returning ``(language code, probability)``.
+        clip: Pre-processed mono 16 kHz audio.
+
+    Returns:
+        ``(language code, probability)``, e.g. ``("de", 0.97)``: the most probable of Whisper's
+        languages and its share of the probability. ``(None, None)`` when the transcriber cannot
+        say (a stand-in without a model). The guess can be wrong for a clip of a second or two.
+    """
+    if hasattr(transcriber, "detect"):
+        return transcriber.detect(clip)
+    if not hasattr(transcriber, "model"):
+        return None, None
+    import torch
+
+    model = transcriber.model
+    inputs = transcriber.processor([np.asarray(clip, dtype=np.float32)], sampling_rate=transcriber.sample_rate,
+                                   return_tensors="pt")
+    features = inputs.input_features.to(transcriber.device, transcriber.dtype)
+    languages = model.generation_config.lang_to_id          # {"<|en|>": token id, ...}
+    tokens, ids = list(languages), list(languages.values())
+    with torch.no_grad():
+        start = torch.full((1, 1), model.generation_config.decoder_start_token_id, device=features.device)
+        logits = model(input_features=features, decoder_input_ids=start).logits[0, -1]
+        probabilities = torch.softmax(logits[ids].float(), dim=-1)
+    best = int(probabilities.argmax())
+    return tokens[best].strip("<|>"), round(float(probabilities[best]), 4)
+
+
+def translate_clip(transcriber, clip: np.ndarray, language: str | None = None) -> tuple[str, str]:
     """Speech in any language as English text, with the language Whisper detected.
 
     Args:
         transcriber: A ``support.whisper_asr.WhisperTranscriber`` (its model and processor are used),
             or any object with a ``translate(clip)`` method returning ``(text, language code)``.
         clip: Pre-processed mono 16 kHz audio.
+        language: The spoken language, if :func:`detect_language` was already asked; otherwise
+            it is detected here.
 
     Returns:
         ``(english text, language code)``, e.g. ``("Turn off the music.", "es")``. The code is
@@ -163,9 +205,8 @@ def translate_clip(transcriber, clip: np.ndarray) -> tuple[str, str]:
     inputs = transcriber.processor([np.asarray(clip, dtype=np.float32)], sampling_rate=transcriber.sample_rate,
                                    return_tensors="pt", return_attention_mask=True)
     features = inputs.input_features.to(transcriber.device, transcriber.dtype)
+    code = language or detect_language(transcriber, clip)[0]
     with torch.no_grad():
-        token = transcriber.model.detect_language(features)[0].item()
-        code = transcriber.processor.tokenizer.convert_ids_to_tokens(token).strip("<|>")
         ids = transcriber.model.generate(features, attention_mask=inputs.attention_mask.to(transcriber.device),
                                          language=code, task="translate")
     text = transcriber.processor.batch_decode(ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)[0]

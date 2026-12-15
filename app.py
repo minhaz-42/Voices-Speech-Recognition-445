@@ -70,7 +70,7 @@ STAGES = {1: "Traditional ML", 2: "Baseline", 3: "Fine-tuned", 4: "Open vocabula
 # the same four stages in words for a visitor who has never heard of the models
 STAGES_PLAIN = {1: "Classic model on hand-made sound features",
                 2: "Pre-trained network, not yet taught the commands",
-                3: "Speech network we trained on the 50 commands",
+                3: "Network we trained on the 50 commands",
                 4: "Speech-to-text AI, never trained on our data"}
 # Folders of test clips offered on the page as "Try a real voice": the first one that has a clips.csv
 DEFAULT_SAMPLES = ["outputs/real_voices", "outputs/demo_voices"]
@@ -277,7 +277,8 @@ def sample_clips(folder: str | Path | None = None) -> tuple[Path | None, list[di
     Args:
         folder: A folder with audio or video files and a ``clips.csv`` (columns ``file`` and
             any of ``name, voice, language, mode, spoken, expected, meaning, kind, source,
-            licence, credit``). Default: the first folder of ``DEFAULT_SAMPLES`` that has one.
+            licence, credit, show``; a clip with ``show`` ``no`` is kept for the clip check but
+            not offered on the page). Default: the first folder of ``DEFAULT_SAMPLES`` that has one.
 
     Returns:
         ``(folder, clips)``: one dict per listed file that exists, all values strings, with
@@ -294,7 +295,8 @@ def sample_clips(folder: str | Path | None = None) -> tuple[Path | None, list[di
         with open(listing, encoding="utf-8", newline="") as handle:
             rows = [{key: (value or "").strip() for key, value in row.items() if key} for row in csv.DictReader(handle)]
         clips = [{"kind": "command", **{k: v for k, v in row.items() if v or k != "kind"}}
-                 for row in rows if row.get("file") and (candidate / row["file"]).is_file()]
+                 for row in rows if row.get("file") and (candidate / row["file"]).is_file()
+                 and row.get("show", "").lower() not in ("no", "false", "0")]
         return candidate, clips
     return None, []
 
@@ -336,9 +338,11 @@ def analyse(samples: np.ndarray, sample_rate: int, models: Sequence[tuple[str, A
 
     Returns:
         ``{"ok": False, "message"}`` for a clip that cannot be used, otherwise ``{"ok": True,
-        "clip", "signal", "verdict", "whisper", "models"}``. The verdict is Whisper's nearest
-        phrase when Whisper is loaded (``rejected`` when the transcript is far from all 50),
-        otherwise the first model's best phrase; each model says whether it agrees.
+        "clip", "signal", "verdict", "whisper", "models"}``. ``whisper`` also names the language
+        it hears (``spoken_language_name``, ``spoken_probability``). The verdict is always one
+        of the commands: Whisper's nearest phrase when Whisper is loaded (``guess`` is true when
+        its transcript is far from all 50, so the page calls it the closest command), otherwise
+        the first model's best phrase; each model says whether it agrees.
     """
     processed, facts = process_audio(samples, sample_rate)
     if processed is None:
@@ -350,14 +354,18 @@ def analyse(samples: np.ndarray, sample_rate: int, models: Sequence[tuple[str, A
 
     if whisper is not None:
         start = time.perf_counter()
-        heard = whisper.predict(np.asarray(samples), int(sample_rate), k=TOP_K, translate=translate)
-        code = heard.get("language") or ""
+        heard = whisper.predict(np.asarray(samples), int(sample_rate), k=TOP_K, translate=translate, detect=True)
+        code, spoken = heard.get("language") or "", heard.get("spoken_language") or ""
         out["whisper"] = {**run_label("whisper_small"), "transcript": heard["transcript"].strip(),
                           "language": code, "language_name": language_name(code) if code else "",
+                          # the language Whisper hears in the clip (asked in both modes; demo only)
+                          "spoken_language": spoken, "spoken_language_name": language_name(spoken) if spoken else "",
+                          "spoken_probability": heard.get("spoken_probability"),
                           "top": heard["top"], "rejected": bool(heard["rejected"]),
                           "ms": round(1000 * (time.perf_counter() - start))}
         best = heard["top"][0]
-        out["verdict"] = {"source": "whisper_small", "rejected": bool(heard["rejected"]), **best,
+        out["verdict"] = {"source": "whisper_small", "rejected": bool(heard["rejected"]),
+                          "guess": bool(heard["rejected"]), **best,
                           "category": phrases.get(best["phrase_id"], {}).get("category", "")}
 
     for run, recognizer in models:
@@ -366,12 +374,11 @@ def analyse(samples: np.ndarray, sample_rate: int, models: Sequence[tuple[str, A
         out["models"].append({**run_label(run), "top": top, "ms": round(1000 * (time.perf_counter() - start))})
     if out["verdict"] is None and out["models"] and out["models"][0]["top"]:
         best = out["models"][0]["top"][0]
-        out["verdict"] = {"source": out["models"][0]["run"], "rejected": False, **best,
+        out["verdict"] = {"source": out["models"][0]["run"], "rejected": False, "guess": False, **best,
                           "category": phrases.get(best["phrase_id"], {}).get("category", "")}
     for model in out["models"]:
         verdict = out["verdict"]
-        model["agrees"] = bool(verdict and not verdict["rejected"] and model["top"]
-                               and model["top"][0]["phrase_id"] == verdict["phrase_id"])
+        model["agrees"] = bool(verdict and model["top"] and model["top"][0]["phrase_id"] == verdict["phrase_id"])
     return out
 
 
@@ -505,7 +512,8 @@ def check_files(paths: list[str], model_paths: list[str], expect: list[str] | No
     Returns:
         One row per file and recogniser: ``file, recognizer, expected, phrase_id, text,
         score, correct`` (the best phrase only); Whisper rows also have ``transcript``,
-        ``whisper_language`` (the language Whisper used or guessed) and ``rejected`` (the
+        ``whisper_language`` (the language Whisper used for the transcript), ``spoken_language``
+        and ``spoken_probability`` (the language it hears in the clip) and ``rejected`` (the
         transcript is too far from all phrases: the page then shows "not one of the 50
         commands"). For a clip whose expected answer is ``none``, ``correct`` is whether
         Whisper rejected it, and empty for the saved models, which always name a command.
@@ -536,11 +544,13 @@ def check_files(paths: list[str], model_paths: list[str], expect: list[str] | No
             rows.append({"file": Path(file).name, "recognizer": name, "expected": expected,
                          "phrase_id": best["phrase_id"], "text": best["text"], "score": round(best["score"], 4)})
         if whisper is not None:
-            heard = whisper.predict(samples, rate, k=1, translate=per_file[i])
+            heard = whisper.predict(samples, rate, k=1, translate=per_file[i], detect=True)
             best = heard["top"][0]
             rows.append({"file": Path(file).name, "recognizer": "whisper_small", "expected": expected,
                          "phrase_id": best["phrase_id"], "text": best["text"], "score": round(best["score"], 4),
                          "transcript": heard["transcript"].strip(), "whisper_language": heard.get("language", ""),
+                         "spoken_language": heard.get("spoken_language") or "",
+                         "spoken_probability": heard.get("spoken_probability"),
                          "rejected": bool(heard["rejected"])})
     table = pd.DataFrame(rows)
 
@@ -566,7 +576,9 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
             ``docs/sources/demo_video/get_real_voices.py``.
 
     Returns:
-        The :func:`check_files` table with the clip's ``voice, language, spoken, mode`` in front.
+        The :func:`check_files` table with the clip's ``voice, language, spoken, mode, kind`` in
+        front. When the list names the language of each clip, Whisper's rows also have
+        ``language_right``: whether the language it heard (``spoken_language``) is that one.
     """
     import pandas as pd
 
@@ -577,7 +589,15 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
                         [m == "any" for m in modes], device)
     described = [c for c in ("voice", "language", "spoken", "mode", "kind") if c in clips.columns]
     merged = table.merge(clips[["file", *described]], on="file", how="left")
-    return merged[["file", *described, *[c for c in table.columns if c != "file"]]]
+    merged = merged[["file", *described, *[c for c in table.columns if c != "file"]]]
+    if "language" in merged.columns and "spoken_language" in merged.columns:
+        def language_right(row) -> Any:
+            if row["recognizer"] != "whisper_small" or not row["language"] or not isinstance(row["spoken_language"], str):
+                return ""
+            return language_name(row["spoken_language"]) == str(row["language"]).split(" (")[0]
+
+        merged["language_right"] = merged.apply(language_right, axis=1)
+    return merged
 
 
 def main() -> None:

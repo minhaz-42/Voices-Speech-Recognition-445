@@ -124,6 +124,31 @@ class TestWhisperRecognizer(unittest.TestCase):
         self.assertAlmostEqual(out["top"][0]["score"], 0.75)  # 1 - WER (1 of 4 words wrong)
         self.assertFalse(out["rejected"])
         self.assertEqual(seen[0].ndim, 1)  # pre-processed mono 16 kHz clip
+        self.assertIsNone(out["spoken_language"])  # the language is only asked for with detect or translate
+
+    def test_spoken_language_is_reported_when_asked(self):
+        phrases = [{"phrase_id": "A", "text": "turn down the volume"}, {"phrase_id": "B", "text": "stop the music"}]
+
+        class Fake:   # stands in for Whisper: transcript, language guess and translation
+            def __call__(self, clips):
+                return ["Dreh die Lautstärke runter."] * len(clips)
+
+            def detect(self, clip):
+                return "de", 0.97
+
+            def translate(self, clip):
+                return "Turn down the volume.", "de"
+
+        rec = inference.WhisperRecognizer(phrases, transcriber=Fake())
+        heard = rec.predict(tone(500, sr=44100), 44100, k=1, detect=True)
+        self.assertEqual((heard["spoken_language"], heard["spoken_probability"]), ("de", 0.97))
+        self.assertEqual(heard["language"], "en")                    # the transcript is still made as in the experiments
+        self.assertEqual(heard["transcript"], "Dreh die Lautstärke runter.")
+        translated = rec.predict(tone(500, sr=44100), 44100, k=1, translate=True)
+        self.assertEqual((translated["language"], translated["spoken_language"]), ("de", "de"))
+        self.assertEqual(translated["top"][0]["phrase_id"], "A")
+        # a stand-in that cannot name the language: nothing is claimed
+        self.assertEqual(inference.detect_language(lambda clips: [""], tone(500)), (None, None))
 
 
 class TestMainHelpers(unittest.TestCase):
