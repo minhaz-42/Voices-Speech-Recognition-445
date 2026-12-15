@@ -1,0 +1,27 @@
+section,rank,true_id,true_text,pred_id,pred_text,count,true_n,share_of_true,reverse_count,same_category,words_apart,group,n,correct,accuracy
+confused_pair,1.0,arctic_a0102,He will follow us soon,arctic_a0079,It was a large canoe,10.0,10.0,1.0,0.0,True,5.0,,,,
+confused_pair,2.0,arctic_a0118,Pierre obeys me when we are together,arctic_a0107,If you only could know how I thank you,10.0,10.0,1.0,0.0,True,9.0,,,,
+confused_pair,3.0,arctic_a0015,It's the aurora borealis,arctic_a0079,It was a large canoe,9.0,10.0,0.9,0.0,True,5.0,,,,
+confused_pair,4.0,arctic_a0095,A big canvas tent was the first thing to come within his vision,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,9.0,10.0,0.9,0.0,True,13.0,,,,
+confused_pair,5.0,arctic_a0101,You you would not keep the truth from me,arctic_a0107,If you only could know how I thank you,9.0,10.0,0.9,0.0,True,8.0,,,,
+confused_pair,6.0,arctic_a0150,Goodbye Pierre he shouted,arctic_a0079,It was a large canoe,9.0,10.0,0.9,0.0,True,5.0,,,,
+confused_pair,7.0,arctic_a0058,I came for information more out of curiosity than anything else,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,8.0,10.0,0.8,0.0,True,11.0,,,,
+confused_pair,8.0,arctic_a0010,I'm playing a single hand in what looks like a losing game,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,7.0,10.0,0.7,0.0,True,11.0,,,,
+confused_pair,9.0,arctic_a0057,I have no idea replied Philip,arctic_a0107,If you only could know how I thank you,7.0,10.0,0.7,0.0,True,9.0,,,,
+confused_pair,10.0,arctic_a0069,It was his intention to return to Eileen and her father,arctic_a0033,He unfolded a long typewritten letter and handed it to Gregson,7.0,10.0,0.7,0.0,True,11.0,,,,
+category,,,,,,,,,,,,sentence,500.0,135.0,0.27
+speaker,,,,,,,,,,,,ASI,50.0,20.0,0.4
+speaker,,,,,,,,,,,,BWC,50.0,17.0,0.34
+speaker,,,,,,,,,,,,EBVS,50.0,4.0,0.08
+speaker,,,,,,,,,,,,HJK,50.0,7.0,0.14
+speaker,,,,,,,,,,,,HQTV,50.0,10.0,0.2
+speaker,,,,,,,,,,,,LXC,50.0,12.0,0.24
+speaker,,,,,,,,,,,,NJS,50.0,9.0,0.18
+speaker,,,,,,,,,,,,PNV,50.0,19.0,0.38
+speaker,,,,,,,,,,,,TNI,50.0,21.0,0.42
+speaker,,,,,,,,,,,,YKWK,50.0,16.0,0.32
+l1,,,,,,,,,,,,Hindi,100.0,41.0,0.41
+l1,,,,,,,,,,,,Korean,100.0,23.0,0.23
+l1,,,,,,,,,,,,Mandarin,100.0,29.0,0.29
+l1,,,,,,,,,,,,Spanish,100.0,13.0,0.13
+l1,,,,,,,,,,,,Vietnamese,100.0,29.0,0.29
