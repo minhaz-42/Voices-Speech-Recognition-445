@@ -25,10 +25,10 @@
 | Deliverable | File |
 | :--- | :--- |
 | Final report (8 pages) | [others/final_report.pdf](others/final_report.pdf) |
-| Final presentation | [others/final_presentation.pptx](others/final_presentation.pptx) |
+| Final presentation | [others/final_presentation.pptx](others/final_presentation.pptx) · [PDF](others/final_presentation.pdf) |
 | One-minute demo video | [others/demo_video.mp4](others/demo_video.mp4) |
 | Project update report (2 pages) | [others/update_report.pdf](others/update_report.pdf) |
-| Project update presentation | [others/update_presentation.pptx](others/update_presentation.pptx) |
+| Project update presentation | [others/update_presentation.pptx](others/update_presentation.pptx) · [PDF](others/update_presentation.pdf) |
 | Every model in one table | [results/all_results.csv](results/all_results.csv) · [image](images/all_results_table.png) |
 | Verdicts of the five hypotheses | [results/hypotheses.csv](results/hypotheses.csv) |
 | Each member's work | [contributions/](contributions/) |
@@ -231,7 +231,7 @@ Voices-Speech-Recognition-445/
 |   `-- M4_shafil/          Shafil's runs and figures
 |-- images/                 posters, figures of the report (images/report/), other figures
 |-- others/                 the five files the course asks for: final and update report (PDF),
-|                           final and update presentation (PPTX), one-minute demo video
+|                           final and update presentation (PPTX, plus a PDF copy), demo video
 `-- docs/
     |-- sources/            templates of the reports, slides and posters; demo video scripts
     |-- team/               ONE PAGE PER MEMBER: role, files, tasks, faculty update, task cards

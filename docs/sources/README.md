@@ -1,20 +1,22 @@
 # docs/sources/
 
-The sources of the five files in [`others/`](../../others/), which holds only what the course manual asks for:
+The sources of the files in [`others/`](../../others/): the five the course manual asks for, plus a PDF copy of each presentation (for showing it on any computer):
 
 | File in `others/` | What | Written by | Source here |
 |---|---|---|---|
 | `final_report.pdf` | The 8-page final report (T25) | `python -m support.report` | `report.template.html` |
 | `final_presentation.pptx` | The final presentation (T27, T28) | `python -m support.presentation`, then `python -m support.slides_pptx` | `slides.template.html` |
+| `final_presentation.pdf` | The same slides as a PDF | `python -m support.slides_pptx` (a copy of `slides.pdf`) | `slides.template.html` |
 | `update_report.pdf` | The two-page project update report | `python -m support.report --update` | `update_report.template.html` |
 | `update_presentation.pptx` | The project update presentation (4 minutes, one slide per member) | `python -m support.presentation`, then `python -m support.slides_pptx --update` | `update_slides.template.html` |
+| `update_presentation.pdf` | The same slides as a PDF | `python -m support.slides_pptx --update` (a copy of `update_slides.pdf`) | `update_slides.template.html` |
 | `demo_video.mp4` | The one-minute demo video of Earshot on real voices, narrated by an ElevenLabs voice (59.5 s, 1.7 MB) | the scripts in `demo_video/` | `demo_video_script.md` |
 
 Numbers are never typed by hand. Every `*.template.html` contains placeholders such as `{{fsc:svm:unseen:accuracy}}`; the commands above fill them from `results/` and `configs/config.yaml`, write the filled page next to the template (`report.html`, `slides.html`, …) and render it. **Edit the templates, never the filled pages.** A run that does not exist yet shows `TBD`.
 
 - **Reports.** `report_numbers.md` and `update_report_numbers.md` list every number of each report with the file it comes from.
 - **Project update.** The update report and the update slides describe the repository on 26 October 2026 and use only the runs that were merged by then (`UPDATE_RUNS` in `support/report.py`; their result files have not changed since). A test checks that the two templates refer to no later run.
-- **Slides.** `slides.pdf` and `update_slides.pdf` are the rendered slides; the PPTX files are made from them, one picture per slide, so they always show the same slides.
+- **Slides.** `slides.pdf` and `update_slides.pdf` are the rendered slides; the PPTX files are made from them, one picture per slide, so they always show the same slides, and a copy of each PDF is put next to its PPTX. The PPTX files are kept plain (16:9, one picture per slide, no speaker-notes pages) so that PowerPoint, Keynote, Google Slides and LibreOffice all open them.
 - **Posters.** `poster.html` is the planning poster (rendered image: `images/poster.png`); `poster_results.template.html` is the results poster (`images/poster_results.png`), filled by `python -m support.presentation`.
 - **Demo video.** `demo_video/` downloads the real voices, records the running demo website and cuts the video; `demo_video_script.md` explains how.
 
@@ -23,7 +25,7 @@ python -m support.visualization --results results --out images   # the results f
 python -m support.report_figures                                  # the figures of the report
 python -m support.report && python -m support.report --update     # both reports
 python -m support.presentation                                    # poster, final slides, update slides, checklist below
-python -m support.slides_pptx && python -m support.slides_pptx --update   # both PPTX files
+python -m support.slides_pptx && python -m support.slides_pptx --update   # both PPTX files and their PDF copies
 ```
 
 <!-- numbers checklist: written by python -m support.presentation -->

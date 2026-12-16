@@ -6,7 +6,7 @@
 **Nobody waits for anyone.** Every member task below depends only on work that is already merged (shared code ✅, TenVoices-FSC subsets and splits ✅) or on the member's own earlier tasks. Work that needs everyone's results is split: members write and test the code; the lead runs it once on all merged results at the end (T24). TenVoices-L2 is prepared and run by the lead (T47).
 
 **Current phase:** complete: every run on both datasets is in `results/`, the analysis is run on all of them, and the report, presentations and demo video are in `others/`. Feature freeze (T24) on 2026-12-15, tagged `v1.0`.
-**Next up:** 👤 the team submits (T28): the five files in `others/` and the repository link; every member rehearses their part of the presentation (`docs/sources/README.md`). No task is open.
+**Next up:** 👤 the team submits (T28): the five files in `others/` (the PDF copies of the two presentations are there for showing them anywhere) and the repository link; every member rehearses their part of the presentation (`docs/sources/README.md`). No task is open.
 **Last updated:** 2026-12-15 by Tanvir Ahmed (M1)
 
 ## 👥 Team
@@ -122,6 +122,12 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 | T02, T04–T07, T31, T32 | Recorder, pilot, recording sessions, recording QC | We use published datasets (2026-10-17) |
 
 ## 📝 Handoff Log (newest first)
+
+### 2026-12-16 · Tanvir Ahmed (M1) · presentation files open everywhere; PDF copies (T27, T28)
+
+- **The PPTX files could not be opened.** Tested on this Mac: Keynote refused every file that had the speaker-notes pages python-pptx writes (the same slides without notes opened at once). `support/slides_pptx.py` now writes a plain package: 16:9 page without the template's 4:3 type, one picture per slide (1920 × 1080), no notes pages, no thumbnail or printer settings; the group and names are kept in the file properties and in each picture's alt text. `others/final_presentation.pptx` (11 slides) and `others/update_presentation.pptx` (5 slides) were rebuilt from the same rendered slides and both open in Keynote and LibreOffice (PowerPoint is not installed here to test).
+- **PDF copies:** `others/final_presentation.pdf` and `others/update_presentation.pdf`, identical to `docs/sources/slides.pdf` and `update_slides.pdf`, are written next to the PPTX files by the same command. `others/` now holds the five course files plus these two copies (rule updated in AGENTS.md).
+- **Tests:** `tests/test_slides_pptx.py` checks that the package has no notes pages, thumbnail or printer settings and that the PDF copy is written.
 
 ### 2026-12-15 · Tanvir Ahmed (M1) · Earshot redesigned; demo video re-recorded with real voices (T36, T27, after `v1.0`)
 
