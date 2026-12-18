@@ -26,6 +26,8 @@ result_folders:
 # The course (first-page header of the report, footer of every slide, README table).
 # Fill these in once; a value left null is shown as TBD.
 course:
+  title: "Speaker-Independent Spoken Phrase Recognition"   # the project's name and title: reports, slides, posters, PPTX
+  subtitle: "A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper"
   code: CSE445                   # as on the title slide
   section: 7
   group: 6                       # project group number

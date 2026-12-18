@@ -1,0 +1,187 @@
+/* Style of both slide decks (slides.template.html, update_slides.template.html): 16:9, 1280 x 720 per slide.
+   Formal and plain: white slides, one navy for structure and text, one blue for our approach and for
+   emphasis, greys for everything else. No decoration beyond a thin navy edge and rules.
+   The footer text (group and names) is set in each template, because it holds placeholders. */
+
+@page { size: 1280px 720px; margin: 0; }
+:root {
+  --navy: #14284b;      /* titles, rules, our model */
+  --blue: #2f5fa7;      /* the one accent: emphasis, Whisper bars */
+  --ink: #1b2333;
+  --mut: #5d6677;
+  --dim: #8a93a3;
+  --line: #d8dde6;
+  --soft: #f3f5f8;
+  --grey: #b3bac6;      /* the baselines */
+  --sans: "Helvetica Neue", "Helvetica", -apple-system, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; color: var(--ink); font-family: var(--sans);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+section { width: 1280px; height: 720px; position: relative; overflow: hidden; padding: 46px 80px 60px 88px;
+  page-break-after: always; background: #fff; }
+section:last-child { page-break-after: auto; }
+section::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--navy); }
+section > * { position: relative; }
+
+/* header: the part on the left, the speaker on the right, a rule under the title */
+.kicker { font: 600 14px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.who { position: absolute; right: 80px; top: 46px; font: 600 14px/1.2 var(--sans); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--navy); }
+h1 { font: 700 46px/1.12 var(--sans); color: var(--navy); margin-top: 14px; letter-spacing: -.01em; }
+h2 { font: 700 36px/1.15 var(--sans); color: var(--navy); margin: 10px 0 0; letter-spacing: -.005em;
+  padding-bottom: 16px; border-bottom: 1.5px solid var(--navy); margin-bottom: 26px; }
+h1 em, h2 em { font-style: normal; color: inherit; }
+p, li { font-size: 23px; line-height: 1.45; color: var(--ink); }
+em { font-style: normal; font-weight: 700; color: var(--navy); }
+b { font-weight: 700; }
+.mut { color: var(--mut); }
+
+ul { list-style: none; display: grid; gap: 12px; }
+ul li { padding-left: 26px; position: relative; }
+ul li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--navy); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 18px 22px; }
+.card h3 { font: 700 13px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+.card p, .card li { font-size: 20px; }
+.sub { font: 700 13px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); margin: 0 0 12px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 20px; }
+th { font: 700 12px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--mut); text-align: right;
+  padding: 8px 10px; border-bottom: 1.5px solid var(--navy); }
+th:first-child, td:first-child { text-align: left; }
+td { padding: 9px 10px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+td.hi { font-weight: 700; color: var(--navy); }
+td.lo { color: var(--mut); }
+th.c, td.c { text-align: center; }
+
+img.fig { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.src { position: absolute; left: 88px; bottom: 40px; font: 12px var(--sans); color: var(--dim); }
+.num { position: absolute; right: 80px; bottom: 12px; font: 600 13px var(--sans); color: var(--mut); }
+
+/* the four stages of the comparison */
+.stage { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stage .card { padding: 18px 18px 20px; border-top: 3px solid var(--grey); }
+.stage .card.ours { border-top-color: var(--navy); }
+.stage .card .n { display: block; font: 700 30px/1 var(--sans); color: var(--grey); margin-bottom: 10px; }
+.stage .card.ours .n { color: var(--navy); }
+.stage .card b { display: block; font: 700 14px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+.stage .card p { font-size: 18px; line-height: 1.38; }
+.stage .card .big { display: block; font: 700 42px/1 var(--sans); color: var(--navy); margin-top: 14px; }
+.stage .card .cap { display: block; font-size: 15px; color: var(--mut); margin-top: 6px; line-height: 1.3; }
+
+/* horizontal accuracy bars, widths straight from results/ */
+.bars { display: grid; gap: 12px; }
+.brow { display: grid; grid-template-columns: 320px 1fr 104px; align-items: center; gap: 16px; font-size: 21px; }
+.brow .track { height: 24px; background: var(--soft); }
+.brow .fill { height: 100%; background: var(--navy); }
+.brow .fill.old { background: var(--grey); }
+.brow .fill.alt { background: var(--blue); }
+.brow b { font: 700 25px var(--sans); text-align: right; font-variant-numeric: tabular-nums; color: var(--navy); }
+
+/* three numbers in a row */
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.row .arrow { color: var(--grey); font: 400 40px var(--sans); }
+.stat { text-align: center; border: 1px solid var(--line); border-radius: 4px; padding: 26px 10px 22px; }
+.stat b { display: block; font: 700 58px/1 var(--sans); color: var(--navy); }
+.stat b.cold { color: var(--grey); }
+.stat b.warm { color: var(--blue); }
+.stat span { display: block; font-size: 18px; color: var(--mut); margin-top: 10px; line-height: 1.3; }
+
+/* takeaways: a number and a sentence */
+.take { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 18px; }
+.take b { font: 700 44px/1 var(--sans); color: var(--navy); text-align: right; }
+.take span { font-size: 19px; line-height: 1.35; color: var(--ink); }
+
+/* title slide */
+.logo { position: absolute; right: 80px; top: 44px; height: 84px; }
+.names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 52px; border-top: 1.5px solid var(--navy); }
+.names div { padding: 16px 18px 0 0; }
+.names div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.names i { display: block; font: 700 12px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-style: normal; margin-bottom: 6px; }
+.names b { display: block; font: 700 21px/1.25 var(--sans); color: var(--navy); }
+.names span { display: block; font-size: 16px; color: var(--mut); margin-top: 6px; line-height: 1.3; }
+
+/* the speaker-independent folds as a picture */
+.folds { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; font: 600 13px var(--sans); }
+.folds span { height: 32px; display: flex; align-items: center; justify-content: center; background: var(--soft); color: var(--mut); }
+.folds span.t { background: var(--navy); color: #fff; }
+.folds span.v { background: var(--grey); color: #fff; }
+.legend { display: flex; gap: 22px; font-size: 16px; color: var(--mut); margin-top: 12px; }
+.legend i { display: inline-block; width: 13px; height: 13px; margin-right: 8px; vertical-align: -1px; }
+
+/* hypothesis verdicts */
+td.v { font-weight: 600; text-align: center; white-space: nowrap; width: 205px; color: var(--mut); }
+td.v[colspan] { width: auto; }
+td.v[data-v="holds"] { color: var(--navy); font-weight: 700; }
+.hx { display: inline-block; min-width: 40px; font: 700 14px var(--sans); color: #fff; background: var(--navy);
+  padding: 3px 0; text-align: center; margin-right: 12px; }
+
+.quote { font-size: 21px; color: var(--ink); background: var(--soft); border-left: 4px solid var(--navy); padding: 14px 20px; margin-top: 22px; }
+
+/* the video slide: the one navy slide, so the cue is clear */
+section.vid { background: var(--navy); }
+section.vid::before { background: #fff; opacity: .25; }
+.video { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; }
+.play { width: 132px; height: 132px; border-radius: 50%; border: 4px solid #fff; display: flex; align-items: center;
+  justify-content: center; font-size: 54px; color: #fff; padding-left: 10px; margin-bottom: 30px; }
+section.vid h1 { color: #fff; }
+section.vid .kicker { color: #c9d3e4; }
+section.vid p { color: #dfe5ef; }
+section.vid .num { color: #c9d3e4; }
+
+/* footer of every slide: group number and the names of all members (course manual); its text is set per template */
+section::after { position: absolute; left: 88px; right: 140px; bottom: 0; height: 32px; border-top: 1px solid var(--line);
+  padding-top: 9px; font: 500 12.5px var(--sans); color: var(--mut); letter-spacing: .02em; }
+section.vid::after { color: #c9d3e4; border-top-color: rgba(255, 255, 255, .25); }
+
+/* update deck: the remaining work */
+.todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.todo .card p { font-size: 20px; line-height: 1.38; }
+
+/* simple slides: one message each, large type */
+.lead { font-size: 27px; line-height: 1.45; color: var(--ink); }
+.note { font-size: 21px; line-height: 1.45; color: var(--mut); }
+.big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.big3 .stat { padding: 34px 14px 28px; }
+.big3 .stat b { font-size: 74px; }
+.big3 .stat span { font-size: 21px; margin-top: 14px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.duo .card { padding: 26px 30px; border-top: 3px solid var(--navy); }
+.duo .card .fig-num { display: block; font: 700 64px/1 var(--sans); color: var(--navy); margin: 6px 0 12px; }
+.duo .card p { font-size: 22px; }
+.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.steps4 .card { padding: 22px 20px 24px; border-top: 3px solid var(--grey); }
+.steps4 .card.ours { border-top-color: var(--navy); background: var(--soft); }
+.steps4 .card .n { display: block; font: 700 34px/1 var(--sans); color: var(--grey); margin-bottom: 12px; }
+.steps4 .card.ours .n { color: var(--navy); }
+.steps4 .card b { display: block; font: 700 22px/1.25 var(--sans); color: var(--navy); margin-bottom: 8px; }
+.steps4 .card p { font-size: 19px; line-height: 1.4; color: var(--mut); }
+/* the pipeline (the report's Fig. 1, simplified) as a plain block diagram: rounded boxes with a thin dark
+   outline, the shared chain in light lavender, the four stages in light green, black arrows */
+svg.pipe { display: block; width: 100%; height: auto; overflow: visible; }
+.pipe rect { stroke: #2b2b2b; stroke-width: 1.4; }
+.pipe rect.main { fill: #f3f3fc; }
+.pipe rect.stage { fill: #eef9ea; }
+.pipe rect.ours { stroke-width: 2.6; }
+.pipe .ln line { stroke: #222; stroke-width: 1.4; marker-end: url(#ah); }
+.pipe marker path { fill: #222; }
+.pipe text { text-anchor: middle; font-family: var(--sans); fill: #1b1b1b; }
+.pipe .t { font-size: 19px; font-weight: 600; }
+.pipe .s { font-size: 16px; fill: #444; }
+.bars.big { gap: 22px; }
+.bars.big .brow { grid-template-columns: 330px 1fr 120px; font-size: 25px; }
+.bars.big .brow .track { height: 38px; }
+.bars.big .brow b { font-size: 32px; }
+.hyp td { font-size: 22px; padding: 13px 10px; }
+.plain { list-style: none; display: grid; gap: 16px; }
+.plain li { font-size: 23px; padding-left: 0; }
+.plain li::before { display: none; }
+.takes { display: grid; gap: 16px; }
+.takes .take { grid-template-columns: 190px 1fr; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.takes .take:last-child { border-bottom: none; }
+.takes .take b { font-size: 54px; }
+.takes .take span { font-size: 23px; }

@@ -4,6 +4,8 @@ Written by `python -m support.report --update`; do not edit by hand. Every numbe
 
 | Placeholder | Value | Source |
 |---|---|---|
+| `course:title` | Speaker-Independent Spoken Phrase Recognition | `configs/config.yaml` |
+| `course:subtitle` | A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper | `configs/config.yaml` |
 | `update:date` | 26 October 2026 | `support/report.py` |
 | `course:code` | CSE445 | `configs/config.yaml` |
 | `course:section` | 7 | `configs/config.yaml` |

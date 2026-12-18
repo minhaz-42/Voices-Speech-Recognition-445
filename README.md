@@ -1,4 +1,6 @@
-# 🎙️ TenVoices: Spoken Phrase Recognition on Two 10-Speaker Datasets
+# 🎙️ Speaker-Independent Spoken Phrase Recognition
+
+**A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper**
 
 ### Speech Recognition Systems · Course Project
 **University Project | North South University (NSU)**
@@ -50,7 +52,7 @@ Each member owns one traditional model, one or two deep-learning runs, a part of
 
 | Slot | Member | Responsible for | Models | Done | Work · page |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| M1 | **Tanvir Ahmed** (lead) | Data preparation, shared code (pre-processing, splits, training, evaluation, Whisper, inference), merging everyone's work, final aggregation and report | Random Forest · wav2vec 2.0 15 epochs with / without noise · Whisper | Plan and repository; both TenVoices subsets selected, checked and split; shared training and evaluation code; Random Forest, wav2vec 2.0 15 epochs and Whisper on both datasets; noise tests, speed benchmark, inference; every model on TenVoices-L2; the Earshot demo website; final aggregation, report and presentation | [work](contributions/M1_tanvir.md) · [page](docs/team/M1_tanvir.md) |
+| M1 | **Tanvir Ahmed** (lead) | Data preparation, shared code (pre-processing, splits, training, evaluation, Whisper, inference), merging everyone's work, final aggregation and report | Random Forest · wav2vec 2.0 15 epochs with / without noise · Whisper | Plan and repository; both TenVoices subsets selected, checked and split; shared training and evaluation code; Random Forest, wav2vec 2.0 15 epochs and Whisper on both datasets; noise tests, speed benchmark, inference; every model on TenVoices-L2; the demo website; final aggregation, report and presentation | [work](contributions/M1_tanvir.md) · [page](docs/team/M1_tanvir.md) |
 | M2 | **Md. Shahriar Rakib Rabbi** | Datasheet, dataset statistics, listen-check, subset release | XGBoost · wav2vec 2.0 8 epochs + noise · WavLM Base+ | Phrase loader `support/phrases.py`; datasheet, statistics and listen-check of 100 clips (T09); subset release (T26); XGBoost (T12); wav2vec 2.0 8 epochs (T16); WavLM Base+ 15 epochs (T44) | [work](contributions/M2_rabbi.md) · [page](docs/team/M2_rabbi.md) |
 | M3 | **Mahir Ahmed** | Analysis plan, statistics, results table, hypothesis tests, error analysis | k-NN · wav2vec 2.0 3 epochs · HuBERT Base | The M3 tasks were completed on `main` by Tanvir in December 2026: analysis plan (T10), statistics (T33), results table (T20), hypothesis tests (T40), error analysis (T34), literature notes (T37), k-NN (T13), wav2vec 2.0 3 epochs (T17), HuBERT Base (T45) | [work](contributions/M3_mahir.md) · [page](docs/team/M3_mahir.md) |
 | M4 | **Shafil Ahmed** | Figures, demo app, poster, slides, demo video | SVM · untrained baseline · linear probe | SVM (T14); untrained wav2vec 2.0 baseline (T18); linear probe on frozen wav2vec 2.0 (T46); visualisation module and figures (T35); first demo app, checked on his own voice (T36, T23); literature notes (T38); posters, slides and the first demo video (T39, T27) | [work](contributions/M4_shafil.md) · [page](docs/team/M4_shafil.md) |
@@ -200,13 +202,13 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 * **Confusion matrices and more figures** per member: [M1](results/M1_tanvir/README.md) · [M2](results/M2_rabbi/README.md) · [M3](results/M3_mahir/README.md) · [M4](results/M4_shafil/README.md).
 * **Dataset quality:** datasheet [data/README.md](data/README.md), statistics figure `images/dataset_fsc.png`, and a listen-check of 100 clips (`data/listen_check_fsc.csv`).
 
-### Demo: Earshot
-`python app.py` starts **Earshot**, a local website in three steps: (1) give it a voice, by pressing one of the real recorded voices, speaking into the microphone or uploading an audio or video clip; (2) see the command it detected in large type, with the language it heard and Whisper's transcript; (3) see what each recogniser answered and how often it is right on new voices. The answer is always one of the 50 commands; a weak match is called the closest command. The one-minute video [others/demo_video.mp4](others/demo_video.mp4) shows it running on real voices; its voice-over is a synthetic ElevenLabs voice (elevenlabs.io).
+### Demo website
+`python app.py` starts the **demo website**, a local site in three steps: (1) give it a voice, by pressing one of the real recorded voices, speaking into the microphone or uploading an audio or video clip; (2) see the command it detected in large type, with the language it heard and Whisper's transcript; (3) see what each recogniser answered and how often it is right on new voices. The answer is always one of the 50 commands; a weak match is called the closest command. The one-minute video [others/demo_video.mp4](others/demo_video.mp4) shows it running on real voices; its voice-over is a synthetic ElevenLabs voice (elevenlabs.io).
 
 The real voices are not ours and not from our training data: nine volunteers of the SLURP dataset (audio CC BY-NC 4.0), each speaking one of the 50 commands in English, and six recordings from Tatoeba (CC BY-NC 4.0 and CC BY 4.0) of such commands in German, Russian, French, Spanish and Japanese. `python docs/sources/demo_video/get_real_voices.py outputs/real_voices` downloads them (audio is never in git); the site offers twelve of them as examples. On the nine English clips Whisper found the command for 8, our fine-tuned wav2vec 2.0 for 4 and Random Forest for 1; on the six other-language clips Whisper named the language every time and its translation reached the exact command once and a closely related one three times ([results/demo_voices/real_voices.csv](results/demo_voices/real_voices.csv), every clip and every answer). A demonstration, not an evaluation, but a reminder that a model trained on ten speakers loses accuracy on recordings made elsewhere.
 
 <p align="center">
-  <img src="images/earshot.png" alt="The Earshot demo website" width="850">
+  <img src="images/demo_site.png" alt="The Earshot demo website" width="850">
 </p>
 
 ---
@@ -289,7 +291,7 @@ Run every command from the repository root; scripts in `support/` run as modules
 | `python -m support.evaluate --dataset fsc --run random_forest` | Rebuild a run's metrics, reports and confusion matrices |
 | `python -m support.noise_test --run w2v2_15ep_noise --dataset fsc` | Accuracy with white noise at 20 / 10 / 5 dB |
 | `python main.py --audio clip.wav --model <saved model>` | Top-5 phrases for an audio file (also `--video`, `--mic`, `--asr whisper`, `--benchmark N`) |
-| `python app.py` | Earshot, the live demo website (real voices, microphone or file; `--samples <folder>`, `--no-whisper`, `--device cpu`, `--port`) |
+| `python app.py` | The live demo website (real voices, microphone or file; `--samples <folder>`, `--no-whisper`, `--device cpu`, `--port`) |
 | `python docs/sources/demo_video/get_real_voices.py outputs/real_voices` | Download the real voices of the demo (SLURP volunteers, Tatoeba speakers) |
 | `python -m support.results_table` | Every run in `results/` → `results/all_results.csv`, per-speaker tables and `images/all_results_table.png` |
 | `python -m support.hypotheses` | Verdicts of H1–H5, exactly as fixed in advance → `results/hypotheses.csv` |

@@ -155,9 +155,9 @@ def main() -> None:
                         help="the project update slides: docs/sources/update_slides.pdf -> others/update_presentation.pptx")
     parser.add_argument("--no-pdf", action="store_true", help="do not put a copy of the PDF next to the PPTX")
     args = parser.parse_args()
-    title = "TenVoices: final presentation"
+    title = (load_config().get("course") or {}).get("title") or "Final presentation"
     if args.update:
-        args.pdf, args.out, title = "docs/sources/update_slides.pdf", "others/update_presentation.pptx", "TenVoices: project update"
+        args.pdf, args.out, title = "docs/sources/update_slides.pdf", "others/update_presentation.pptx", f"{title} · Project Update"
     out = build(args.pdf, args.out, title=title, copy_pdf=not args.no_pdf)
     shown = out.relative_to(PROJECT_ROOT) if out.is_relative_to(PROJECT_ROOT) else out
     print(f"saved: {shown} ({out.stat().st_size / 1e6:.1f} MB)")
