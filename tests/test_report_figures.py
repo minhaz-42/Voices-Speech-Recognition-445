@@ -32,6 +32,41 @@ def fake_run(n_correct: int) -> dict[str, pd.DataFrame]:
     return preds
 
 
+def write_folds(folder: Path) -> None:
+    """Five folds over ten speakers s0..s9: fold k tests s(2k-2), s(2k-1) and validates on s(2k mod 10)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for k in range(5):
+        test = [f"s{2 * k}", f"s{2 * k + 1}"]
+        val = f"s{(2 * k + 2) % 10}"
+        train = [f"s{i}" for i in range(10) if f"s{i}" not in test + [val]]
+        rows.append({"fold": f"fold{k + 1}", "test": ";".join(test), "val": val, "train": ";".join(train)})
+    pd.DataFrame(rows).to_csv(folder / "folds.csv", index=False)
+
+
+class TestFoldGrid(unittest.TestCase):
+    def test_speakers_are_ordered_by_the_fold_that_tests_them(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = copy.deepcopy(load_config())
+            cfg["paths"]["splits"] = str(Path(tmp) / "splits")
+            cfg["datasets"]["fsc"]["subset"] = str(Path(tmp) / "missing.csv")
+            write_folds(Path(tmp) / "splits" / "fsc")
+            speakers, rows = rf.fold_grid(cfg, "fsc")
+            self.assertEqual([s["speaker_id"] for s in speakers], [f"s{i}" for i in range(10)])
+            self.assertEqual(len(rows), 5)
+            for k, parts in enumerate(rows):            # every speaker has one part; two tested, one validates
+                self.assertEqual(parts[2 * k:2 * k + 2], ["test", "test"])
+                self.assertEqual(parts.count("val"), 1)
+                self.assertEqual(parts.count("train"), 7)
+            self.assertEqual([row.count("test") for row in zip(*rows)], [1] * 10)   # each speaker tested once
+
+    def test_no_folds_file_gives_none(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = copy.deepcopy(load_config())
+            cfg["paths"]["splits"] = str(Path(tmp) / "none")
+            self.assertIsNone(rf.fold_grid(cfg, "fsc"))
+
+
 class TestCurves(unittest.TestCase):
     def test_mean_curve_averages_the_folds(self):
         """Two folds: epoch 1 at 0.1 and 0.3 -> mean 0.2; epoch 2 at 0.5 and 0.9 -> mean 0.7."""
@@ -53,7 +88,7 @@ class TestCurves(unittest.TestCase):
 class TestDrawAll(unittest.TestCase):
     def make_cfg(self, tmp: Path) -> dict:
         cfg = copy.deepcopy(load_config())
-        cfg["paths"].update(results=str(tmp / "results"), images=str(tmp / "images"))
+        cfg["paths"].update(results=str(tmp / "results"), images=str(tmp / "images"), splits=str(tmp / "splits"))
         cfg["result_folders"] = {}
         for dataset in cfg["datasets"]:
             cfg["datasets"][dataset]["subset"] = str(tmp / "missing.csv")
@@ -80,10 +115,11 @@ class TestDrawAll(unittest.TestCase):
                          ).to_csv(noise / "w2v2_15ep_noise_fsc.csv", index=False)
             pd.DataFrame({"utt_id": ["u"], "snr_db": ["5"]}).to_csv(noise / "w2v2_15ep_noise_fsc_predictions.csv",
                                                                      index=False)
+            write_folds(tmp / "splits" / "fsc")
             write_all(cfg=cfg, n_boot=50)
             written = rf.draw_all(cfg)
             self.assertEqual(sorted(p.name for p in written),
-                             ["learning_curves.png", "noise.png", "overview.png", "whisper_wer.png"])
+                             ["learning_curves.png", "noise.png", "overview.png", "pipeline.png", "whisper_wer.png"])
             for path in written:
                 self.assertEqual(path.parent, tmp / "images" / "report")
                 self.assertEqual(path.read_bytes()[:8], PNG)
