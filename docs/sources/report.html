@@ -79,20 +79,6 @@
   figcaption.tab .d { display: block; font-variant: small-caps; letter-spacing: 0.02em; }
   .pair { display: flex; gap: 4mm; align-items: flex-end; }
   .pair > div { flex: 1; }
-  /* Fig. 1: the pipeline as a block diagram */
-  .pipe { display: flex; align-items: stretch; gap: 2.2mm; font-family: Arial, Helvetica, sans-serif; font-size: 7.6pt;
-          line-height: 1.2; text-align: center; hyphens: none; }
-  .pipe .col { display: flex; flex-direction: column; justify-content: center; gap: 1.6mm; }
-  .pipe .box { border: 0.7pt solid #1f6b45; border-radius: 1.4mm; padding: 1.3mm 1.8mm; background: #f1f6eb; }
-  .pipe .box b { display: block; font-size: 7.9pt; }
-  .pipe .box.in { background: #fff; border-color: #333; }
-  .pipe .box.out { background: #fbeedd; border-color: #b96a1c; }
-  .pipe .rows { flex: 1; display: flex; flex-direction: column; gap: 1.2mm; }
-  .pipe .rowx { display: flex; align-items: center; gap: 1.6mm; }
-  .pipe .rowx .box { flex: 1; }
-  .pipe .rowx .tag { width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #1f6b45; color: #fff; font-weight: bold;
-                     display: flex; align-items: center; justify-content: center; flex: none; font-size: 7.4pt; }
-  .pipe .arr { display: flex; align-items: center; font-size: 11pt; color: #333; flex: none; }
   .refs { font-size: 7.8pt; line-height: 1.13; text-align: left; hyphens: none; }
   .refs p { text-indent: -2.2em; margin: 0 0 0.25mm 2.2em; }
 </style>
@@ -158,21 +144,8 @@ Tanvir Ahmed (2231047642) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (2321937642) &
 <p>Fig. 1 shows the four stages. They share the pre-processing, the splits and the evaluation code, so that differences between models are not differences in how they were measured.</p>
 
 <figure class="wide">
-<div class="pipe">
-  <div class="col"><div class="box in"><b>Audio clip</b>one spoken phrase</div></div>
-  <div class="arr">→</div>
-  <div class="col"><div class="box"><b>Pre-processing</b>mono, 16 kHz<br>trim silence<br>peak-normalise</div></div>
-  <div class="arr">→</div>
-  <div class="rows">
-    <div class="rowx"><span class="tag">1</span><div class="box"><b>MFCC statistics</b>13 + Δ + ΔΔ, mean and std: 78 values</div><div class="arr">→</div><div class="box"><b>Traditional classifiers</b>k-NN · SVM · Random Forest · XGBoost</div></div>
-    <div class="rowx"><span class="tag">2</span><div class="box"><b>wav2vec 2.0, pre-trained and frozen</b>raw waveform, padded to 6 s</div><div class="arr">→</div><div class="box"><b>Untrained head</b> (baseline) · <b>linear probe</b></div></div>
-    <div class="rowx"><span class="tag">3</span><div class="box"><b>wav2vec 2.0, fine-tuned</b>3 / 8 / 15 epochs · white-noise augmentation</div><div class="arr">→</div><div class="box"><b>50-class head</b>best epoch chosen on validation data</div></div>
-    <div class="rowx"><span class="tag">4</span><div class="box"><b>Whisper small, zero-shot</b>speech-to-text, no training on our data</div><div class="arr">→</div><div class="box"><b>Phrase matching</b>phrase with the lowest WER to the transcript</div></div>
-  </div>
-  <div class="arr">→</div>
-  <div class="col"><div class="box out"><b>Predicted phrase</b>1 of 50,<br>with confidence</div><div class="box out"><b>Shared evaluation</b>random split and<br>5 speaker-independent folds</div></div>
-</div>
-<figcaption><b>Fig. 1.</b> The four stages compared in this work. Every model receives the same pre-processed clips and is scored by the same evaluation code on the same splits.</figcaption>
+<img src="../../images/report/pipeline.png" alt="The four kinds of model from clip to phrase, and the speaker-independent folds">
+<figcaption><b>Fig. 1.</b> (a) The four kinds of model compared in this work, from the clip to the predicted phrase. All receive the same pre-processed clips and are scored by the same evaluation code on the same splits. Hatched blocks are frozen or have no trained weights, filled blocks are trained (in fine-tuning the convolutional encoder of wav2vec 2.0 stays frozen). (b) The speaker-independent folds of both datasets, drawn from the split files: one row per fold, one column per speaker (F/M female/male; HI Hindi, ZH Mandarin, ES Spanish, KO Korean, VI Vietnamese).</figcaption>
 </figure>
 <h3>A. Pre-processing</h3>
 <p>Every clip is converted to mono 16 kHz, trimmed of leading and trailing silence (30 dB below the peak, keeping a 0.1 s margin), and peak-normalised to −1 dBFS. No speech is ever cut: clips are padded to 6 s for the neural models, and clips longer than 6 s after trimming are excluded at selection.</p>
@@ -241,7 +214,7 @@ Tanvir Ahmed (2231047642) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (2321937642) &
 
 <figure class="wide">
 <img src="../../images/report/learning_curves.png" alt="Validation accuracy per epoch of the fine-tuned models">
-<figcaption><b>Fig. 3.</b> Validation accuracy after each epoch for the fine-tuned models (mean of the five folds; band: range of the folds). The learning rate follows a linear schedule over the planned number of epochs, so a shorter run is not a prefix of a longer one.</figcaption>
+<figcaption><b>Fig. 3.</b> Validation accuracy after each epoch for the fine-tuned models (mean of the five folds). The learning rate follows a linear schedule over the planned number of epochs, so a shorter run is not a prefix of a longer one.</figcaption>
 </figure>
 
 <h3>D. Noise robustness (H3)</h3>
@@ -258,7 +231,7 @@ Tanvir Ahmed (2231047642) &nbsp;·&nbsp; Md. Shahriar Rakib Rabbi (2321937642) &
 
 <figure>
 <img src="../../images/report/whisper_wer.png" alt="Whisper's word error rate per speaker, by dataset and first language">
-<figcaption><b>Fig. 5.</b> Word error rate of Whisper per speaker (dots) with the group median (bars): the ten native speakers of TenVoices-FSC and the ten speakers of TenVoices-L2 by first language.</figcaption>
+<figcaption><b>Fig. 5.</b> Word error rate of Whisper per speaker (dots) with the group median (bars): the ten native speakers of TenVoices-FSC (filled) and the ten non-native speakers of TenVoices-L2 by first language (hollow).</figcaption>
 </figure>
 
 <h3>F. Hypotheses</h3>
