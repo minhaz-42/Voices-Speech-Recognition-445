@@ -185,3 +185,59 @@ svg.pipe { display: block; width: 100%; height: auto; overflow: visible; }
 .takes .take:last-child { border-bottom: none; }
 .takes .take b { font-size: 54px; }
 .takes .take span { font-size: 23px; }
+
+/* research-structure slides */
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.quad .card, .tri .card { padding: 20px 24px 22px; border-top: 3px solid var(--navy); }
+.quad .card { min-height: 190px; }
+.tri .card { min-height: 330px; }
+.quad .card p, .quad .card li { font-size: 22px; line-height: 1.45; }
+.tri .card li, .tri .card p { font-size: 20.5px; line-height: 1.42; }
+.tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.tri .card ul, .quad .card ul { gap: 12px; }
+.tri .card li, .quad .card li { padding-left: 18px; }
+.tri .card li::before, .quad .card li::before { width: 6px; height: 6px; top: .6em; }
+.flow { display: grid; grid-template-columns: 150px 28px 170px 28px 1fr 28px 175px; align-items: center; gap: 0; margin-top: 18px; }
+.flow .node { border: 1px solid var(--line); border-radius: 4px; padding: 14px 12px; text-align: center; font-size: 17px; line-height: 1.4; background: #fff; }
+.flow .node b { display: block; font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+.flow .node.dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+.flow .node.dark b { color: #fff; }
+.flow .to { text-align: center; color: var(--grey); font-size: 24px; }
+.branches { display: grid; gap: 14px; }
+.branch { display: grid; grid-template-columns: 34px 1fr 22px 1fr; align-items: center; gap: 8px; }
+.branch .k { width: 32px; height: 32px; display: grid; place-items: center; background: var(--grey); color: #fff; font: 700 15px var(--sans); }
+.branch.ours .k { background: var(--navy); }
+.branch .node { text-align: left; padding: 11px 14px; font-size: 16px; }
+.branch .node b { display: block; font-size: 17px; margin: 0 0 2px 0; }
+.branch.ours .node { border-color: var(--navy); background: var(--soft); }
+.evalbar { margin-top: 30px; border: 1px solid var(--line); border-left: 4px solid var(--navy); padding: 14px 18px; font-size: 19px; color: var(--ink); background: var(--soft); }
+.members { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 46px; border-top: 1.5px solid var(--navy); }
+.members div { padding: 16px 18px 0 0; }
+.members div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.members b { display: block; font: 700 20px/1.25 var(--sans); color: var(--navy); }
+.members span { display: block; font-size: 16px; color: var(--mut); margin-top: 6px; }
+.members i { display: block; font: 700 12px/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); font-style: normal; margin-bottom: 6px; }
+.facts td { font-size: 20px; padding: 14px 12px; vertical-align: top; line-height: 1.4; }
+.facts td:first-child { font-weight: 700; color: var(--navy); width: 170px; }
+.facts td { text-align: left; }
+.minibars { display: grid; gap: 10px; margin-top: 6px; }
+.minibars .brow { grid-template-columns: 160px 1fr 80px; font-size: 19px; }
+.minibars .brow .track { height: 20px; }
+.minibars .brow b { font-size: 20px; }
+/* grouped bar chart: seen vs unseen speakers */
+.gchart { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; align-items: end; height: 300px; border-bottom: 1.5px solid var(--navy); padding: 0 6px; }
+.gchart .grp { display: flex; gap: 6px; align-items: flex-end; justify-content: center; height: 100%; }
+.gchart .bar { width: 40%; position: relative; background: var(--grey); }
+.gchart .bar.un { background: var(--navy); }
+.gchart .bar span { position: absolute; top: -21px; left: 50%; transform: translateX(-50%); font: 700 13.5px var(--sans); color: var(--navy); white-space: nowrap; }
+.gchart .bar.se span { color: var(--mut); font-weight: 600; }
+.glabels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; padding: 8px 6px 0; text-align: center; font-size: 15px; line-height: 1.3; color: var(--ink); }
+.glabels small { display: block; color: var(--mut); font-size: 13px; }
+.stages4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.stages4 .card { padding: 12px 14px; border-top: 3px solid var(--navy); }
+.stages4 .card b { display: block; font-size: 17px; color: var(--navy); margin-bottom: 4px; }
+.stages4 .card p { font-size: 15.5px; line-height: 1.38; color: var(--mut); }
+.badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 16px; background: var(--navy); color: #fff; font: 700 15px var(--sans); letter-spacing: .04em; }
+
+.facts th { font-size: 13px; }
+.plain li em { color: var(--navy); }

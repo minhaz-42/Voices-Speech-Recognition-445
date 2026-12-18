@@ -59,6 +59,9 @@ def collect_values(results: str | Path | None = None) -> dict[str, tuple[str, st
     for key, value in (cfg.get("course") or {}).items():   # {{course:group}} in the slide footer
         if value not in (None, ""):
             values[f"course:{key}"] = (str(value), "configs/config.yaml")
+    for member in cfg.get("team") or []:                      # {{member:m1:id}} on the title slide
+        if member.get("student_id") not in (None, ""):
+            values[f"member:{str(member['slot']).lower()}:id"] = (str(member["student_id"]), "configs/config.yaml")
 
     for run in list_runs(None, cfg).itertuples():
         path = Path(run.path) / "summary.json"

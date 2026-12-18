@@ -36,70 +36,69 @@
 <div class="sub">CSE445 · Section 7 · Group 6 · Speaker-Independent Spoken Phrase Recognition: A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper</div>
 
 <div class="box">
-  <b>Timing.</b> Each part is about <b>2 minutes</b> at a calm pace (about 260 words). Sentences marked <i>[optional]</i> can be dropped to bring a part down to about 1.5 minutes: the course manual gives 6 minutes for the slides in total, divided equally, plus 1 minute for the video.<br>
-  <b>Order.</b> Tanvir (slides 1–3) → Rabbi (4–5) → Mahir (6–7) → Shafil (8–9, the video on slide 10, and the conclusion on slide 11). Each speaker clicks to their own first slide and hands over with the last sentence.<br>
-  <b>Saying the names.</b> wav2vec 2.0: &ldquo;wave-to-vec two point oh&rdquo; · MFCC: &ldquo;M-F-C-C&rdquo; · TenVoices-FSC / -L2: &ldquo;Ten Voices F-S-C / L-two&rdquo; · HuBERT: &ldquo;Hubert&rdquo;.
+  <b>Timing.</b> Each part is about <b>2 minutes</b> at a calm pace. Sentences marked <i>[optional]</i> can be dropped to bring a part down to about 1.5 minutes: the course manual gives 6 minutes for the slides in total, divided equally, plus 1 minute for the video.<br>
+  <b>Order.</b> Tanvir (slides 1–2) → Rabbi (3–5) → Mahir (6–8) → Shafil (9–11, with the 1-minute video at slide 10). Each speaker clicks through their own slides and hands over with the last sentence.<br>
+  <b>Saying the names.</b> wav2vec 2.0: &ldquo;wave-to-vec two point oh&rdquo; · MFCC: &ldquo;M-F-C-C&rdquo; · TenVoices-FSC / -L2: &ldquo;Ten Voices F-S-C / L-two&rdquo; · HuBERT: &ldquo;Hubert&rdquo; · AdamW: &ldquo;Adam W&rdquo;.
 </div>
 
 <div class="part">
-<h2>Part 1 · Tanvir Ahmed <span>slides 1–3 · about 2 min</span></h2>
+<h2>Part 1 · Tanvir Ahmed <span>slides 1–2 · about 2 min</span></h2>
 
 <div class="slide">Slide 1 · Title</div>
-<p>Good morning, everyone. We are Group 6. I am Tanvir Ahmed, and with me are Md. Shahriar Rakib Rabbi, Mahir Ahmed and Shafil Ahmed. Our project is <b>speaker-independent spoken phrase recognition</b>: a comparative study of MFCC classifiers, fine-tuned wav2vec 2.0 and zero-shot Whisper. I will present the task and the main result, Rabbi the data and the training, Mahir how we evaluate, and Shafil why it works and our demo.</p>
+<p>Good morning, everyone. We are Group 6. I am Tanvir Ahmed, and my teammates are Md. Shahriar Rakib Rabbi, Mahir Ahmed and Shafil Ahmed. Our project is <b>speaker-independent spoken phrase recognition</b>: a comparative study of MFCC classifiers, fine-tuned wav2vec 2.0 and zero-shot Whisper. I will explain the problem; Rabbi will present the data, our system and our first approach; Mahir, why that approach falls short and how we moved to deep learning; and Shafil, the results, our demo and the conclusion.</p>
 
-<div class="slide">Slide 2 · The task</div>
-<p>A person says one short phrase, for example &ldquo;turn up the heat in the kitchen&rdquo;, and the system must say which of 50 phrases it was. The difficulty: the speaker is someone the system <b>never heard in training</b>, like a voice assistant meeting a new user.</p>
-<p>We compare four kinds of model. One: classic machine learning. We turn the sound into MFCC features and use k-NN, SVM, Random Forest and XGBoost. Two: a baseline, the pre-trained wav2vec 2.0 network before it has learned our phrases. Three: our approach, wav2vec 2.0 fine-tuned on our phrases, with white noise added during training. Four: Whisper, a speech-to-text model used without any training; its transcript is matched to the closest phrase.</p>
-<p class="opt">All four use the same pre-processing, the same splits and the same evaluation code, so the comparison is fair.</p>
-
-<div class="slide">Slide 3 · The headline result</div>
-<p>Here is the main result: accuracy on speakers never heard in training. The best classic model, the SVM, is right <b>22.3 percent</b> of the time. Our fine-tuned wav2vec 2.0 reaches <b>88.5 percent</b>. And Whisper, with no training on our data at all, reaches <b>98.7 percent</b>. Guessing would give 2 percent.</p>
-<p class="opt">On our second dataset, of non-native speakers, the order is the same: Whisper 99.6, fine-tuned wav2vec 2.0 80.0, and classic machine learning 17.0 percent.</p>
-<p>So pre-trained speech models are far ahead of hand-made features. Rabbi will now explain the data behind these numbers.</p>
+<div class="slide">Slide 2 · The core problem</div>
+<p><b>The context:</b> voice assistants turn a short spoken phrase, like &ldquo;turn up the heat in the kitchen&rdquo;, into an action. We study a fixed set of 50 such phrases.</p>
+<p><b>The gap:</b> models are often tested on speakers they already heard during training. That makes them look better than they really are for a new user.</p>
+<p><b>Why it is hard:</b> every voice is different, in accent, pitch and speed. Some commands differ in just one word, like &ldquo;bathroom&rdquo; and &ldquo;washroom&rdquo;. And we have only ten speakers in each dataset.</p>
+<p><b>Our goal</b> is therefore to compare three families of models, classic machine learning, the pre-trained network wav2vec 2.0 and the speech-to-text model Whisper, <b>only on speakers they never heard in training</b>, and on two different datasets. Before training any model, we also wrote down five hypotheses, so the results could not be bent to fit them afterwards.</p>
+<p class="opt">This is the situation of a real product: it will always meet voices it was not trained on.</p>
+<p>Rabbi will now present the data.</p>
 </div>
 
 <div class="part">
-<h2>Part 2 · Md. Shahriar Rakib Rabbi <span>slides 4–5 · about 2 min</span></h2>
+<h2>Part 2 · Md. Shahriar Rakib Rabbi <span>slides 3–5 · about 2 min</span></h2>
 
-<div class="slide">Slide 4 · The data</div>
-<p>Thank you, Tanvir. We did not record our own voices. We built two test sets from published research datasets, and we selected the speakers with a script, so anyone can rebuild them exactly.</p>
-<p>The main set, <b>TenVoices-FSC</b>, comes from Fluent Speech Commands: 10 speakers, five women and five men, each saying 50 smart-home commands twice, so <b>1,000 clips</b>. The second set, <b>TenVoices-L2</b>, comes from L2-ARCTIC: 10 non-native English speakers with five first languages, Hindi, Mandarin, Spanish, Korean and Vietnamese, each reading 50 sentences, so <b>500 clips</b>.</p>
-<p>Why two sets? The first tests new speakers. The second also tests new accents: in every round of testing, the held-out speakers have a first language the model never heard in training.</p>
-<p>We checked the data before using it: 997 of the 1,000 clips pass every automatic quality test, and all 100 clips we listened to matched their text.</p>
+<div class="slide">Slide 3 · Dataset</div>
+<p>Thank you, Tanvir. We did not record our own voices. We built two test sets from published research datasets and selected the speakers with a script, so anyone can rebuild them. <b>TenVoices-FSC</b> comes from Fluent Speech Commands: 10 native English speakers, five women and five men, each saying 50 smart-home commands twice, so 1,000 clips. <b>TenVoices-L2</b> comes from L2-ARCTIC: 10 non-native speakers with five first languages, each reading 50 sentences, so 500 clips; it tests accents. Every clip is converted to 16 kilohertz mono, the silence is trimmed and the volume normalised. We checked the data: 997 of 1,000 clips pass every automatic test, and all 100 clips we listened to were correct.</p>
 
-<div class="slide">Slide 5 · How long to train</div>
-<p>The second question in my part is how long the network must be trained. We fine-tuned wav2vec 2.0 for 3, 8 and 15 epochs. After 3 epochs it is right only <b>7.9 percent</b> of the time, close to guessing. After 8 epochs, <b>21.0 percent</b>. After 15 epochs, <b>88.5 percent</b>. So the model needs a few epochs before it starts to learn at all, and the biggest gain came late, not early.</p>
-<p class="opt">We also trained two other pre-trained speech models, HuBERT and WavLM, with exactly the same 15-epoch recipe. They reached 54.7 and 33.6 percent, so with our settings wav2vec 2.0 learned fastest.</p>
-<p>Now Mahir will explain how we evaluated all of this.</p>
+<div class="slide">Slide 4 · System architecture</div>
+<p>This is our system. Every clip goes through the same pre-processing and then into one of four kinds of model: classic machine learning on MFCC features; wav2vec 2.0 frozen, as a baseline; wav2vec 2.0 fine-tuned, which is our approach; and Whisper, whose transcript is matched to the nearest phrase. All four use the same splits and the same evaluation code.</p>
+<p class="opt">We measure accuracy, macro F1 and confusion matrices, and for Whisper also the word error rate.</p>
+
+<div class="slide">Slide 5 · Phase 1 · initial approach</div>
+<p>Our first approach was classic machine learning. For every 10 milliseconds of audio we compute 13 MFCCs and how they change, and we summarise the clip by their mean and spread: 78 numbers. Four classifiers, k-NN, SVM, Random Forest and XGBoost, learn from these numbers, with their settings chosen on a validation speaker. The idea is that MFCCs describe the shape of the sound, which changes with what is said, and they are small and fast. Mahir will show how well this worked.</p>
 </div>
 
 <div class="part">
-<h2>Part 3 · Mahir Ahmed <span>slides 6–7 · about 2 min</span></h2>
+<h2>Part 3 · Mahir Ahmed <span>slides 6–8 · about 2 min</span></h2>
 
-<div class="slide">Slide 6 · How we evaluate</div>
-<p>Thank you, Rabbi. The most important rule in our evaluation is that a model is <b>never tested on a voice it heard in training</b>. We split the ten speakers into five rounds, called folds. In each round, two speakers are held out for testing, one is used for validation, and the other seven for training. After five rounds, every speaker has been tested exactly once, by a model that never heard them.</p>
-<p>We also ran an ordinary random 80/20 split, where the test speakers were heard in training. The table shows why the difference matters: the SVM drops from 30.5 to 22.3 percent, our wav2vec 2.0 from 100 to 88.5 percent, while Whisper hardly changes, from 99.0 to 98.7.</p>
-<p class="opt">A random split makes a model look better than it really is for a new user.</p>
+<div class="slide">Slide 6 · Phase 1 · analysis and limitations</div>
+<p>Thank you, Rabbi. On speakers never heard in training, the classic models reach only 7.5 to 22.3 percent; the best is the SVM. Why? Averaging over the whole clip loses the order of the sounds, so commands that differ in one word get confused: &ldquo;increase the temperature in the bedroom&rdquo; is often heard as &ldquo;decrease&rdquo;. And in heavy noise, Random Forest falls from 20.9 to 2.2 percent. Our conclusion: we need features <b>learned from large amounts of speech</b>, not designed by hand.</p>
 
-<div class="slide">Slide 7 · Five hypotheses</div>
-<p>Before training, we fixed five hypotheses and how each is decided; a script decides them from the result files, and we report them as they came out.</p>
-<p><b>H1</b>: fine-tuning beats classic machine learning by more than 20 points. It holds on the main dataset; on the accent dataset the gain is 13.8 points, significant but below 20. <b>H2</b>: classic models lose more on new speakers. It does not hold: in absolute points the neural model drops more, because it has more to lose. <b>H3</b>: noise training costs at most 2 points on clean audio. It does not hold: it costs 4.3 points on the main dataset. <b>H4</b>: longer training gives less and less. It does not hold; as Rabbi showed, the gain grew. <b>H5</b>: Whisper makes more word errors on accented speech. This one holds, with p equal to 0.003.</p>
-<p>Shafil will now show why the fine-tuned model works so well.</p>
+<div class="slide">Slide 7 · Phase 2 · the pivot</div>
+<p>So in Phase 2 we moved to self-supervised speech models. wav2vec 2.0 first learns speech from 960 hours of unlabelled audio, so it has heard many voices before it sees ours, and it learns its own features from the raw waveform. We used wav2vec 2.0 Base as our approach, HuBERT and WavLM for comparison, and Whisper without any training. The evidence on the right: the same network with an untrained head gets 2.8 percent; frozen, with only a simple classifier on top, 60.5 percent; fully fine-tuned, 88.5 percent.</p>
+
+<div class="slide">Slide 8 · Training strategy</div>
+<p>This is how we fine-tune. We start from the pre-trained model, keep its convolutional encoder frozen, and train the transformer and a new 50-class output layer. For robustness, half of the training clips get white noise at 5 to 30 decibels; test clips never do. We use AdamW with a learning rate of 3 times ten to the minus five and batches of eight clips. Training length matters: 3, 8 and 15 epochs give 7.9, 21.0 and 88.5 percent on unseen speakers.</p>
+<p class="opt">The best epoch is chosen on a validation speaker, never on the test speakers.</p>
+<p>Shafil will now compare all the models.</p>
 </div>
 
 <div class="part">
-<h2>Part 4 · Shafil Ahmed <span>slides 8–11 · about 2 min + 1 min video</span></h2>
+<h2>Part 4 · Shafil Ahmed <span>slides 9–11 · about 2 min + 1 min video</span></h2>
 
-<div class="slide">Slide 8 · Why it works</div>
-<p>Thank you, Mahir. Where does the gain of wav2vec 2.0 come from? We used the same network in three ways. Not trained on our phrases at all, it is right <b>2.8 percent</b> of the time, which is chance level. Frozen, with only a simple classifier trained on top of its features, it already reaches <b>60.5 percent</b>, far above every classic model, whose best is 22.3. Fully fine-tuned, <b>88.5 percent</b>. So most of the work is done by pre-training on large amounts of speech, and fine-tuning adds the rest.</p>
+<div class="slide">Slide 9 · Comparative performance</div>
+<p>Thank you, Mahir. Here every model is shown twice: grey for speakers it heard in training, navy for new speakers. The classic models stay low. Our fine-tuned wav2vec 2.0 reaches <b>88.5 percent</b> on new speakers, against 22.3 percent for the best classic model. Whisper is best, with <b>98.7 percent</b>, without any training on our data. Notice also the gap between grey and navy: testing on voices already heard flatters a model, by about 8 points for the SVM and 11 points for our network.</p>
+<p class="opt">On the accent dataset the order is the same: Whisper 99.6, fine-tuned wav2vec 2.0 80.0, and classic machine learning 17.0 percent.</p>
 
-<div class="slide">Slide 9 · The demo website</div>
-<p>We also built a live demo website. It works in three steps. First, give it a voice: press one of the recorded real voices, speak into the microphone, or upload an audio or video file. Second, it shows the command it heard and the language it heard. Third, it shows what each of the three models answered: Whisper, our fine-tuned wav2vec 2.0 and the Random Forest. Lower on the page it shows the sound wave the models receive, the accuracy of every model, and all 50 commands. Here is a one-minute video of it running on real voices.</p>
-<p class="cue">Click to slide 10 and play the video (1 minute, with its own voice-over). Do not talk over it.</p>
+<div class="slide">Slide 10 · From theory to practice</div>
+<p>We turned this into a working demo website. It takes a recorded voice, the microphone, or an audio or video file; applies the same pre-processing as in training; runs Whisper, our fine-tuned wav2vec 2.0 and the Random Forest; and shows the command, the language it heard and each model&rsquo;s answer. Here is a one-minute video of it running on real voices.</p>
+<p class="cue">Play the video (1 minute, with its own voice-over). Do not talk over it. Then click to slide 11.</p>
 
-<div class="slide">Slide 11 · Conclusion</div>
-<p>To conclude: fine-tuned wav2vec 2.0 recognised <b>88.5 percent</b> of the phrases of new speakers, against 22.3 percent for classic machine learning. Whisper reached <b>98.7 percent</b> without any training on our data. And training with noise kept <b>74.5 percent</b> accuracy in heavy noise, against 30.7 percent without it.</p>
-<p>All our code, the data lists, every result and the report are on GitHub. Thank you. We are happy to take your questions.</p>
+<div class="slide">Slide 11 · Conclusion and future work</div>
+<p>To conclude: on speakers never heard in training, accuracy rose from 22.3 percent with classic machine learning to 88.5 with fine-tuned wav2vec 2.0 and 98.7 with Whisper, and noise training kept 74.5 percent in heavy noise, against 30.7 without it. Of our five hypotheses, fixed before training, two held and three did not, and we report all of them. Next, we would train longer with several seeds, use realistic noise, use more speakers, and record Bangladeshi speakers.</p>
+<p>All our code and results are on GitHub. Thank you. We are happy to take your questions.</p>
 </div>
 
 <h2>If asked <span>short answers, all from our results</span></h2>

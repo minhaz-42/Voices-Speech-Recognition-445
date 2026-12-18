@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <title>Speaker-Independent Spoken Phrase Recognition: A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper</title>
 <!--
-  Final presentation (16:9, 1280x720 per slide), tasks T27 and T28: four parts of about 2 minutes (one per
-  member), each slide with one message, then the 1-minute demo video and the conclusion. Formal style,
-  shared with the update slides: slides.css (navy, one blue accent, greys). The words to say are in
-  docs/sources/presentation_script.html.
+  Final presentation (16:9, 1280x720 per slide), tasks T27 and T28. Eleven slides in the structure of a
+  research talk: title, the core problem, the data, the system architecture, Phase 1 (classical ML) and its
+  limits, Phase 2 (self-supervised models) and its training strategy, the comparison, the working system
+  (with the 1-minute demo video) and the conclusion. Four speakers of about 2 minutes each:
+  Tanvir 1-2, Rabbi 3-5, Mahir 6-8, Shafil 9-11. The words to say are in docs/sources/presentation_script.html.
+  Formal style shared with the update slides: slides.css (navy, one blue accent, greys).
   This is the TEMPLATE: every number is a placeholder (for example fsc:svm:unseen:accuracy in double
   braces), filled from results/ and configs/config.yaml by
       python -m support.presentation       (writes docs/sources/slides.html and docs/sources/slides.pdf)
@@ -22,197 +24,236 @@
 </head>
 <body>
 
+<!-- 1 · Tanvir -->
 <section>
   <img class="logo" src="../../images/nsu_logo.jpg" alt="North South University">
-  <div style="margin-top:70px;max-width:900px">
+  <div style="margin-top:58px;max-width:930px">
     <div class="kicker">CSE445 &middot; Section 7 &middot; Group 6 &middot; North South University</div>
     <h1>Speaker-Independent Spoken Phrase Recognition</h1>
-    <p class="lead mut" style="margin-top:16px">A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper</p>
+    <p class="lead mut" style="margin-top:14px">A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper</p>
   </div>
-  <div class="names">
-    <div><i>Part 1</i><b>Tanvir Ahmed</b><span>The task and the results</span></div>
-    <div><i>Part 2</i><b>Md. Shahriar Rakib Rabbi</b><span>The data and the training</span></div>
-    <div><i>Part 3</i><b>Mahir Ahmed</b><span>How we evaluate</span></div>
-    <div><i>Part 4</i><b>Shafil Ahmed</b><span>Why it works, and the demo</span></div>
+  <div class="members">
+    <div><i>Team member</i><b>Tanvir Ahmed</b><span>ID 2231047642</span></div>
+    <div><i>Team member</i><b>Md. Shahriar Rakib Rabbi</b><span>ID 2321937642</span></div>
+    <div><i>Team member</i><b>Mahir Ahmed</b><span>ID 2232069642</span></div>
+    <div><i>Team member</i><b>Shafil Ahmed</b><span>ID 2231927042</span></div>
   </div>
   <div class="num">1</div>
 </section>
 
+<!-- 2 · Tanvir -->
 <section>
   <div class="who">Tanvir Ahmed</div>
-  <div class="kicker">Part 1 &middot; The task</div>
-  <h2>One voice clip in, one of 50 phrases out</h2>
-  <p class="lead" style="margin-bottom:28px">&ldquo;Turn up the heat in the kitchen&rdquo; &rarr; <em>phrase 45 of 50</em>, from a speaker <em>never heard in training</em>.</p>
-  <!-- The pipeline (the report's Fig. 1, simplified): the shared chain in lavender, the four stages in green -->
-  <svg class="pipe" viewBox="0 0 1112 332" role="img" aria-label="Voice clip, pre-processing, four stages, prediction, scored on unseen speakers">
-    <defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
-    <g class="ln">
-      <line x1="129" y1="166" x2="163" y2="166"/>
-      <line x1="332" y1="147" x2="417" y2="40"/><line x1="332" y1="160" x2="417" y2="124"/>
-      <line x1="332" y1="172" x2="417" y2="208"/><line x1="332" y1="185" x2="417" y2="292"/>
-      <line x1="680" y1="40" x2="749" y2="141"/><line x1="680" y1="124" x2="749" y2="158"/>
-      <line x1="680" y1="208" x2="749" y2="174"/><line x1="680" y1="292" x2="749" y2="191"/>
-      <line x1="906" y1="166" x2="939" y2="166"/>
-    </g>
-    <rect class="main" x="1" y="135" width="128" height="62" rx="10"/>
-    <text x="65" y="172"><tspan class="t">Voice clip</tspan></text>
-    <rect class="main" x="164" y="135" width="168" height="62" rx="10"/>
-    <text x="248" y="160"><tspan class="t">Pre-processing</tspan><tspan class="s" x="248" dy="24">16 kHz, trimmed</tspan></text>
-    <rect class="stage" x="418" y="9" width="262" height="62" rx="10"/>
-    <text x="549" y="34"><tspan class="t">1 &#183; Classic ML</tspan><tspan class="s" x="549" dy="24">MFCC + k-NN, SVM, RF, XGBoost</tspan></text>
-    <rect class="stage" x="418" y="93" width="262" height="62" rx="10"/>
-    <text x="549" y="118"><tspan class="t">2 &#183; Baseline</tspan><tspan class="s" x="549" dy="24">wav2vec 2.0, untrained head</tspan></text>
-    <rect class="stage ours" x="418" y="177" width="262" height="62" rx="10"/>
-    <text x="549" y="202"><tspan class="t">3 &#183; Our approach</tspan><tspan class="s" x="549" dy="24">wav2vec 2.0 fine-tuned + noise</tspan></text>
-    <rect class="stage" x="418" y="261" width="262" height="62" rx="10"/>
-    <text x="549" y="286"><tspan class="t">4 &#183; Whisper</tspan><tspan class="s" x="549" dy="24">zero-shot &#8594; nearest phrase</tspan></text>
-    <rect class="main" x="750" y="135" width="156" height="62" rx="10"/>
-    <text x="828" y="160"><tspan class="t">Prediction</tspan><tspan class="s" x="828" dy="24">1 of 50 phrases</tspan></text>
-    <rect class="main" x="940" y="135" width="171" height="62" rx="10"/>
-    <text x="1025.5" y="160"><tspan class="t">Scored on</tspan><tspan class="s" x="1025.5" dy="24">unseen speakers</tspan></text>
-  </svg>
+  <div class="kicker">The core problem</div>
+  <h2>Recognising a command from a voice never heard before</h2>
+  <div class="quad">
+    <div class="card"><h3>The context</h3><p>Voice assistants map a short spoken phrase to an action, such as &ldquo;turn up the heat in the kitchen&rdquo;. We study a fixed set of <b>50 phrases</b>.</p></div>
+    <div class="card"><h3>The gap</h3><p>Models are often tested on speakers they already heard in training. That overstates how well they work for a <b>new user</b>.</p></div>
+    <div class="card"><h3>Why is this hard?</h3><p>Every voice differs in accent, pitch and speed; some commands differ in one word (&ldquo;bathroom&rdquo; / &ldquo;washroom&rdquo;); and we have only 10 speakers per dataset.</p></div>
+    <div class="card"><h3>Our goal</h3><p>Compare classic machine learning, pre-trained wav2vec 2.0 and zero-shot Whisper <b>only on speakers never heard in training</b>, on two datasets.</p></div>
+  </div>
   <div class="num">2</div>
 </section>
 
+<!-- 3 · Rabbi -->
 <section>
-  <div class="who">Tanvir Ahmed</div>
-  <div class="kicker">Part 1 &middot; The headline result</div>
-  <h2>Accuracy on speakers never heard in training</h2>
-  <div class="bars big" style="margin-top:10px">
-    <div class="brow"><span>Classic ML (best: SVM)</span><div class="track"><div class="fill old" style="width:22.3%"></div></div><b>22.3%</b></div>
-    <div class="brow"><span>Fine-tuned wav2vec 2.0</span><div class="track"><div class="fill" style="width:88.5%"></div></div><b>88.5%</b></div>
-    <div class="brow"><span>Whisper, zero-shot</span><div class="track"><div class="fill alt" style="width:98.7%"></div></div><b>98.7%</b></div>
+  <div class="who">Md. Shahriar Rakib Rabbi</div>
+  <div class="kicker">Dataset and data source</div>
+  <h2>Two 10-speaker subsets of published datasets</h2>
+  <div class="card" style="padding:6px 20px 4px">
+    <table class="facts">
+      <tr><th></th><th style="text-align:left">TenVoices-FSC &middot; main</th><th style="text-align:left">TenVoices-L2 &middot; accents</th></tr>
+      <tr><td>Data source</td><td>Fluent Speech Commands</td><td>L2-ARCTIC</td></tr>
+      <tr><td>Significance</td><td>Real smart-home commands, native English speakers</td><td>Non-native speakers of 5 first languages: tests accents</td></tr>
+      <tr><td>Data profile</td><td>10 speakers (5 F, 5 M) &times; 50 commands &times; 2 takes = <b>1,000 clips</b>, 50 classes</td><td>10 speakers (5 F, 5 M) &times; 50 sentences = <b>500 clips</b>, 50 classes</td></tr>
+      <tr><td>Preprocessing</td><td colspan="2">Selected by script with fixed rules &middot; converted to 16 kHz mono, silence trimmed, peak-normalised &middot; checked: 997 of 1,000 FSC clips pass every automatic test, 100 of 100 listened clips match their text</td></tr>
+    </table>
   </div>
-  <p class="note" style="margin-top:34px">TenVoices-FSC, 1,000 clips; guessing would be right 2% of the time.<br>
-    On non-native speakers (TenVoices-L2): Whisper 99.6%, fine-tuned wav2vec 2.0 80.0%, classic ML 17.0%.</p>
-  <div class="src">Source: results/all_results.csv</div>
+  <div class="src">Source: data/README.md (datasheet) &middot; docs/DATASETS.md &middot; data/subsets/qc_fsc_summary.json</div>
   <div class="num">3</div>
 </section>
 
+<!-- 4 · Rabbi -->
 <section>
   <div class="who">Md. Shahriar Rakib Rabbi</div>
-  <div class="kicker">Part 2 &middot; The data</div>
-  <h2>Two datasets of ten speakers each</h2>
-  <div class="duo">
-    <div class="card"><h3>TenVoices-FSC &middot; main</h3><span class="fig-num">1,000 clips</span><p>10 speakers (5 women, 5 men) &times; 50 smart-home commands &times; 2 takes, from Fluent Speech Commands</p></div>
-    <div class="card"><h3>TenVoices-L2 &middot; accents</h3><span class="fig-num">500 clips</span><p>10 non-native speakers with 5 first languages &times; 50 sentences, from L2-ARCTIC</p></div>
+  <div class="kicker">System architecture</div>
+  <h2>One shared pipeline, four kinds of model</h2>
+  <div class="flow">
+    <div class="node"><b>Audio clip</b>one spoken phrase</div>
+    <div class="to">&rarr;</div>
+    <div class="node"><b>Pre-processing</b>16 kHz mono<br>trim silence<br>normalise</div>
+    <div class="to">&rarr;</div>
+    <div class="branches">
+      <div class="branch"><span class="k">1</span><div class="node"><b>MFCC features</b>78 statistics</div><span class="to">&rarr;</span><div class="node"><b>Classic ML</b>k-NN, SVM, RF, XGBoost</div></div>
+      <div class="branch"><span class="k">2</span><div class="node"><b>wav2vec 2.0</b>pre-trained, frozen</div><span class="to">&rarr;</span><div class="node"><b>Baseline</b>untrained head / linear probe</div></div>
+      <div class="branch ours"><span class="k">3</span><div class="node"><b>wav2vec 2.0</b>fine-tuned + noise</div><span class="to">&rarr;</span><div class="node"><b>Our approach</b>50-class head</div></div>
+      <div class="branch"><span class="k">4</span><div class="node"><b>Whisper</b>speech-to-text</div><span class="to">&rarr;</span><div class="node"><b>Zero-shot</b>nearest of 50 phrases</div></div>
+    </div>
+    <div class="to">&rarr;</div>
+    <div class="node dark"><b>Predicted phrase</b>1 of 50,<br>with a confidence</div>
   </div>
-  <p class="note" style="margin-top:28px">Selected by a script, not by hand. Checked: 997 of 1,000 clips pass every automatic test, and 100 of 100 clips we listened to match their text.</p>
-  <div class="src">Source: data/README.md (datasheet) &middot; docs/DATASETS.md</div>
+  <div class="evalbar"><b>Shared evaluation:</b> the same splits and code for every model &middot; random 80/20 split (seen speakers) and 5 speaker-independent folds (unseen speakers) &middot; accuracy, macro F1, confusion matrices, word error rate</div>
   <div class="num">4</div>
 </section>
 
+<!-- 5 · Rabbi -->
 <section>
   <div class="who">Md. Shahriar Rakib Rabbi</div>
-  <div class="kicker">Part 2 &middot; How long to train</div>
-  <h2>Fine-tuning needs enough training</h2>
-  <p class="note">wav2vec 2.0, accuracy on unseen speakers (TenVoices-FSC)</p>
-  <div class="big3" style="margin-top:18px">
-    <div class="stat"><b class="cold">7.9%</b><span>3 epochs</span></div>
-    <div class="stat"><b class="cold">21.0%</b><span>8 epochs</span></div>
-    <div class="stat"><b>88.5%</b><span>15 epochs</span></div>
+  <div class="kicker">Phase 1 &middot; Initial approach</div>
+  <h2>Hand-made sound features with classic classifiers</h2>
+  <div class="tri">
+    <div class="card"><h3>Methodology</h3><ul><li>Describe each clip by its <b>MFCCs</b>, the standard features of speech</li><li>Classify the 78 numbers with four classic models</li></ul></div>
+    <div class="card"><h3>The process</h3><ul><li>13 MFCCs + their changes (&Delta;, &Delta;&Delta;) every 10 ms</li><li>Mean and spread over the clip: 78 values</li><li>k-NN, SVM, Random Forest, XGBoost; settings chosen on a validation speaker</li></ul></div>
+    <div class="card"><h3>The logic</h3><ul><li>MFCCs capture the shape of the sound spectrum, which changes with what is said</li><li>Small and fast: suitable for little data</li></ul></div>
   </div>
-  <p class="note" style="margin-top:30px">The model only starts to learn after about 3 epochs. With the same 15 epochs, HuBERT reaches 54.7% and WavLM 33.6%.</p>
-  <div class="src">Source: results/all_results.csv</div>
+  <div class="src">Source: configs/config.yaml (features, classical) &middot; support/features.py &middot; support/classical.py</div>
   <div class="num">5</div>
 </section>
 
+<!-- 6 · Mahir -->
 <section>
   <div class="who">Mahir Ahmed</div>
-  <div class="kicker">Part 3 &middot; How we evaluate</div>
-  <h2>Every speaker is tested by a model that never heard them</h2>
-  <div class="cols" style="grid-template-columns:1.2fr 1fr;gap:44px;align-items:start">
-    <div>
-      <div class="folds" style="margin-bottom:5px"><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="folds" style="margin-bottom:5px"><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="folds" style="margin-bottom:5px"><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span><span></span><span></span></div>
-      <div class="folds" style="margin-bottom:5px"><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span><span class="v">val</span><span></span></div>
-      <div class="folds" style="margin-bottom:5px"><span class="v">val</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="t">test</span><span class="t">test</span></div>
-      <div class="legend"><span><i style="background:var(--navy)"></i>2 test speakers</span><span><i style="background:var(--grey)"></i>1 validation</span><span><i style="background:var(--soft);border:1px solid var(--line)"></i>7 training</span></div>
-      <p class="note" style="margin-top:22px">5 rounds, 10 speakers: each speaker is a test speaker once.</p>
+  <div class="kicker">Phase 1 &middot; Analysis and limitations</div>
+  <h2>Classic features do not carry over to new voices</h2>
+  <div class="tri" style="grid-template-columns:1.15fr 1fr 0.85fr">
+    <div class="card"><h3>A &middot; The results</h3>
+      <p class="mut" style="font-size:15px;margin-bottom:6px">Accuracy on unseen speakers, TenVoices-FSC</p>
+      <div class="minibars">
+        <div class="brow"><span>k-NN</span><div class="track"><div class="fill old" style="width:7.5%"></div></div><b>7.5%</b></div>
+        <div class="brow"><span>XGBoost</span><div class="track"><div class="fill old" style="width:16.9%"></div></div><b>16.9%</b></div>
+        <div class="brow"><span>Random Forest</span><div class="track"><div class="fill old" style="width:20.9%"></div></div><b>20.9%</b></div>
+        <div class="brow"><span>SVM (best)</span><div class="track"><div class="fill" style="width:22.3%"></div></div><b>22.3%</b></div>
+      </div>
+      <p class="mut" style="font-size:15px;margin-top:10px">Guessing: 2%. The SVM reaches 30.5% on seen speakers.</p>
     </div>
-    <div class="card">
-      <h3>Seen vs unseen speakers</h3>
-      <table>
-        <tr><th></th><th>seen</th><th>unseen</th></tr>
-        <tr><td>Classic ML (SVM)</td><td>30.5%</td><td>22.3%</td></tr>
-        <tr><td>wav2vec 2.0</td><td>100.0%</td><td>88.5%</td></tr>
-        <tr><td>Whisper</td><td>99.0%</td><td>98.7%</td></tr>
-      </table>
-      <p class="mut" style="margin-top:12px;font-size:17px">Unseen speakers are the honest test.</p>
-    </div>
+    <div class="card"><h3>B &middot; Why it falls short</h3><ul>
+      <li>Averaging over the clip loses the order of the sounds</li>
+      <li>Commands that differ in one word are confused: &ldquo;increase the temperature in the bedroom&rdquo; heard as &ldquo;decrease &hellip;&rdquo;</li>
+      <li>In heavy noise Random Forest falls from 20.9% to 2.2%</li></ul></div>
+    <div class="card"><h3>C &middot; Conclusion</h3><p>We need features <b>learned from large amounts of speech</b>, not designed by hand.</p></div>
   </div>
-  <div class="src">Source: data/splits/ &middot; results/all_results.csv</div>
+  <div class="src">Source: results/all_results.csv &middot; results/errors/ &middot; results/M1_tanvir/noise/</div>
   <div class="num">6</div>
 </section>
 
+<!-- 7 · Mahir -->
 <section>
   <div class="who">Mahir Ahmed</div>
-  <div class="kicker">Part 3 &middot; Five hypotheses, fixed before training</div>
-  <h2>We report them whether they hold or not</h2>
-  <div class="card" style="padding:10px 22px 6px">
-  <table class="hyp">
-    <tr><th></th><th class="c">TenVoices-FSC</th><th class="c">TenVoices-L2</th></tr>
-    <tr><td><span class="hx">H1</span>Fine-tuning beats classic ML by 20+ points</td><td class="v" data-v="holds">holds</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H2</span>Classic ML loses more on new speakers</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H3</span>Noise training costs at most 2 points</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H4</span>Longer training gives less and less</td><td class="v" data-v="does not hold">does not hold</td><td class="v" data-v="does not hold">does not hold</td></tr>
-    <tr><td><span class="hx">H5</span>Whisper makes more errors on accents</td><td class="v" colspan="2" data-v="holds">holds &nbsp;(p = 0.003)</td></tr>
-  </table>
+  <div class="kicker">Phase 2 &middot; The pivot</div>
+  <h2>Self-supervised speech models</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:34px;align-items:start">
+    <div>
+      <ul class="plain" style="gap:22px;margin-top:6px">
+        <li><em>Why:</em> wav2vec 2.0 first learns speech from 960 hours of unlabelled audio, so it has heard many voices before it sees ours</li>
+        <li><em>What is different:</em> it works on the raw waveform and learns its own features</li>
+        <li><em>Models:</em> wav2vec 2.0 Base (our approach), HuBERT and WavLM for comparison, and Whisper small used without training</li>
+      </ul>
+    </div>
+    <div class="card" style="padding:22px 24px 24px"><h3>Evidence &middot; the same network three ways</h3>
+      <div class="minibars" style="margin-top:8px">
+        <div class="brow"><span>Untrained head</span><div class="track"><div class="fill old" style="width:2.8%"></div></div><b>2.8%</b></div>
+        <div class="brow"><span>Frozen + probe</span><div class="track"><div class="fill alt" style="width:60.5%"></div></div><b>60.5%</b></div>
+        <div class="brow"><span>Fine-tuned</span><div class="track"><div class="fill" style="width:88.5%"></div></div><b>88.5%</b></div>
+      </div>
+      <p class="mut" style="font-size:15px;margin-top:10px">Unseen speakers, TenVoices-FSC. The frozen network alone already beats every classic model.</p>
+    </div>
   </div>
-  <div class="src">Source: results/hypotheses.csv</div>
+  <div class="src">Source: results/all_results.csv</div>
   <div class="num">7</div>
 </section>
 
+<!-- 8 · Mahir -->
 <section>
-  <div class="who">Shafil Ahmed</div>
-  <div class="kicker">Part 4 &middot; Why it works</div>
-  <h2>Pre-training does most of the work</h2>
-  <p class="note">The same wav2vec 2.0 network, accuracy on unseen speakers (TenVoices-FSC)</p>
-  <div class="big3" style="margin-top:18px">
-    <div class="stat"><b class="cold">2.8%</b><span>not trained on our phrases</span></div>
-    <div class="stat"><b class="warm">60.5%</b><span>frozen network + a simple classifier</span></div>
-    <div class="stat"><b>88.5%</b><span>fully fine-tuned</span></div>
+  <div class="who">Mahir Ahmed</div>
+  <div class="kicker">Phase 2 &middot; Training strategy</div>
+  <h2>How we fine-tune wav2vec 2.0</h2>
+  <div class="tri">
+    <div class="card"><h3>1 &middot; Training approach</h3><ul>
+      <li>Start from the pre-trained wav2vec 2.0 Base</li>
+      <li>Convolutional feature encoder frozen; transformer and a new 50-class head trained</li>
+      <li>Best epoch chosen on a validation speaker</li></ul></div>
+    <div class="card"><h3>2 &middot; Robustness</h3><ul>
+      <li>White noise added to half of the training clips, at 5 to 30 dB</li>
+      <li>Never added to validation or test clips</li>
+      <li>Tested in noise at 20, 10 and 5 dB</li></ul></div>
+    <div class="card"><h3>3 &middot; Optimisation</h3><ul>
+      <li>AdamW, learning rate 3&middot;10<sup>&minus;5</sup>, 10% warm-up</li>
+      <li>Batch of 8 clips (4 &times; 2)</li>
+      <li>3, 8 and 15 epochs: 7.9%, 21.0% and 88.5% on unseen speakers</li></ul></div>
   </div>
-  <p class="note" style="margin-top:30px">Even the frozen network beats every classic model (best: 22.3%); fine-tuning adds the rest.</p>
-  <div class="src">Source: results/all_results.csv</div>
+  <div class="src">Source: configs/config.yaml (wav2vec2, augmentation, noise_test) &middot; results/all_results.csv</div>
   <div class="num">8</div>
 </section>
 
+<!-- 9 · Shafil -->
 <section>
   <div class="who">Shafil Ahmed</div>
-  <div class="kicker">Part 4 &middot; The demo</div>
-  <h2>Our live demo website</h2>
-  <div class="cols" style="grid-template-columns:1.55fr 1fr;gap:34px;align-items:center">
-    <img class="fig" src="../../images/demo_site.png" style="width:100%">
-    <ul class="plain">
-      <li><em>1.</em> Press a recorded voice, speak into the microphone, or upload audio or video</li>
-      <li><em>2.</em> It shows the command it heard and the language</li>
-      <li><em>3.</em> It shows what each of the three models answered</li>
-    </ul>
+  <div class="kicker">Comparative performance</div>
+  <h2>Seen vs unseen speakers, TenVoices-FSC</h2>
+  <div class="cols" style="grid-template-columns:2.1fr 1fr;gap:34px;align-items:end">
+    <div>
+      <div class="legend" style="margin:0 0 30px"><span><i style="background:var(--grey)"></i>seen speakers (random split)</span><span><i style="background:var(--navy)"></i>unseen speakers (5 folds)</span></div>
+      <div class="gchart">
+        <div class="grp"><div class="bar se" style="height:30.5%"><span>30.5%</span></div><div class="bar un" style="height:22.3%"><span>22.3%</span></div></div>
+        <div class="grp"><div class="bar se" style="height:31.0%"><span>31.0%</span></div><div class="bar un" style="height:20.9%"><span>20.9%</span></div></div>
+        <div class="grp"><div class="bar se" style="height:69.5%"><span>69.5%</span></div><div class="bar un" style="height:60.5%"><span>60.5%</span></div></div>
+        <div class="grp"><div class="bar se" style="height:100.0%"><span>100.0%</span></div><div class="bar un" style="height:88.5%"><span>88.5%</span></div></div>
+        <div class="grp"><div class="bar se" style="height:85.5%"><span>85.5%</span></div><div class="bar un" style="height:92.8%"><span>92.8%</span></div></div>
+        <div class="grp"><div class="bar se" style="height:99.0%"><span>99.0%</span></div><div class="bar un" style="height:98.7%"><span>98.7%</span></div></div>
+      </div>
+      <div class="glabels"><div>SVM<small>MFCC</small></div><div>Random Forest<small>MFCC</small></div><div>Linear probe<small>frozen wav2vec 2.0</small></div><div>wav2vec 2.0<small>fine-tuned + noise</small></div><div>wav2vec 2.0<small>fine-tuned</small></div><div>Whisper<small>zero-shot</small></div></div>
+    </div>
+    <div>
+      <ul class="plain" style="gap:14px">
+        <li style="font-size:19px"><em>Best:</em> Whisper, 98.7% on new speakers, with no training</li>
+        <li style="font-size:19px"><em>Ours:</em> fine-tuned wav2vec 2.0, 88.5% (macro F1 0.881), against 22.3% for classic ML</li>
+        <li style="font-size:19px"><em>Accents</em> (TenVoices-L2): Whisper 99.6%, fine-tuned 80.0%, classic ML 17.0%</li>
+      </ul>
+    </div>
   </div>
+  <div class="src">Source: results/all_results.csv</div>
   <div class="num">9</div>
 </section>
 
-<section class="vid">
-  <div class="video">
-    <div class="play">&#9654;</div>
-    <div class="kicker">Demo video &middot; 1 minute</div>
-    <h1 style="margin-top:14px">The demo website, running</h1>
-    <p style="margin-top:16px;font-size:22px">Real voices, in English and German</p>
+<!-- 10 · Shafil -->
+<section>
+  <div class="who">Shafil Ahmed</div>
+  <div class="kicker">From theory to practice</div>
+  <h2>A working demo website</h2>
+  <div class="cols" style="grid-template-columns:1.45fr 1fr;gap:30px;align-items:start">
+    <img class="fig" src="../../images/demo_site.png" style="width:100%">
+    <div>
+      <div class="stages4" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="card"><b>1 &middot; Input</b><p>A recorded voice, the microphone, or an audio or video file</p></div>
+        <div class="card"><b>2 &middot; Processing</b><p>The same pre-processing as in training</p></div>
+        <div class="card"><b>3 &middot; Models</b><p>Whisper, fine-tuned wav2vec 2.0 and Random Forest, loaded once</p></div>
+        <div class="card"><b>4 &middot; Output</b><p>The command, the language heard and each model&rsquo;s answer</p></div>
+      </div>
+      <div class="badge">&#9654;&nbsp; Demo video &middot; 1 minute</div>
+    </div>
   </div>
   <div class="num">10</div>
 </section>
 
+<!-- 11 · Shafil -->
 <section>
-  <div class="kicker">Conclusion</div>
-  <h2>What we learned</h2>
-  <div class="takes">
-    <div class="take"><b>88.5%</b><span>Fine-tuned wav2vec 2.0 on new speakers, against 22.3% for classic machine learning</span></div>
-    <div class="take"><b>98.7%</b><span>Whisper, without any training on our data</span></div>
-    <div class="take"><b>74.5%</b><span>In heavy noise when trained with noise, against 30.7% without</span></div>
+  <div class="who">Shafil Ahmed</div>
+  <div class="kicker">Conclusion and future work</div>
+  <h2>What we found, and what comes next</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr;gap:30px;align-items:start">
+    <div class="card" style="border-top:3px solid var(--navy)"><h3>Summary</h3><ul>
+      <li><b>Problem:</b> recognise 50 phrases from speakers never heard in training</li>
+      <li><b>Method:</b> four kinds of model, the same pipeline, 5 speaker-independent folds on two datasets</li>
+      <li><b>Findings:</b> classic ML 22.3% &rarr; fine-tuned wav2vec 2.0 88.5% &rarr; Whisper 98.7%; with noise training 74.5% in heavy noise (5 dB) against 30.7%</li>
+      <li><b>Hypotheses</b> fixed before training: H1 holds on the main dataset, H5 holds; H2, H3 and H4 do not</li></ul></div>
+    <div class="card" style="border-top:3px solid var(--grey)"><h3>Future work</h3><ul>
+      <li>Longer fine-tuning, several random seeds</li>
+      <li>Realistic noise instead of white noise</li>
+      <li>All 97 speakers of Fluent Speech Commands</li>
+      <li>Fine-tune Whisper on non-native speech</li>
+      <li>Recordings by Bangladeshi speakers</li></ul></div>
   </div>
-  <p class="note" style="margin-top:22px">Code, data lists, every result and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>
+  <p class="note" style="margin-top:16px">Code, data lists, every result and the report: github.com/minhaz-42/Voices-Speech-Recognition-445</p>
   <div class="num">11</div>
 </section>
 
