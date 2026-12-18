@@ -1,6 +1,6 @@
 # Demo video: how it is made (T27, one minute)
 
-`others/demo_video.mp4` (59.5 s, 1280×800, 1.7 MB, with a voice-over) is a screen recording of **Earshot**, the demo website (`python app.py`). It is played in the one-minute video slot of the final presentation.
+`others/demo_video.mp4` (59.5 s, 1280×800, 1.7 MB, with a voice-over) is a screen recording of the **demo website** (`python app.py`). It is played in the one-minute video slot of the final presentation.
 
 ## The script
 
@@ -9,11 +9,11 @@ The video tells one short story. The voice-over carries it; the caption under th
 | Time | On screen | Voice-over |
 |---|---|---|
 | 0–5 s | Start page: the headline and the three steps | "Can a computer recognise a spoken command, from a voice it has never heard?" |
-| 5–9 s | Start page | "This is Earshot, the demo of our project, Ten Voices." |
-| 9–16 s | The three numbered panels: 1 the voices, 2 what Earshot heard, 3 what each recogniser answered | "It knows fifty smart-home commands. These voices are real people, and none of them is in our training data." |
-| 16–25 s | "Listen." Then a real man says *turn the lights on*; the command appears in large type with the language heard and Whisper's transcript | "Earshot hears English, and finds the command: turn the lights on." |
+| 5–9 s | Start page | "This is the demo website of our project." |
+| 9–16 s | The three numbered panels: 1 the voices, 2 what the system heard, 3 what each recogniser answered | "It knows fifty smart-home commands. These voices are real people, and none of them is in our training data." |
+| 16–25 s | "Listen." Then a real man says *turn the lights on*; the command appears in large type with the language heard and Whisper's transcript | "The system hears English, and finds the command: turn the lights on." |
 | 25–35 s | "Another voice." A real woman says *switch off the lights*; the three recogniser cards show their answers | "Three recognisers answer: Whisper, our own fine-tuned network, and a classic model." |
-| 35–45 s | "And in German." A real German speaker says *Drehe bitte die Lautstärke herunter*; the site names the language and shows Whisper's translation | "Earshot names the language, translates it, and finds: turn down the volume." |
+| 35–45 s | "And in German." A real German speaker says *Drehe bitte die Lautstärke herunter*; the site names the language and shows Whisper's translation | "It names the language, translates it, and finds: turn down the volume." |
 | 45–54 s | The chart of every model's accuracy on unseen speakers | "On speakers it never heard, Whisper is right 98.7 percent of the time, and our fine-tuned network, 92.8 percent." |
 | 54–59.5 s | Same chart; the repository address | "The code and every result are on GitHub." |
 
@@ -74,7 +74,7 @@ python app.py --port 7863                                            # in a seco
 python docs/sources/demo_video/record_demo.py http://127.0.0.1:7863/ outputs/demo_video outputs/real_voices \
     --narration outputs/narration_eleven
 python docs/sources/demo_video/edit_demo.py outputs/demo_video outputs/real_voices others/demo_video.mp4
-python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/earshot.png   # the picture in the report, slides and README
+python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/demo_site.png   # the picture in the report, slides and README
 ```
 
 Which clips the site offers is `SHOWN` in `get_real_voices.py`; which of them the video shows is `SHOWN` in `record_demo.py`, next to the script; the length the video is filled up to is `LENGTH` in `edit_demo.py`.

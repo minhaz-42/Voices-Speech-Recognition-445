@@ -1,9 +1,9 @@
-"""Record the Earshot demo site (``python app.py``) as a narrated one-minute screen video (T27).
+"""Record the demo website (``python app.py``) as a narrated one-minute screen video (T27).
 
 The video tells one short story, and the voice-over carries it:
 
 1. the question (can a computer recognise a command from a voice it has never heard?) and what
-   Earshot is, over the start page;
+   the demo website is, over the start page;
 2. the three steps of the site, and that the voices are real people who are not in our data;
 3. three real voices (``outputs/real_voices``, see ``get_real_voices.py``): a man and a woman
    speaking a command in English, and a German speaker. For each, the site plays the voice and
@@ -64,14 +64,14 @@ SURE = 0.5                          # as in support/web/app.js: below this the s
 # the three voices, {whisper} and {ours} the accuracies on unseen speakers from results/all_results.csv.
 SCRIPT = [
     ("question", "Can a computer recognise a spoken command, from a voice it has never heard?"),
-    ("earshot", "This is Earshot, the demo of our project, Ten Voices."),
+    ("earshot", "This is the demo website of our project."),
     ("people", "It knows fifty smart-home commands. These voices are real people, and none of them is in our training data."),
     ("pre0", "Listen."),
-    ("post0", "Earshot hears English, and finds the command: {command0}."),
+    ("post0", "The system hears English, and finds the command: {command0}."),
     ("pre1", "Another voice."),
     ("post1", "Three recognisers answer: Whisper, our own fine-tuned network, and a classic model."),
     ("pre2", "And in {language2}."),
-    ("post2", "Earshot names the language, translates it, and finds: {command2}."),
+    ("post2", "It names the language, translates it, and finds: {command2}."),
     ("results", "On speakers it never heard, Whisper is right {whisper} percent of the time, and our fine-tuned network, {ours} percent."),
     ("end", "The code and every result are on GitHub."),
 ]
@@ -94,6 +94,11 @@ SETUP_JS = """
   const bar = document.createElement('div');
   bar.id = 'demo-caption';
   document.body.appendChild(bar);
+  // only the script scrolls: a mouse wheel, trackpad or key press on the recording window is ignored
+  const stop = (e) => e.preventDefault();
+  for (const type of ['wheel', 'touchmove']) window.addEventListener(type, stop, {passive: false, capture: true});
+  window.addEventListener('keydown', (e) => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); }, true);
+  window.scrollTo(0, 0);
 }
 """ % {"band": BAND}
 
@@ -126,7 +131,7 @@ def script_lines(clips: list[dict], expected: dict, accuracy: dict[str, str]) ->
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Record the narrated demo video of Earshot.")
+    parser = argparse.ArgumentParser(description="Record the narrated demo video of the demo website.")
     parser.add_argument("url", nargs="?", help="the running site, e.g. http://127.0.0.1:7863/")
     parser.add_argument("out", nargs="?", default="outputs/demo_video", help="folder for the raw recording")
     parser.add_argument("clips", nargs="?", default="outputs/real_voices", help="folder of the real voices (clips.csv)")
@@ -244,7 +249,7 @@ def main() -> None:
         cap("Can a computer recognise a spoken command from <b>a voice it has never heard</b>?")
         page.wait_for_timeout(300)
         speak("question", 3.0)
-        cap("This is <b>Earshot</b>, the demo of our project <b>TenVoices</b>")
+        cap("This is the <b>demo website</b> of our project")
         speak("earshot", 2.5)
 
         page.evaluate("document.body.classList.add('demo-studio')")
@@ -254,11 +259,11 @@ def main() -> None:
         speak("people", 3.0)
 
         play(0, f"A real voice: <b>&ldquo;{clips[0]['spoken']}&rdquo;</b>",
-             "Earshot hears <b>{language}</b> and finds the command <b>&ldquo;{command}&rdquo;</b>")
+             "The system hears <b>{language}</b> and finds the command <b>&ldquo;{command}&rdquo;</b>")
         play(1, f"Another real voice: <b>&ldquo;{clips[1]['spoken']}&rdquo;</b>",
              "Three recognisers answer: <b>Whisper</b> &middot; our fine-tuned <b>wav2vec&nbsp;2.0</b> &middot; a classic <b>Random Forest</b>")
         play(2, f"And in <b>{clips[2]['language']}</b>: &ldquo;{clips[2]['spoken']}&rdquo; <span>= {clips[2]['meaning']}</span>",
-             "Earshot names the language (<b>{language}</b>), translates it and finds <b>&ldquo;{command}&rdquo;</b>")
+             "It names the language (<b>{language}</b>), translates it and finds <b>&ldquo;{command}&rdquo;</b>")
 
         page.evaluate("document.body.classList.remove('demo-studio')")
         cap(f"On speakers never heard in training: Whisper <b>{accuracy['whisper_small']}%</b> &middot; our fine-tuned "

@@ -1,13 +1,13 @@
-"""Take the picture of the Earshot site used in the report, the slides and the README (T27).
+"""Take the picture of the demo website used in the report, the slides and the README (T27).
 
 Opens the running site, presses one of the real voices, waits for the answer and saves the
 three steps of the page (the voices, the detected command with the language heard, and the
-answer of each recogniser) as ``images/earshot.png``. Nothing is staged: the picture shows what the site answered.
+answer of each recogniser) as ``images/demo_site.png``. Nothing is staged: the picture shows what the site answered.
 
 Usage (the site must be running and Whisper ready; needs Playwright and Chrome, like ``record_demo.py``)::
 
     python app.py --port 7863                                            # in another terminal
-    python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/earshot.png [voice-1]
+    python docs/sources/demo_video/screenshot.py http://127.0.0.1:7863/ images/demo_site.png [voice-1]
 """
 
 import io
