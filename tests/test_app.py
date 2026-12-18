@@ -1,4 +1,4 @@
-"""Tests for app.py (the Earshot demo website), with synthetic audio and a small saved SVM."""
+"""Tests for app.py (the demo website), with synthetic audio and a small saved SVM."""
 
 import io
 import tempfile

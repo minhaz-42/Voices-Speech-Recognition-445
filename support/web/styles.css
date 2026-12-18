@@ -1,4 +1,4 @@
-/* Earshot: the TenVoices demo site. Theme "navy and azure": deep navy for the brand and the text,
+/* The demo website of the project. Theme "navy and azure": deep navy for the brand and the text,
    azure for actions, sky blue for highlights, white cards on a light blue-grey page. */
 
 @font-face { font-family: "Plus Jakarta Sans"; src: url("/static/fonts/jakarta.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
@@ -75,7 +75,7 @@ q { quotes: "\201C" "\201D"; }
   height: 62px; padding: 0 var(--gutter);
   background: var(--navy-950); color: #fff;
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 23px/1 var(--display); letter-spacing: -0.035em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 20px/1 var(--display); letter-spacing: -0.025em; white-space: nowrap; }
 .brand-tile { fill: var(--navy-700); }
 .brand-dot { fill: var(--sky); }
 .nav { display: flex; gap: 4px; margin-left: 6px; }

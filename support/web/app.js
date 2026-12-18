@@ -1,4 +1,4 @@
-/* Earshot: page logic. Plays or records a clip, sends it to /api/analyse and draws the answer. */
+/* The demo website: page logic. Plays or records a clip, sends it to /api/analyse and draws the answer. */
 (() => {
   "use strict";
 

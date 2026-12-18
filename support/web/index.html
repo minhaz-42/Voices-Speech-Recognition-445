@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Earshot · spoken command recognition</title>
-  <meta name="description" content="Earshot recognises which of 50 spoken commands it heard and shows what each model answered.">
+  <title>Spoken Phrase Recognition – demo</title>
+  <meta name="description" content="The demo recognises which of 50 spoken commands it heard and shows what each model answered.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b86'/%3E%3Ccircle cx='9' cy='23' r='3.2' fill='%234fb3ff'/%3E%3Cpath d='M9 14a9 9 0 0 1 9 9M9 7a16 16 0 0 1 16 16' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#listen" aria-label="Earshot, start">
+    <a class="brand" href="#listen" aria-label="Spoken Phrase Recognition, start">
       <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
         <rect width="32" height="32" rx="9" class="brand-tile"/>
         <circle cx="9" cy="23" r="3.2" class="brand-dot"/>
         <path d="M9 14a9 9 0 0 1 9 9M9 7a16 16 0 0 1 16 16" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
-      <span>Earshot</span>
+      <span>Spoken Phrase Recognition</span>
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#try">Try it</a>
@@ -32,8 +32,8 @@
     <section id="listen" class="hero">
       <div class="hero-in">
         <div class="hero-copy">
-          <p class="pill"><i></i>TenVoices &middot; live demo</p>
-          <h1>Say a command. Earshot tells you <mark>which one</mark> it heard.</h1>
+          <p class="pill"><i></i>Live demo</p>
+          <h1>Say a command. The system tells you <mark>which one</mark> it heard.</h1>
           <p class="lede">A voice goes in, three speech recognisers listen, and the command comes out: one of the
             50 smart-home commands they were built for.</p>
         </div>
@@ -48,7 +48,7 @@
           </li>
           <li class="step">
             <span class="step-num">3</span>
-            <div><b>The command appears</b><span>With the language Earshot heard.</span></div>
+            <div><b>The command appears</b><span>With the language it heard.</span></div>
           </li>
         </ol>
       </div>
@@ -102,7 +102,7 @@
 
       <div class="panel panel-heard">
         <div class="panel-head">
-          <h2 class="panel-title"><span class="num">2</span>What Earshot heard</h2>
+          <h2 class="panel-title"><span class="num">2</span>What the system heard</h2>
           <button type="button" class="again" id="play" hidden>
             <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>
             <span id="clip-name">Play again</span>
@@ -226,7 +226,7 @@
 
   <footer class="foot">
     <div class="wrap">
-      <p><b>Earshot</b> is the live demo of TenVoices, a speech recognition project at North South University<span id="foot-course"></span>.</p>
+      <p><b>Speaker-Independent Spoken Phrase Recognition</b>: the live demo of a speech recognition project at North South University<span id="foot-course"></span>.</p>
       <p id="foot-team"></p>
     </div>
   </footer>

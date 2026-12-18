@@ -1,4 +1,4 @@
-"""Earshot: the TenVoices live demo, a small website that shows which command it heard.
+"""The live demo of the project (Speaker-Independent Spoken Phrase Recognition): a small website that shows which command it heard.
 
 Speak one of the 50 TenVoices-FSC commands into the microphone, or upload a clip. The page
 shows the detected command in large type, what each loaded model heard (zero-shot Whisper,
@@ -36,7 +36,7 @@ from support.audio import peak_dbfs, preprocess
 from support.config import PROJECT_ROOT, load_config
 from support.dataset import load_labels
 
-APP_NAME = "Earshot"
+APP_NAME = "Spoken Phrase Recognition"
 DATASET = "fsc"  # the demo recognises the 50 spoken commands of TenVoices-FSC
 WEB_DIR = PROJECT_ROOT / "support" / "web"
 TOP_K = 3
@@ -602,7 +602,7 @@ def check_list(clips_csv: str | Path, model_paths: list[str], use_whisper: bool 
 
 def main() -> None:
     """Start the website, or with ``--check`` run its models on audio files."""
-    parser = argparse.ArgumentParser(description=f"{APP_NAME}: the TenVoices live demo (a local website).")
+    parser = argparse.ArgumentParser(description=f"{APP_NAME}: the live demo of the project (a local website).")
     parser.add_argument("--port", type=int, default=7860, help="local port (default: 7860)")
     parser.add_argument("--host", default="127.0.0.1", help="address to listen on (default: this computer only)")
     parser.add_argument("--model", default=None, nargs="+",
