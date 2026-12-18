@@ -208,7 +208,7 @@ Every number below is written from the files in [`results/`](results/) by `pytho
 The real voices are not ours and not from our training data: nine volunteers of the SLURP dataset (audio CC BY-NC 4.0), each speaking one of the 50 commands in English, and six recordings from Tatoeba (CC BY-NC 4.0 and CC BY 4.0) of such commands in German, Russian, French, Spanish and Japanese. `python docs/sources/demo_video/get_real_voices.py outputs/real_voices` downloads them (audio is never in git); the site offers twelve of them as examples. On the nine English clips Whisper found the command for 8, our fine-tuned wav2vec 2.0 for 4 and Random Forest for 1; on the six other-language clips Whisper named the language every time and its translation reached the exact command once and a closely related one three times ([results/demo_voices/real_voices.csv](results/demo_voices/real_voices.csv), every clip and every answer). A demonstration, not an evaluation, but a reminder that a model trained on ten speakers loses accuracy on recordings made elsewhere.
 
 <p align="center">
-  <img src="images/demo_site.png" alt="The Earshot demo website" width="850">
+  <img src="images/demo_site.png" alt="The demo website" width="850">
 </p>
 
 ---

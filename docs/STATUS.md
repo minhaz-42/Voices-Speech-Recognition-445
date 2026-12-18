@@ -6,7 +6,7 @@
 **Nobody waits for anyone.** Every member task below depends only on work that is already merged (shared code ✅, TenVoices-FSC subsets and splits ✅) or on the member's own earlier tasks. Work that needs everyone's results is split: members write and test the code; the lead runs it once on all merged results at the end (T24). TenVoices-L2 is prepared and run by the lead (T47).
 
 **Current phase:** complete: every run on both datasets is in `results/`, the analysis is run on all of them, and the report, presentations and demo video are in `others/`. Feature freeze (T24) on 2026-12-15, tagged `v1.0`.
-**Next up:** 👤 the team submits (T28): the five files in `others/` (the PDF copies of the two presentations are there for showing them anywhere) and the repository link; every member rehearses their part of the presentation (`docs/sources/README.md`). No task is open.
+**Next up:** 👤 the team submits (T28): the five files in `others/` (the PDF copies of the two presentations are there for showing them anywhere) and the repository link; every member rehearses their part of the presentation with the script (`docs/sources/presentation_script.html`, about 2 minutes each). No task is open.
 **Last updated:** 2026-12-15 by Tanvir Ahmed (M1)
 
 ## 👥 Team
@@ -122,6 +122,15 @@ Mahir is unavailable, so Tanvir completes the M3 tasks on `main` (2026-12-14); t
 | T02, T04–T07, T31, T32 | Recorder, pilot, recording sessions, recording QC | We use published datasets (2026-10-17) |
 
 ## 📝 Handoff Log (newest first)
+
+### 2026-12-18 · Tanvir Ahmed (M1) · simpler formal slides, one project title, presentation script (T27, T25, T36)
+
+- **Slides simplified** (`docs/sources/slides.template.html`, both decks now share `docs/sources/slides.css`): formal style with one navy, one blue accent and greys (no amber, green or red), one message per slide, large numbers, fewer tables. Same 11 slides and parts; every number still comes from `results/`. `others/final_presentation.pptx` / `.pdf` and `others/update_presentation.pptx` / `.pdf` rebuilt.
+- **One project title**, set once in `configs/config.yaml` (`course.title`, `course.subtitle`): *Speaker-Independent Spoken Phrase Recognition: A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper*. Used by the final and update report (heading, subtitle; the update report adds "Project Update"), both decks, both posters, the README heading and the PPTX metadata. "TenVoices" now names only the data (TenVoices-FSC, TenVoices-L2); the demo is called "the demo website" in the documents, and the site's own header reads "Spoken Phrase Recognition".
+- **Demo:** new site picture `images/demo_site.png` (replaces `images/earshot.png`); `others/demo_video.mp4` re-recorded on the renamed site, with the three voice-over lines that named the old names regenerated in the same ElevenLabs voice; the recorder now ignores stray mouse or key scrolling.
+- **Report figures** redrawn by a second session (commit 4b1b114: `support/report_figures.py`, `images/report/`); the report now shows the new Fig. 1 image and updated captions. Final report still exactly 8 pages, update report 2 pages, no TBD.
+- **Presentation script:** `docs/sources/presentation_script.html` (about 2 minutes per member, optional sentences to reach 1.5 minutes, short answers to likely questions), also given to the team as a PDF.
+- **Environment:** the project venv's PyTorch had lost `torch/lib/libtorch_cpu.dylib` (deleted 17 Dec); `torch==2.14.1` reinstalled from `requirements.txt`, all tests pass.
 
 ### 2026-12-16 · Tanvir Ahmed (M1) · presentation files open everywhere; PDF copies (T27, T28)
 

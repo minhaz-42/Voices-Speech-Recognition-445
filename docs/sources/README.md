@@ -18,6 +18,7 @@ Numbers are never typed by hand. Every `*.template.html` contains placeholders s
 - **Project update.** The update report and the update slides describe the repository on 26 October 2026 and use only the runs that were merged by then (`UPDATE_RUNS` in `support/report.py`; their result files have not changed since). A test checks that the two templates refer to no later run.
 - **Slides.** `slides.pdf` and `update_slides.pdf` are the rendered slides; the PPTX files are made from them, one picture per slide, so they always show the same slides, and a copy of each PDF is put next to its PPTX. The PPTX files are kept plain (16:9, one picture per slide, no speaker-notes pages) so that PowerPoint, Keynote, Google Slides and LibreOffice all open them.
 - **Posters.** `poster.html` is the planning poster (rendered image: `images/poster.png`); `poster_results.template.html` is the results poster (`images/poster_results.png`), filled by `python -m support.presentation`.
+- **Presentation script.** `presentation_script.html`: the words for each member's part of the final slides (about 2 minutes each), with short answers to likely questions; every number matches the slides. Render it with headless Chrome (`support.presentation.render`).
 - **Demo video.** `demo_video/` downloads the real voices, records the running demo website and cuts the video; `demo_video_script.md` explains how.
 
 ```bash

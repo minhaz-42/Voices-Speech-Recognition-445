@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presentation script · Group 6</title>
+<!--
+  The words to say with the final slides (docs/sources/slides.template.html): four parts of about two
+  minutes, one per member. Every number matches the slides, which are filled from results/.
+  Rendered to PDF for the team with headless Chrome (see docs/sources/README.md).
+-->
+<style>
+  @page { size: A4; margin: 16mm 18mm 18mm 18mm; }
+  body { font: 11.5pt/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #1b2333; }
+  h1 { font-size: 19pt; color: #14284b; margin: 0 0 2mm 0; }
+  .sub { color: #5d6677; font-size: 10.5pt; margin-bottom: 5mm; }
+  h2 { font-size: 14pt; color: #fff; background: #14284b; padding: 2mm 3.5mm; margin: 7mm 0 3mm 0; page-break-after: avoid; }
+  h2 span { float: right; font-weight: normal; font-size: 10.5pt; opacity: .85; padding-top: .6mm; }
+  .slide { font: 700 9.5pt/1.3 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #2f5fa7;
+           margin: 4mm 0 1.2mm 0; page-break-after: avoid; }
+  p { margin: 0 0 2.2mm 0; }
+  .opt { color: #5d6677; }
+  .opt::before { content: "[optional] "; font-size: 8.5pt; font-weight: 700; letter-spacing: .04em; }
+  .cue { font-size: 9.5pt; color: #5d6677; font-style: italic; }
+  .box { border: 0.6pt solid #d8dde6; border-left: 3pt solid #14284b; padding: 2.5mm 4mm; margin: 3mm 0 4mm 0; font-size: 10.5pt; background: #f3f5f8; }
+  .box b { color: #14284b; }
+  table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin-top: 2mm; }
+  th, td { text-align: left; padding: 1.6mm 2mm; border-bottom: 0.5pt solid #d8dde6; vertical-align: top; }
+  th { color: #5d6677; font-size: 9pt; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1pt solid #14284b; }
+  .part { page-break-inside: auto; }
+  .say { font-size: 9.5pt; color: #5d6677; }
+</style>
+</head>
+<body>
+
+<h1>Presentation script</h1>
+<div class="sub">CSE445 · Section 7 · Group 6 · Speaker-Independent Spoken Phrase Recognition: A Comparative Study of MFCC Classifiers, Fine-Tuned wav2vec 2.0 and Zero-Shot Whisper</div>
+
+<div class="box">
+  <b>Timing.</b> Each part is about <b>2 minutes</b> at a calm pace (about 260 words). Sentences marked <i>[optional]</i> can be dropped to bring a part down to about 1.5 minutes: the course manual gives 6 minutes for the slides in total, divided equally, plus 1 minute for the video.<br>
+  <b>Order.</b> Tanvir (slides 1–3) → Rabbi (4–5) → Mahir (6–7) → Shafil (8–9, the video on slide 10, and the conclusion on slide 11). Each speaker clicks to their own first slide and hands over with the last sentence.<br>
+  <b>Saying the names.</b> wav2vec 2.0: &ldquo;wave-to-vec two point oh&rdquo; · MFCC: &ldquo;M-F-C-C&rdquo; · TenVoices-FSC / -L2: &ldquo;Ten Voices F-S-C / L-two&rdquo; · HuBERT: &ldquo;Hubert&rdquo;.
+</div>
+
+<div class="part">
+<h2>Part 1 · Tanvir Ahmed <span>slides 1–3 · about 2 min</span></h2>
+
+<div class="slide">Slide 1 · Title</div>
+<p>Good morning, everyone. We are Group 6. I am Tanvir Ahmed, and with me are Md. Shahriar Rakib Rabbi, Mahir Ahmed and Shafil Ahmed. Our project is <b>speaker-independent spoken phrase recognition</b>: a comparative study of MFCC classifiers, fine-tuned wav2vec 2.0 and zero-shot Whisper. I will present the task and the main result, Rabbi the data and the training, Mahir how we evaluate, and Shafil why it works and our demo.</p>
+
+<div class="slide">Slide 2 · The task</div>
+<p>A person says one short phrase, for example &ldquo;turn up the heat in the kitchen&rdquo;, and the system must say which of 50 phrases it was. The difficulty: the speaker is someone the system <b>never heard in training</b>, like a voice assistant meeting a new user.</p>
+<p>We compare four kinds of model. One: classic machine learning. We turn the sound into MFCC features and use k-NN, SVM, Random Forest and XGBoost. Two: a baseline, the pre-trained wav2vec 2.0 network before it has learned our phrases. Three: our approach, wav2vec 2.0 fine-tuned on our phrases, with white noise added during training. Four: Whisper, a speech-to-text model used without any training; its transcript is matched to the closest phrase.</p>
+<p class="opt">All four use the same pre-processing, the same splits and the same evaluation code, so the comparison is fair.</p>
+
+<div class="slide">Slide 3 · The headline result</div>
+<p>Here is the main result: accuracy on speakers never heard in training. The best classic model, the SVM, is right <b>22.3 percent</b> of the time. Our fine-tuned wav2vec 2.0 reaches <b>88.5 percent</b>. And Whisper, with no training on our data at all, reaches <b>98.7 percent</b>. Guessing would give 2 percent.</p>
+<p class="opt">On our second dataset, of non-native speakers, the order is the same: Whisper 99.6, fine-tuned wav2vec 2.0 80.0, and classic machine learning 17.0 percent.</p>
+<p>So pre-trained speech models are far ahead of hand-made features. Rabbi will now explain the data behind these numbers.</p>
+</div>
+
+<div class="part">
+<h2>Part 2 · Md. Shahriar Rakib Rabbi <span>slides 4–5 · about 2 min</span></h2>
+
+<div class="slide">Slide 4 · The data</div>
+<p>Thank you, Tanvir. We did not record our own voices. We built two test sets from published research datasets, and we selected the speakers with a script, so anyone can rebuild them exactly.</p>
+<p>The main set, <b>TenVoices-FSC</b>, comes from Fluent Speech Commands: 10 speakers, five women and five men, each saying 50 smart-home commands twice, so <b>1,000 clips</b>. The second set, <b>TenVoices-L2</b>, comes from L2-ARCTIC: 10 non-native English speakers with five first languages, Hindi, Mandarin, Spanish, Korean and Vietnamese, each reading 50 sentences, so <b>500 clips</b>.</p>
+<p>Why two sets? The first tests new speakers. The second also tests new accents: in every round of testing, the held-out speakers have a first language the model never heard in training.</p>
+<p>We checked the data before using it: 997 of the 1,000 clips pass every automatic quality test, and all 100 clips we listened to matched their text.</p>
+
+<div class="slide">Slide 5 · How long to train</div>
+<p>The second question in my part is how long the network must be trained. We fine-tuned wav2vec 2.0 for 3, 8 and 15 epochs. After 3 epochs it is right only <b>7.9 percent</b> of the time, close to guessing. After 8 epochs, <b>21.0 percent</b>. After 15 epochs, <b>88.5 percent</b>. So the model needs a few epochs before it starts to learn at all, and the biggest gain came late, not early.</p>
+<p class="opt">We also trained two other pre-trained speech models, HuBERT and WavLM, with exactly the same 15-epoch recipe. They reached 54.7 and 33.6 percent, so with our settings wav2vec 2.0 learned fastest.</p>
+<p>Now Mahir will explain how we evaluated all of this.</p>
+</div>
+
+<div class="part">
+<h2>Part 3 · Mahir Ahmed <span>slides 6–7 · about 2 min</span></h2>
+
+<div class="slide">Slide 6 · How we evaluate</div>
+<p>Thank you, Rabbi. The most important rule in our evaluation is that a model is <b>never tested on a voice it heard in training</b>. We split the ten speakers into five rounds, called folds. In each round, two speakers are held out for testing, one is used for validation, and the other seven for training. After five rounds, every speaker has been tested exactly once, by a model that never heard them.</p>
+<p>We also ran an ordinary random 80/20 split, where the test speakers were heard in training. The table shows why the difference matters: the SVM drops from 30.5 to 22.3 percent, our wav2vec 2.0 from 100 to 88.5 percent, while Whisper hardly changes, from 99.0 to 98.7.</p>
+<p class="opt">A random split makes a model look better than it really is for a new user.</p>
+
+<div class="slide">Slide 7 · Five hypotheses</div>
+<p>Before training, we fixed five hypotheses and how each is decided; a script decides them from the result files, and we report them as they came out.</p>
+<p><b>H1</b>: fine-tuning beats classic machine learning by more than 20 points. It holds on the main dataset; on the accent dataset the gain is 13.8 points, significant but below 20. <b>H2</b>: classic models lose more on new speakers. It does not hold: in absolute points the neural model drops more, because it has more to lose. <b>H3</b>: noise training costs at most 2 points on clean audio. It does not hold: it costs 4.3 points on the main dataset. <b>H4</b>: longer training gives less and less. It does not hold; as Rabbi showed, the gain grew. <b>H5</b>: Whisper makes more word errors on accented speech. This one holds, with p equal to 0.003.</p>
+<p>Shafil will now show why the fine-tuned model works so well.</p>
+</div>
+
+<div class="part">
+<h2>Part 4 · Shafil Ahmed <span>slides 8–11 · about 2 min + 1 min video</span></h2>
+
+<div class="slide">Slide 8 · Why it works</div>
+<p>Thank you, Mahir. Where does the gain of wav2vec 2.0 come from? We used the same network in three ways. Not trained on our phrases at all, it is right <b>2.8 percent</b> of the time, which is chance level. Frozen, with only a simple classifier trained on top of its features, it already reaches <b>60.5 percent</b>, far above every classic model, whose best is 22.3. Fully fine-tuned, <b>88.5 percent</b>. So most of the work is done by pre-training on large amounts of speech, and fine-tuning adds the rest.</p>
+
+<div class="slide">Slide 9 · The demo website</div>
+<p>We also built a live demo website. It works in three steps. First, give it a voice: press one of the recorded real voices, speak into the microphone, or upload an audio or video file. Second, it shows the command it heard and the language it heard. Third, it shows what each of the three models answered: Whisper, our fine-tuned wav2vec 2.0 and the Random Forest. Lower on the page it shows the sound wave the models receive, the accuracy of every model, and all 50 commands. Here is a one-minute video of it running on real voices.</p>
+<p class="cue">Click to slide 10 and play the video (1 minute, with its own voice-over). Do not talk over it.</p>
+
+<div class="slide">Slide 11 · Conclusion</div>
+<p>To conclude: fine-tuned wav2vec 2.0 recognised <b>88.5 percent</b> of the phrases of new speakers, against 22.3 percent for classic machine learning. Whisper reached <b>98.7 percent</b> without any training on our data. And training with noise kept <b>74.5 percent</b> accuracy in heavy noise, against 30.7 percent without it.</p>
+<p>All our code, the data lists, every result and the report are on GitHub. Thank you. We are happy to take your questions.</p>
+</div>
+
+<h2>If asked <span>short answers, all from our results</span></h2>
+<table>
+  <tr><th style="width:38%">Question</th><th>Answer</th><th style="width:13%">Who</th></tr>
+  <tr><td>Why is the noise-trained model at 88.5% when the one without noise training reaches 92.8%?</td><td>Noise training makes it robust: in heavy noise (5 dB) it keeps 74.5% against 30.7%. The price is 4.3 points on clean audio, which is why H3 does not hold.</td><td>Tanvir</td></tr>
+  <tr><td>Why is the noise-trained model only 30.8% on the accent dataset?</td><td>TenVoices-L2 has half as many training clips per fold (350), and the added noise slows learning further, so 15 epochs are not enough. Trained without noise, the same model reaches 80.0%.</td><td>Rabbi</td></tr>
+  <tr><td>Why did you not record your own voices?</td><td>The instructor confirmed that published data meets the brief. Published datasets with a selection script make the work reproducible, and their licences are respected: we never publish their audio.</td><td>Rabbi</td></tr>
+  <tr><td>Why is Whisper so accurate without training?</td><td>It was trained on 680,000 hours of speech. We only match its transcript to the nearest of our 50 phrases, so small word errors rarely change the answer.</td><td>Tanvir</td></tr>
+  <tr><td>How was H5 tested?</td><td>A one-sided exact Mann–Whitney U test on the word error rate per speaker: median 8.1% for the non-native speakers against 3.9% for the native speakers, p = 0.003.</td><td>Mahir</td></tr>
+  <tr><td>Why does the SVM do better than Random Forest and XGBoost?</td><td>On unseen speakers SVM reaches 22.3%, Random Forest 20.9% and XGBoost 16.9%; all three are limited by the MFCC statistics, which lose the order of the sounds.</td><td>Shafil</td></tr>
+</table>
+
+</body>
+</html>
